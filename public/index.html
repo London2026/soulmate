@@ -1619,6 +1619,9 @@
 
   .footer-posts { gap: 1rem 2rem; margin-top: -1rem; }
 
+  /* keep section headings clear of the fixed nav on anchor jumps */
+  section[id] { scroll-margin-top: 60px; }
+
   .footer-social {
     display: flex;
     gap: 1.25rem;
@@ -3179,7 +3182,7 @@
 </section>
 
 <!-- USP -->
-<section class="section usp-section">
+<section class="section usp-section" id="about">
   <div class="section-inner">
     <div class="section-header reveal">
       <span class="section-label">Why Banduraa</span>
@@ -3372,10 +3375,10 @@
     <img src="/banduraa-logo.png" alt="Banduraa — Find Your Forever" class="footer-logo-img" />
   </div>
   <ul class="footer-links">
-    <li><a href="#">About Us</a></li>
-    <li><a href="#">How It Works</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#how">How It Works</a></li>
     <li><a href="/pricing">Pricing</a></li>
-    <li><a href="#">Safety</a></li>
+    <li><a href="#safety">Safety</a></li>
     <li><a href="/blog">Blog</a></li>
     <li><a href="/privacy">Privacy Policy</a></li>
     <li><a href="/terms">Terms of Service</a></li>
