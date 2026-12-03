@@ -1617,6 +1617,8 @@
 
   .footer-links a:hover { color: var(--light-gold); }
 
+  .footer-posts { gap: 1rem 2rem; margin-top: -1rem; }
+
   .footer-social {
     display: flex;
     gap: 1.25rem;
@@ -3372,12 +3374,18 @@
   <ul class="footer-links">
     <li><a href="#">About Us</a></li>
     <li><a href="#">How It Works</a></li>
-    <li><a href="#">Pricing</a></li>
+    <li><a href="/pricing">Pricing</a></li>
     <li><a href="#">Safety</a></li>
     <li><a href="/blog">Blog</a></li>
     <li><a href="/privacy">Privacy Policy</a></li>
     <li><a href="/terms">Terms of Service</a></li>
     <li><a href="/support">Contact</a></li>
+  </ul>
+  <ul class="footer-links footer-posts" aria-label="From the blog">
+    <li><a href="/blog/how-we-verify-every-profile">How We Verify Every Profile</a></li>
+    <li><a href="/blog/voice-first-matching">Why Voice Comes Before Photos</a></li>
+    <li><a href="/blog/safe-video-meeting-tips">Meeting Safely</a></li>
+    <li><a href="/blog/how-to-use-banduraa-video">How to Use Banduraa</a></li>
   </ul>
   <div class="footer-social">
     <a href="https://www.tiktok.com/@banduraa43?_r=1&_t=ZN-97x3d3icIcg" target="_blank" rel="noopener noreferrer" aria-label="Banduraa on TikTok">
@@ -3724,7 +3732,7 @@
       // Also auto-login
       loginUser(window._regData.fname, window._regData.email);
     }
-    // Replace modal content with a success + open register.html message
+    // Replace modal content with a success + open signup message
     const modal = document.querySelector('#registerModal .modal');
     modal.innerHTML = `
       <button class="modal-close" onclick="closeModal()" style="position:absolute;top:1.2rem;right:1.4rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#7a6a5a;">&#215;</button>
@@ -3734,7 +3742,7 @@
         <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#6b5a3e;line-height:1.7;margin-bottom:1.8rem;">
           Now let's complete your full profile — voice introduction, photos and personality section.
         </p>
-        <a href="register.html" style="display:block;width:100%;padding:1.05rem;background:#1b3a6b;color:#fff;font-family:'Raleway',sans-serif;font-size:0.75rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;text-decoration:none;text-align:center;box-sizing:border-box;transition:background 0.2s;"
+        <a href="/signup" style="display:block;width:100%;padding:1.05rem;background:#1b3a6b;color:#fff;font-family:'Raleway',sans-serif;font-size:0.75rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;text-decoration:none;text-align:center;box-sizing:border-box;transition:background 0.2s;"
           onmouseover="this.style.background='#0d2248'" onmouseout="this.style.background='#1b3a6b'">
           Continue to Profile &rarr;
         </a>

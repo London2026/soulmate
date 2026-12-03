@@ -92,6 +92,8 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
   const post = getPostBySlug(slug)
   if (!post) notFound()
 
+  const morePosts = getAllPosts().filter(p => p.slug !== post.slug).slice(0, 3)
+
   return (
     <div style={{ minHeight: '100vh', background: c.navy }}>
       <Navigation />
@@ -131,6 +133,17 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
             Start Your Free Trial
           </Link>
         </div>
+
+        <nav aria-label="More articles" style={{ marginTop: '2.5rem' }}>
+          <h2 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.2rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem' }}>
+            More articles
+          </h2>
+          {morePosts.map(p => (
+            <Link key={p.slug} href={`/blog/${p.slug}`} style={{ display: 'block', padding: '0.85rem 0', borderBottom: `1px solid ${c.border}`, fontFamily: '"Cormorant Garamond", serif', fontSize: '1.1rem', color: c.goldLight, textDecoration: 'none' }}>
+              {p.title}
+            </Link>
+          ))}
+        </nav>
       </main>
     </div>
   )
