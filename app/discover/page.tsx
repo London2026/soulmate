@@ -397,7 +397,7 @@ export default async function DiscoverPage() {
   const unreadCount = notifications.filter(n => !n.read).length + pendingMeetings.length
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#fafaf8' }}>
+    <div style={{ minHeight: '100vh', backgroundColor: '#07111f' }}>
       <style>{`
         .disc-main { padding: 5.5rem 1.5rem 5rem; }
         @media (max-width: 600px) {
@@ -407,7 +407,7 @@ export default async function DiscoverPage() {
           .disc-main { padding: 4.5rem 0.5rem 7rem; }
         }
       `}</style>
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(19,26,43,0.05) 0%, transparent 70%)' }} />
+      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%)' }} />
 
       <Navigation />
 

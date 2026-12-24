@@ -124,7 +124,7 @@ export function CountUp({
 
 /* ── Animated voice player: pulsing wave bars while audio plays ── */
 
-export function VoicePlayer({ src, accent = '#9c2722' }: { src: string; accent?: string }) {
+export function VoicePlayer({ src, accent = '#c9a84c' }: { src: string; accent?: string }) {
   const [playing, setPlaying] = useState(false)
   const reduced = useReducedMotion()
 
