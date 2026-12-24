@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', goldLight: '#c9a84c', sepia: '#5a6e82', textMid: '#2c4a6e', green: '#16a34a' }
+const c = { navy: '#131a2b', gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c', textMid: '#353d52', green: '#16a34a' }
 
 const COUNTRIES = [
   'United Kingdom','United States','Canada','Australia','India','Pakistan','Bangladesh',
@@ -41,18 +41,18 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
     onIdChange(idCountry, f)
   }
 
-  const inp = { width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(13,31,60,0.18)', background: 'rgba(244,241,235,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: '"Cormorant Garamond", Georgia, serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s' }
-  const label = { display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: c.textMid, marginBottom: '0.5rem' }
+  const inp = { width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(19,26,43,0.18)', background: 'rgba(250,250,248,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: 'var(--font-body)', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s' }
+  const label = { display: 'block', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none' as const, color: c.textMid, marginBottom: '0.5rem' }
 
   return (
     <div>
       <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.25rem' }}>
         ID Verification
       </h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.1rem', color: c.sepia, margin: '0 0 0.5rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1.1rem', color: c.sepia, margin: '0 0 0.5rem' }}>
         Verify your identity to build trust with other members
       </p>
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: c.gold, margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none' as const, color: c.gold, margin: '0 0 1rem' }}>
         Optional — you can skip this step and complete it later
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.5rem' }} />
@@ -61,10 +61,10 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.85rem', background: 'rgba(22,163,74,0.07)', border: '1px solid rgba(22,163,74,0.25)', borderRadius: '8px', padding: '1rem 1.1rem', marginBottom: '1.75rem' }}>
         <span style={{ fontSize: '1.75rem', flexShrink: 0, lineHeight: 1 }}>✅</span>
         <div>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: c.green, margin: '0 0 0.4rem' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.green, margin: '0 0 0.4rem' }}>
             Earn a verified green tick
           </p>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.05rem', color: c.textMid, margin: 0, lineHeight: 1.65 }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: c.textMid, margin: 0, lineHeight: 1.65 }}>
             Once your ID has been reviewed and approved by the Banduraa team, a green verification tick will appear on your profile. This lets other members know that you are who you say you are, giving them greater confidence to connect with you.
           </p>
         </div>
@@ -77,8 +77,8 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
           value={idCountry}
           onChange={e => onIdChange(e.target.value, idFile)}
           style={{ ...inp, appearance: 'auto' }}
-          onFocus={e => (e.target.style.borderColor = '#1b3a6b')}
-          onBlur={e => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')}
+          onFocus={e => (e.target.style.borderColor = '#9c2722')}
+          onBlur={e => (e.target.style.borderColor = 'rgba(19,26,43,0.18)')}
         >
           <option value="">Select country</option>
           {COUNTRIES.map(c => <option key={c} value={c}>{c}</option>)}
@@ -88,24 +88,24 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
       {/* Document upload */}
       <div style={{ marginBottom: '1rem' }}>
         <label style={label}>Upload ID document</label>
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: c.sepia, margin: '0 0 0.75rem', lineHeight: 1.55 }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', color: c.sepia, margin: '0 0 0.75rem', lineHeight: 1.55 }}>
           Please upload a clear photo or scan of your passport, national ID card, or driving licence. Make sure all four corners are visible and the text is legible.
         </p>
 
         <button type="button" onClick={() => inputRef.current?.click()}
-          style={{ width: '100%', minHeight: '140px', borderRadius: '8px', border: idFile ? '1px solid rgba(22,163,74,0.4)' : '1px dashed rgba(13,31,60,0.25)', background: 'rgba(244,241,235,0.35)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', overflow: 'hidden', padding: 0, position: 'relative' }}>
+          style={{ width: '100%', minHeight: '140px', borderRadius: '8px', border: idFile ? '1px solid rgba(22,163,74,0.4)' : '1px dashed rgba(19,26,43,0.25)', background: 'rgba(250,250,248,0.35)', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', overflow: 'hidden', padding: 0, position: 'relative' }}>
           {preview ? (
             <>
               <img src={preview} alt="ID preview" style={{ width: '100%', height: '160px', objectFit: 'cover', display: 'block' }} />
-              <div style={{ position: 'absolute', bottom: '8px', right: '10px', background: 'rgba(22,163,74,0.9)', borderRadius: '4px', padding: '0.2rem 0.6rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, color: '#fff', letterSpacing: '0.06em' }}>
+              <div style={{ position: 'absolute', bottom: '8px', right: '10px', background: 'rgba(22,163,74,0.9)', borderRadius: '4px', padding: '0.2rem 0.6rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, color: '#fff', letterSpacing: '0.01em' }}>
                 ✓ Uploaded
               </div>
             </>
           ) : (
             <>
               <span style={{ fontSize: '2rem' }}>🪪</span>
-              <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', fontWeight: 600, color: c.sepia }}>Tap to upload ID document</span>
-              <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', color: 'rgba(90,110,130,0.6)' }}>Passport · National ID · Driving Licence</span>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, color: c.sepia }}>Tap to upload ID document</span>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'rgba(90,110,130,0.6)' }}>Passport · National ID · Driving Licence</span>
             </>
           )}
         </button>
@@ -114,7 +114,7 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
 
       {/* Privacy note */}
       <div style={{ background: 'rgba(139,105,20,0.06)', border: '1px solid rgba(139,105,20,0.18)', borderRadius: '6px', padding: '0.75rem 1rem' }}>
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', color: c.sepia, margin: 0, lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, margin: 0, lineHeight: 1.6 }}>
           🔒 <strong>Your document is private.</strong> It is only seen by the Banduraa team for verification purposes and is never shared with other members.
         </p>
       </div>

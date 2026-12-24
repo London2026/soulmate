@@ -71,11 +71,11 @@ export interface ProfileData {
 }
 
 const c = {
-  navy: '#0d1f3c', navyMid: '#1e3d6e', navyLight: '#1e3d6e',
-  ivory: '#f5f0e6', ivoryDim: '#bdb5a6',
-  gold: '#8b6914', goldLight: '#c9a84c',
-  border: 'rgba(201,168,76,0.2)',
-  borderSub: 'rgba(201,168,76,0.1)',
+  navy: '#fafaf8', navyMid: '#ffffff', navyLight: '#ffffff',
+  ivory: '#131a2b', ivoryDim: '#454c5e',
+  gold: '#9c2722', goldLight: '#9c2722',
+  border: 'rgba(19,26,43,0.2)',
+  borderSub: 'rgba(19,26,43,0.1)',
 }
 
 function isPersonalityUrl(s: string): boolean {
@@ -107,7 +107,7 @@ function SectionHeader({ icon, title }: { icon: string; title: string }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.25rem' }}>
       <span style={{ fontSize: '1.2rem' }}>{icon}</span>
-      <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '1.1rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#f5f0e6' }}>{title}</span>
+      <span style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', color: '#131a2b' }}>{title}</span>
     </div>
   )
 }
@@ -119,7 +119,7 @@ function LockedPhotoPanel({ backgroundUrl, children }: { backgroundUrl?: string 
         <img src={backgroundUrl} alt=""
           style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover' }} />
       )}
-      <div style={{ position: 'absolute', inset: 0, background: 'rgba(13,31,60,0.5)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', padding: '1.5rem', textAlign: 'center' }}>
+      <div style={{ position: 'absolute', inset: 0, background: 'rgba(19,26,43,0.5)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.6rem', padding: '1.5rem', textAlign: 'center' }}>
         <span style={{ fontSize: '2.2rem', filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.5))' }}>🔒</span>
         {children}
       </div>
@@ -131,8 +131,8 @@ function DetailRow({ label, value }: { label: string; value: string | number | n
   if (!value) return null
   return (
     <div className="pc-detail-row">
-      <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', fontWeight: 700, color: '#f5f0e6', lineHeight: 1.3 }}>{label}</span>
-      <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.15rem', fontWeight: 500, color: '#f5f0e6', lineHeight: 1.4 }}>{value}</span>
+      <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', fontWeight: 700, color: '#131a2b', lineHeight: 1.3 }}>{label}</span>
+      <span style={{ fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 500, color: '#131a2b', lineHeight: 1.4 }}>{value}</span>
     </div>
   )
 }
@@ -199,7 +199,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
       <style>{`
         .pc-name { font-size: 2rem; }
         .pc-section { padding: 1.75rem 1.75rem 1.25rem; }
-        .pc-detail-row { display: grid; grid-template-columns: 44% 1fr; padding: 0.85rem 0; border-bottom: 1px solid rgba(201,168,76,0.08); }
+        .pc-detail-row { display: grid; grid-template-columns: 44% 1fr; padding: 0.85rem 0; border-bottom: 1px solid rgba(19,26,43,0.08); }
         @media (max-width: 500px) {
           .pc-name { font-size: 1.4rem !important; }
           .pc-section { padding: 1.25rem 1rem 0.9rem !important; }
@@ -211,23 +211,23 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
       <div style={{ padding: '1.5rem 1.75rem 1.25rem', background: c.navyMid }}>
         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', marginBottom: '0.5rem' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flexWrap: 'wrap' }}>
-            <h2 className="pc-name" style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontWeight: 600, color: c.ivory, margin: 0, lineHeight: 1 }}>
+            <h2 className="pc-name" style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: c.ivory, margin: 0, lineHeight: 1 }}>
               {maskName(profile.full_name)}
             </h2>
             {profile.id_verified && <VerifiedBadge size={18} />}
-            <span style={{ fontFamily: '"Courier New", monospace', fontSize: '0.82rem', fontWeight: 700, color: c.goldLight, background: 'rgba(201,168,76,0.08)', border: `1px solid ${c.border}`, padding: '0.22rem 0.65rem', borderRadius: '6px', letterSpacing: '0.08em' }}>
+            <span style={{ fontFamily: '"Courier New", monospace', fontSize: '0.82rem', fontWeight: 700, color: c.goldLight, background: 'rgba(19,26,43,0.08)', border: `1px solid ${c.border}`, padding: '0.22rem 0.65rem', borderRadius: '6px', letterSpacing: '0.01em' }}>
               {profile.member_id ?? '#' + profile.id.slice(0, 8).toUpperCase()}
             </span>
           </div>
           {/* Right side: religion badge + like button */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '0.5rem', flexShrink: 0 }}>
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.goldLight, border: `1.5px solid ${c.goldLight}`, padding: '0.35rem 0.9rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, border: `1.5px solid ${c.goldLight}`, padding: '0.35rem 0.9rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
               {profile.religion}{profile.sub_religion ? ` · ${profile.sub_religion}` : ''}
             </span>
             {!previewMode && onLike && (
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                 {profile.is_mutual && (
-                  <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#4ade80', background: 'rgba(74,222,128,0.12)', border: '1px solid rgba(74,222,128,0.3)', padding: '0.2rem 0.55rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: '#15803d', background: 'rgba(21,128,61,0.12)', border: '1px solid rgba(21,128,61,0.3)', padding: '0.2rem 0.55rem', borderRadius: '20px', whiteSpace: 'nowrap' }}>
                     Mutual ✓
                   </span>
                 )}
@@ -235,9 +235,9 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
                   onClick={onLike}
                   disabled={!profile.is_liked && likesLeft === 0}
                   title={profile.is_liked ? 'Unlike' : likesLeft === 0 ? 'No likes remaining this month' : 'Like this profile'}
-                  style={{ background: 'none', border: `1px solid ${profile.is_liked ? '#e84393' : 'rgba(201,168,76,0.35)'}`, borderRadius: '20px', padding: '0 0.75rem', minHeight: '44px', cursor: profile.is_liked || likesLeft > 0 ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', gap: '0.3rem', opacity: !profile.is_liked && likesLeft === 0 ? 0.45 : 1, transition: 'all 0.2s' }}>
+                  style={{ background: 'none', border: `1px solid ${profile.is_liked ? '#e84393' : 'rgba(19,26,43,0.35)'}`, borderRadius: '20px', padding: '0 0.75rem', minHeight: '44px', cursor: profile.is_liked || likesLeft > 0 ? 'pointer' : 'not-allowed', display: 'flex', alignItems: 'center', gap: '0.3rem', opacity: !profile.is_liked && likesLeft === 0 ? 0.45 : 1, transition: 'all 0.2s' }}>
                   <span style={{ fontSize: '1rem' }}>{profile.is_liked ? '❤️' : '🤍'}</span>
-                  <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.08em', color: profile.is_liked ? '#e84393' : c.ivoryDim }}>
+                  <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', color: profile.is_liked ? '#e84393' : c.ivoryDim }}>
                     {profile.is_liked ? 'Liked' : 'Like'}
                   </span>
                 </button>
@@ -245,7 +245,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
             )}
           </div>
         </div>
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.1rem', color: c.ivoryDim, margin: 0 }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1.1rem', color: c.ivoryDim, margin: 0 }}>
           {profile.age} yrs · {profile.gender} · {profile.city}, {profile.country}
         </p>
       </div>
@@ -257,7 +257,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
             <div style={{ aspectRatio: '2/3', overflow: 'hidden' }}>
               <img src={profile.back_photo_1_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
-            <div style={{ aspectRatio: '2/3', overflow: 'hidden', borderLeft: '3px solid #07111f' }}>
+            <div style={{ aspectRatio: '2/3', overflow: 'hidden', borderLeft: '3px solid #fafaf8' }}>
               <img src={profile.back_photo_2_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
             </div>
           </div>
@@ -267,25 +267,25 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
           </div>
         )
       ) : (
-        <div style={{ aspectRatio: '16/9', background: `linear-gradient(135deg, #152d4e 0%, #1e3d66 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-          <span style={{ fontFamily: '"Playfair Display", serif', fontStyle: 'italic', fontSize: '3rem', color: 'rgba(201,168,76,0.25)' }}>{initials}</span>
+        <div style={{ aspectRatio: '16/9', background: `linear-gradient(135deg, #ffffff 0%, #ffffff 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+          <span style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: '3rem', color: 'rgba(19,26,43,0.25)' }}>{initials}</span>
         </div>
       )}
 
       {/* ── Voice Introduction ── */}
       {(profile.voice_url || profile.voice_native_url) && (
-        <div style={{ padding: '1.5rem 1.75rem', background: c.navyMid, borderTop: '3px solid #07111f' }}>
+        <div style={{ padding: '1.5rem 1.75rem', background: c.navyMid, borderTop: '3px solid #fafaf8' }}>
           <SectionHeader icon="🎙" title="Voice Introduction" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             {profile.voice_native_url && (
               <div>
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇮🇳 Mother Tongue</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇮🇳 Mother Tongue</p>
                 <VoicePlayer src={profile.voice_native_url} accent={c.goldLight} />
               </div>
             )}
             {profile.voice_url && (
               <div>
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇬🇧 English</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇬🇧 English</p>
                 <VoicePlayer src={profile.voice_url} accent={c.goldLight} />
               </div>
             )}
@@ -294,7 +294,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
       )}
 
       {/* ── Personal Details ── */}
-      <div className="pc-section" style={{ background: c.navyMid, borderTop: '3px solid #07111f' }}>
+      <div className="pc-section" style={{ background: c.navyMid, borderTop: '3px solid #fafaf8' }}>
         <SectionHeader icon="🧑" title="Personal Details" />
         <div>
           <DetailRow label="Sexual Orientation" value={profile.sexual_orientation} />
@@ -311,7 +311,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
 
       {/* ── Lifestyle & Habits ── */}
       {[profile.habit_smoking, profile.habit_drinking, profile.habit_drugs, profile.habit_betting].some(Boolean) && (
-        <div className="pc-section" style={{ background: c.navyLight, borderTop: '3px solid #07111f' }}>
+        <div className="pc-section" style={{ background: c.navyLight, borderTop: '3px solid #fafaf8' }}>
           <SectionHeader icon="🌿" title="Lifestyle & Habits" />
           <div>
             <DetailRow label="🚬 Smoking"            value={profile.habit_smoking} />
@@ -323,7 +323,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
       )}
 
       {/* ── Education & Career ── */}
-      <div className="pc-section" style={{ background: c.navyLight, borderTop: '3px solid #07111f' }}>
+      <div className="pc-section" style={{ background: c.navyLight, borderTop: '3px solid #fafaf8' }}>
         <SectionHeader icon="🎓" title="Education & Career" />
         <div>
           <DetailRow label="Education Level"          value={profile.education} />
@@ -337,7 +337,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
 
       {/* ── Looking For ── */}
       {[profile.looking_for, profile.pref_gender, profile.pref_age_min, profile.pref_location, profile.pref_religion, profile.pref_occupation, profile.pref_height, profile.pref_ethnicity].some(Boolean) && (
-        <div className="pc-section" style={{ background: c.navyMid, borderTop: '3px solid #07111f' }}>
+        <div className="pc-section" style={{ background: c.navyMid, borderTop: '3px solid #fafaf8' }}>
           <SectionHeader icon="💑" title="Looking For" />
           <div>
             <DetailRow label="Relationship Goal"    value={profile.looking_for} />
@@ -355,24 +355,24 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
 
       {/* ── Personality & Interests ── */}
       {personalityItems.length > 0 && (
-        <div className="pc-section" style={{ background: c.navyMid, borderTop: '3px solid #07111f' }}>
+        <div className="pc-section" style={{ background: c.navyMid, borderTop: '3px solid #fafaf8' }}>
           <SectionHeader icon="✦" title="Personality & Interests" />
           <div style={{ display: 'flex', flexDirection: 'column', gap: '1.1rem' }}>
             {personalityItems.map(p => (
               <div key={p.label}>
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.4rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.4rem', display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
                   <span>{p.icon}</span>{p.label}
                 </p>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
                   {splitChips(p.value!).map((chip, i) => (
                     isPersonalityUrl(chip) ? (
                       <a key={i} href={toFullUrl(chip)} target="_blank" rel="noopener noreferrer"
-                        style={{ display: 'block', fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: '#7fb3f5', padding: '0.5rem 1rem', background: 'rgba(14,26,53,0.6)', border: '1px solid rgba(201,168,76,0.1)', borderRadius: '8px', textDecoration: 'underline', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                        style={{ display: 'block', fontFamily: 'var(--font-body)', fontSize: '1rem', color: '#7fb3f5', padding: '0.5rem 1rem', background: '#fafaf8', border: '1px solid rgba(19,26,43,0.1)', borderRadius: '8px', textDecoration: 'underline', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {shortLabel(toFullUrl(chip))}
                       </a>
                     ) : (
                       <span key={i}
-                        style={{ display: 'block', fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: c.ivory, padding: '0.5rem 1rem', background: 'rgba(14,26,53,0.6)', border: '1px solid rgba(201,168,76,0.1)', borderRadius: '8px' }}>
+                        style={{ display: 'block', fontFamily: 'var(--font-body)', fontSize: '1rem', color: c.ivory, padding: '0.5rem 1rem', background: '#fafaf8', border: '1px solid rgba(19,26,43,0.1)', borderRadius: '8px' }}>
                         {chip}
                       </span>
                     )
@@ -386,19 +386,19 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
 
       {/* ── Face Reveal + Meeting ── */}
       {!previewMode && (
-        <div style={{ padding: '1.5rem 1.75rem', background: c.navyLight, borderTop: '3px solid #07111f' }}>
+        <div style={{ padding: '1.5rem 1.75rem', background: c.navyLight, borderTop: '3px solid #fafaf8' }}>
           {/* Reveal section */}
           {!canReveal && !revealed ? (
             <div style={{ padding: '0.5rem 0 1rem' }}>
               <LockedPhotoPanel backgroundUrl={profile.front_photo_blurred_url ?? profile.back_photo_1_url}>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: '#f5f0e6', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.95rem', color: '#fafaf8', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
                   {revealsLeft === 0
                     ? "You've used all 5 photo reveals for this month."
                     : 'Face reveal requires a paid plan.'}
                 </p>
               </LockedPhotoPanel>
               <div style={{ textAlign: 'center' }}>
-                <a href="/pricing" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.goldLight, textDecoration: 'none', border: `1px solid ${c.border}`, padding: '0 1.25rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>
+                <a href="/pricing" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, textDecoration: 'none', border: `1px solid ${c.border}`, padding: '0 1.25rem', borderRadius: '4px', display: 'inline-flex', alignItems: 'center', minHeight: '44px' }}>
                   {revealsLeft === 0 ? 'Upgrade for Unlimited Reveals →' : 'Upgrade Plan →'}
                 </a>
               </div>
@@ -406,14 +406,14 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
           ) : !profile.has_front_photo && !revealed && canReveal ? (
             <div style={{ padding: '0.5rem 0 1rem' }}>
               <LockedPhotoPanel backgroundUrl={profile.front_photo_blurred_url ?? profile.back_photo_1_url}>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: '#f5f0e6', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.95rem', color: '#fafaf8', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
                   {firstNameOnly(profile.full_name)} hasn&apos;t uploaded their reveal photo yet
                 </p>
               </LockedPhotoPanel>
             </div>
           ) : revealed && frontUrl ? (
             <div style={{ marginBottom: '1rem' }}>
-              <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.75rem', textAlign: 'center' }}>✦ Reveal Photo</p>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.75rem', textAlign: 'center' }}>✦ Reveal Photo</p>
               <div style={{ borderRadius: '10px', overflow: 'hidden', aspectRatio: '3/4' }}>
                 <motion.img
                   src={frontUrl} alt={profile.full_name}
@@ -422,25 +422,25 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
                   transition={{ duration: 1.2, ease: [0.22, 1, 0.36, 1] }}
                   style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }} />
               </div>
-              {revealMsg && <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.ivoryDim, textAlign: 'center', margin: '0.75rem 0 0', padding: '0.65rem', background: 'rgba(201,168,76,0.06)', borderRadius: '4px' }}>✓ {revealMsg}</p>}
+              {revealMsg && <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.9rem', color: c.ivoryDim, textAlign: 'center', margin: '0.75rem 0 0', padding: '0.65rem', background: 'rgba(19,26,43,0.06)', borderRadius: '4px' }}>✓ {revealMsg}</p>}
             </div>
           ) : (
             <div style={{ textAlign: 'center', marginBottom: '1rem' }}>
               <LockedPhotoPanel backgroundUrl={profile.front_photo_blurred_url ?? profile.back_photo_1_url}>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: '#f5f0e6', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.95rem', color: '#fafaf8', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
                   Face photo is hidden. Revealing notifies {firstNameOnly(profile.full_name)} instantly.
                 </p>
               </LockedPhotoPanel>
               {revealsLeft !== null && (
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: revealsLeft <= 1 ? '#f87171' : c.ivoryDim, margin: '0 0 0.5rem' }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: revealsLeft <= 1 ? '#b91c1c' : c.ivoryDim, margin: '0 0 0.5rem' }}>
                   {revealsLeft} photo reveal{revealsLeft !== 1 ? 's' : ''} remaining this month
                 </p>
               )}
-              {revealError && <p style={{ color: '#F87171', fontSize: '0.85rem', margin: '0 0 0.5rem' }}>{revealError}</p>}
+              {revealError && <p style={{ color: '#b91c1c', fontSize: '0.85rem', margin: '0 0 0.5rem' }}>{revealError}</p>}
               <motion.button onClick={handleReveal} disabled={revealing}
-                whileHover={revealing ? undefined : { backgroundColor: 'rgba(201,168,76,0.1)', boxShadow: '0 0 22px rgba(201,168,76,0.35)' }}
+                whileHover={revealing ? undefined : { backgroundColor: 'rgba(19,26,43,0.1)', boxShadow: '0 0 22px rgba(19,26,43,0.35)' }}
                 whileTap={revealing ? undefined : { scale: 0.98 }}
-                style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: `1px solid ${c.goldLight}`, color: c.goldLight, fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: revealing ? 'default' : 'pointer', borderRadius: '6px', opacity: revealing ? 0.6 : 1 }}>
+                style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: `1px solid ${c.goldLight}`, color: c.goldLight, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', cursor: revealing ? 'default' : 'pointer', borderRadius: '6px', opacity: revealing ? 0.6 : 1 }}>
                 {revealing ? 'Revealing…' : '🔓 Reveal Photo'}
               </motion.button>
             </div>
@@ -449,48 +449,48 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
           {/* Meeting section */}
           <div>
             {!canMeet ? (
-              <a href="/pricing" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', width: '100%', padding: '0.75rem', borderRadius: '6px', fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.ivoryDim, border: '1px solid rgba(90,110,130,0.2)', textDecoration: 'none', background: 'rgba(90,110,130,0.05)', boxSizing: 'border-box' }}>
+              <a href="/pricing" style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', width: '100%', padding: '0.75rem', borderRadius: '6px', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', color: c.ivoryDim, border: '1px solid rgba(86,92,108,0.2)', textDecoration: 'none', background: 'rgba(86,92,108,0.05)', boxSizing: 'border-box' }}>
                 🔒 Upgrade to request meetings
               </a>
             ) : canMeet && !profile.is_mutual && !roomId && !meetPending && !meetSent ? (
-              <div style={{ textAlign: 'center', padding: '0.75rem 1rem', background: 'rgba(201,168,76,0.04)', border: `1px solid rgba(201,168,76,0.15)`, borderRadius: '8px' }}>
+              <div style={{ textAlign: 'center', padding: '0.75rem 1rem', background: 'rgba(19,26,43,0.04)', border: `1px solid rgba(19,26,43,0.15)`, borderRadius: '8px' }}>
                 <p style={{ fontSize: '1.4rem', margin: '0 0 0.3rem' }}>🤍</p>
-                <p style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.3rem' }}>Mutual like required</p>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.ivoryDim, margin: 0 }}>Like this profile — if they like you back, you will both be able to request a video meeting.</p>
+                <p style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.3rem' }}>Mutual like required</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.9rem', color: c.ivoryDim, margin: 0 }}>Like this profile — if they like you back, you will both be able to request a video meeting.</p>
               </div>
             ) : canMeet && meetingsLeft === 0 && !roomId && !meetPending && !meetSent ? (
-              <div style={{ textAlign: 'center', padding: '0.75rem 1rem', background: 'rgba(201,168,76,0.04)', border: `1px solid rgba(201,168,76,0.15)`, borderRadius: '8px' }}>
-                <p style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.3rem' }}>No meeting requests left</p>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.ivoryDim, margin: '0 0 0.75rem' }}>Purchase additional meetings to continue</p>
-                <a href="/pricing" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.goldLight, textDecoration: 'none', border: `1px solid ${c.border}`, padding: '0.45rem 1rem', borderRadius: '4px' }}>Buy More →</a>
+              <div style={{ textAlign: 'center', padding: '0.75rem 1rem', background: 'rgba(19,26,43,0.04)', border: `1px solid rgba(19,26,43,0.15)`, borderRadius: '8px' }}>
+                <p style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.3rem' }}>No meeting requests left</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.9rem', color: c.ivoryDim, margin: '0 0 0.75rem' }}>Purchase additional meetings to continue</p>
+                <a href="/pricing" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, textDecoration: 'none', border: `1px solid ${c.border}`, padding: '0.45rem 1rem', borderRadius: '4px' }}>Buy More →</a>
               </div>
             ) : roomId ? (
-              <a href={`/meeting/${roomId}`} style={{ display: 'block', textAlign: 'center', padding: '0.85rem', background: 'linear-gradient(135deg, rgba(201,168,76,0.2), rgba(201,168,76,0.35))', border: `1px solid ${c.goldLight}`, color: c.goldLight, fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', borderRadius: '6px', textDecoration: 'none' }}>
+              <a href={`/meeting/${roomId}`} style={{ display: 'block', textAlign: 'center', padding: '0.85rem', background: 'linear-gradient(135deg, rgba(19,26,43,0.2), rgba(19,26,43,0.35))', border: `1px solid ${c.goldLight}`, color: c.goldLight, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', borderRadius: '6px', textDecoration: 'none' }}>
                 🎥 Join Video Meeting
               </a>
             ) : meetPending ? (
-              <p style={{ textAlign: 'center', fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: c.ivoryDim, margin: 0 }}>⏳ Meeting request pending…</p>
+              <p style={{ textAlign: 'center', fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.95rem', color: c.ivoryDim, margin: 0 }}>⏳ Meeting request pending…</p>
             ) : meetSent ? (
-              <p style={{ textAlign: 'center', fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: '#4ade80', margin: 0 }}>✓ Meeting request sent!</p>
+              <p style={{ textAlign: 'center', fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.95rem', color: '#15803d', margin: 0 }}>✓ Meeting request sent!</p>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: 0 }}>📅 Request a Video Meeting</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: 0 }}>📅 Request a Video Meeting</p>
                 <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
                   <input type="date" value={meetDate} onChange={e => setMeetDate(e.target.value)}
-                    style={{ padding: '0.6rem 0.75rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(201,168,76,0.2)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }} />
+                    style={{ padding: '0.6rem 0.75rem', background: 'rgba(19,26,43,0.06)', border: '1px solid rgba(19,26,43,0.2)', color: c.ivory, fontFamily: 'var(--font-body)', fontSize: '0.9rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }} />
                   <input type="time" value={meetTime} onChange={e => setMeetTime(e.target.value)}
-                    style={{ padding: '0.6rem 0.75rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(201,168,76,0.2)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }} />
+                    style={{ padding: '0.6rem 0.75rem', background: 'rgba(19,26,43,0.06)', border: '1px solid rgba(19,26,43,0.2)', color: c.ivory, fontFamily: 'var(--font-body)', fontSize: '0.9rem', borderRadius: '6px', outline: 'none', boxSizing: 'border-box' }} />
                 </div>
                 <textarea value={meetMsg} onChange={e => setMeetMsg(e.target.value)} rows={2} placeholder="Add a personal message (optional)…"
-                  style={{ padding: '0.6rem 0.75rem', background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(201,168,76,0.2)', color: c.ivory, fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', borderRadius: '6px', outline: 'none', resize: 'none', boxSizing: 'border-box' }} />
-                {meetError && <p style={{ color: '#F87171', fontSize: '0.85rem', margin: 0 }}>{meetError}</p>}
+                  style={{ padding: '0.6rem 0.75rem', background: 'rgba(19,26,43,0.06)', border: '1px solid rgba(19,26,43,0.2)', color: c.ivory, fontFamily: 'var(--font-body)', fontSize: '0.9rem', borderRadius: '6px', outline: 'none', resize: 'none', boxSizing: 'border-box' }} />
+                {meetError && <p style={{ color: '#b91c1c', fontSize: '0.85rem', margin: 0 }}>{meetError}</p>}
                 <motion.button onClick={handleMeetRequest} disabled={requesting}
-                  whileHover={requesting ? undefined : { backgroundColor: 'rgba(201,168,76,0.1)', boxShadow: '0 0 22px rgba(201,168,76,0.35)' }}
+                  whileHover={requesting ? undefined : { backgroundColor: 'rgba(19,26,43,0.1)', boxShadow: '0 0 22px rgba(19,26,43,0.35)' }}
                   whileTap={requesting ? undefined : { scale: 0.98 }}
-                  style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: `1px solid ${c.goldLight}`, color: c.goldLight, fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.12em', textTransform: 'uppercase', cursor: requesting ? 'default' : 'pointer', borderRadius: '6px', opacity: requesting ? 0.6 : 1 }}>
+                  style={{ width: '100%', padding: '0.75rem', background: 'transparent', border: `1px solid ${c.goldLight}`, color: c.goldLight, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', cursor: requesting ? 'default' : 'pointer', borderRadius: '6px', opacity: requesting ? 0.6 : 1 }}>
                   {requesting ? 'Sending…' : '📅 Send Meeting Request'}
                 </motion.button>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.78rem', color: c.ivoryDim, margin: 0, textAlign: 'center' }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.78rem', color: c.ivoryDim, margin: 0, textAlign: 'center' }}>
                   {meetingsLeft} meeting request{meetingsLeft !== 1 ? 's' : ''} remaining
                 </p>
               </div>
@@ -500,7 +500,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
       )}
 
       {previewMode && (
-        <div style={{ borderTop: '3px solid #07111f' }}>
+        <div style={{ borderTop: '3px solid #fafaf8' }}>
           {/* Blurred face photo preview */}
           {profile.front_photo_url ? (
             <div style={{ position: 'relative', overflow: 'hidden' }}>
@@ -511,7 +511,7 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
               />
               <div style={{ position: 'absolute', inset: 0, background: 'rgba(13,31,60,0.25)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '0.6rem' }}>
                 <span style={{ fontSize: '2.2rem', filter: 'drop-shadow(0 2px 6px rgba(0,0,0,0.5))' }}>🔒</span>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: '#f5f0e6', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1rem', color: '#fafaf8', margin: 0, textShadow: '0 1px 4px rgba(0,0,0,0.7)' }}>
                   Your face photo — blurred as others see it
                 </p>
               </div>
@@ -519,14 +519,14 @@ export default function ProfileCard({ profile, canReveal = true, canMeet = true,
           ) : (
             <div style={{ padding: '1.5rem 1.75rem', textAlign: 'center' }}>
               <span style={{ fontSize: '2rem' }}>🔒</span>
-              <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.ivoryDim, margin: '0.5rem 0 0' }}>
+              <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.9rem', color: c.ivoryDim, margin: '0.5rem 0 0' }}>
                 Upload a face photo in your profile to see the preview here.
               </p>
             </div>
           )}
           {/* Explanation box */}
-          <div style={{ margin: '1.25rem 1.75rem 1.5rem', padding: '1rem 1.25rem', background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '10px' }}>
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: c.ivory, margin: 0, lineHeight: 1.65 }}>
+          <div style={{ margin: '1.25rem 1.75rem 1.5rem', padding: '1rem 1.25rem', background: 'rgba(19,26,43,0.04)', border: '1px solid rgba(19,26,43,0.08)', borderRadius: '10px' }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', color: c.ivory, margin: 0, lineHeight: 1.65 }}>
               This is exactly how other members see your face photo — blurred until they choose to reveal it. When they click &ldquo;Reveal Face Photo&rdquo;, you will be notified immediately.
             </p>
           </div>

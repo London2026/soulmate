@@ -9,7 +9,7 @@ interface Props {
   existingNativeUrl:  string | null
 }
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', goldLight: '#c9a84c', sepia: '#5a6e82', rose: '#9e2a2b' }
+const c = { navy: '#131a2b', gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b' }
 
 export default function VoiceStep({ onEnglishChange, onNativeChange, existingEnglishUrl, existingNativeUrl }: Props) {
   return (
@@ -17,10 +17,10 @@ export default function VoiceStep({ onEnglishChange, onNativeChange, existingEng
       <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.25rem' }}>
         Your voice introduction
       </h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia, margin: '0 0 0.5rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1rem', color: c.sepia, margin: '0 0 0.5rem' }}>
         Record 30–60 seconds. Let your personality shine before photos.
       </p>
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', color: c.rose, letterSpacing: '0.05em', margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', color: c.rose, letterSpacing: '0.01em', margin: '0 0 1rem' }}>
         ✦ An English introduction is required. The mother tongue recording is optional but highly encouraged.
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.5rem' }} />
@@ -105,29 +105,29 @@ function RecorderBlock({ label, required, tip, existingUrl, onBlobChange }: {
     <div style={{ background: 'rgba(139,105,20,0.04)', border: `1px solid rgba(139,105,20,0.18)`, borderRadius: '8px', padding: '1.25rem 1.25rem 1rem' }}>
       {/* Label */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.navy, margin: 0, flex: 1 }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.navy, margin: 0, flex: 1 }}>
           {label}
         </p>
         {required
-          ? <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: c.rose, background: 'rgba(158,42,43,0.07)', border: '1px solid rgba(158,42,43,0.2)', padding: '0.2rem 0.55rem', borderRadius: '20px' }}>Required</span>
-          : <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: c.sepia, background: 'rgba(90,110,130,0.07)', border: '1px solid rgba(90,110,130,0.18)', padding: '0.2rem 0.55rem', borderRadius: '20px' }}>Optional</span>
+          ? <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.rose, background: 'rgba(179,48,43,0.07)', border: '1px solid rgba(179,48,43,0.2)', padding: '0.2rem 0.55rem', borderRadius: '20px' }}>Required</span>
+          : <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', color: c.sepia, background: 'rgba(90,110,130,0.07)', border: '1px solid rgba(90,110,130,0.18)', padding: '0.2rem 0.55rem', borderRadius: '20px' }}>Optional</span>
         }
       </div>
 
       {denied ? (
-        <div style={{ textAlign: 'center', padding: '1.25rem', background: 'rgba(158,42,43,0.05)', border: '1px solid rgba(158,42,43,0.2)', borderRadius: '6px' }}>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', color: c.rose, margin: 0 }}>Microphone access denied. Please allow it in your browser settings.</p>
+        <div style={{ textAlign: 'center', padding: '1.25rem', background: 'rgba(179,48,43,0.05)', border: '1px solid rgba(179,48,43,0.2)', borderRadius: '6px' }}>
+          <p style={{ fontFamily: 'var(--font-body)', color: c.rose, margin: 0 }}>Microphone access denied. Please allow it in your browser settings.</p>
         </div>
       ) : hasRecording ? (
         <div style={{ textAlign: 'center' }}>
           <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(139,105,20,0.08)', border: `2px solid ${c.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', margin: '0 auto 0.6rem' }}>
             🎙️
           </div>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.15em', color: c.gold, marginBottom: '0.75rem', textTransform: 'uppercase' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', color: c.gold, marginBottom: '0.75rem', textTransform: 'none' }}>
             {newAudioUrl ? `✓ Recording saved (${fmt(seconds)})` : '✓ Existing recording loaded'}
           </p>
           <audio controls src={activeUrl!} preload="metadata" style={{ width: '100%', marginBottom: '0.75rem', accentColor: c.gold }} />
-          <button onClick={reRecord} style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', color: c.sepia, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', letterSpacing: '0.05em' }}>
+          <button onClick={reRecord} style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, background: 'none', border: 'none', cursor: 'pointer', textDecoration: 'underline', letterSpacing: '0.01em' }}>
             Re-record
           </button>
         </div>
@@ -137,25 +137,25 @@ function RecorderBlock({ label, required, tip, existingUrl, onBlobChange }: {
             style={{ background: 'none', border: 'none', cursor: 'pointer', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.65rem', margin: '0 auto' }}>
             <style>{`
               @keyframes recPulse {
-                0%   { box-shadow: 0 0 0 0 rgba(158,42,43,0.45); }
-                70%  { box-shadow: 0 0 0 18px rgba(158,42,43,0); }
-                100% { box-shadow: 0 0 0 0 rgba(158,42,43,0); }
+                0%   { box-shadow: 0 0 0 0 rgba(179,48,43,0.45); }
+                70%  { box-shadow: 0 0 0 18px rgba(179,48,43,0); }
+                100% { box-shadow: 0 0 0 0 rgba(179,48,43,0); }
               }
               .rec-pulse { animation: recPulse 1.6s ease-out infinite; }
               @media (prefers-reduced-motion: reduce) { .rec-pulse { animation: none; } }
             `}</style>
             <div className={recording ? 'rec-pulse' : undefined}
-              style={{ width: '80px', height: '80px', borderRadius: '50%', background: recording ? 'rgba(158,42,43,0.08)' : 'rgba(139,105,20,0.08)', border: `2px solid ${recording ? c.rose : c.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', transition: 'all 0.3s' }}>
+              style={{ width: '80px', height: '80px', borderRadius: '50%', background: recording ? 'rgba(179,48,43,0.08)' : 'rgba(139,105,20,0.08)', border: `2px solid ${recording ? c.rose : c.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', transition: 'all 0.3s' }}>
               {recording ? '⏹' : '🎙️'}
             </div>
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: recording ? c.rose : c.gold }}>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: recording ? c.rose : c.gold }}>
               {recording ? 'Stop Recording' : 'Tap to Record'}
             </span>
           </button>
 
           {recording && (
             <div style={{ marginTop: '1.25rem' }}>
-              <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.75rem', fontWeight: 700, color: c.navy, margin: '0 0 0.4rem' }}>
+              <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.75rem', fontWeight: 700, color: c.navy, margin: '0 0 0.4rem' }}>
                 {fmt(seconds)}
               </p>
               <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'flex-end', gap: '3px', height: '28px', marginBottom: '0.4rem' }}>
@@ -169,14 +169,14 @@ function RecorderBlock({ label, required, tip, existingUrl, onBlobChange }: {
                 @keyframes waveBar2 { from { height: 4px; } to { height: 22px; } }
                 @keyframes waveBar3 { from { height: 10px; } to { height: 26px; } }
               `}</style>
-              <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', color: c.sepia, letterSpacing: '0.1em' }}>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, letterSpacing: '0.01em' }}>
                 {60 - seconds}s remaining
               </p>
             </div>
           )}
 
           {!recording && (
-            <p style={{ marginTop: '1rem', fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: c.sepia, fontSize: '0.88rem' }}>
+            <p style={{ marginTop: '1rem', fontFamily: 'var(--font-body)', fontStyle: 'normal', color: c.sepia, fontSize: '0.88rem' }}>
               {tip}
             </p>
           )}

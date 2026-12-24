@@ -34,8 +34,8 @@ export default function NotificationBanner({ notifications }: { notifications: N
           key={n.id}
           className="relative rounded-xl px-5 py-4 pr-10"
           style={{
-            backgroundColor: 'rgba(201,168,76,0.06)',
-            border: '1px solid rgba(201,168,76,0.2)',
+            backgroundColor: 'rgba(19,26,43,0.06)',
+            border: '1px solid rgba(19,26,43,0.2)',
           }}
         >
           <p className="text-sm leading-relaxed" style={{ color: 'var(--ivory)' }}>

@@ -87,8 +87,8 @@ async function uploadPhotos(
 }
 
 const c = {
-  cream: '#f4f1eb', navy: '#0d1f3c', navyMid: '#1a3a5c',
-  gold: '#8b6914', goldLight: '#c9a84c', sepia: '#5a6e82', rose: '#9e2a2b',
+  cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
+  gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b',
 }
 
 interface Draft {
@@ -419,7 +419,7 @@ function OnboardingPage() {
       <div style={{ minHeight: '100vh', background: c.cream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
           <img src="/banduraa-logo.png" alt="Banduraa" style={{ width: '120px', height: '120px', objectFit: 'contain', borderRadius: '12px', marginBottom: '0.75rem' }} />
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', color: c.sepia }}>Preparing your profile…</p>
+          <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', color: c.sepia }}>Preparing your profile…</p>
         </div>
       </div>
     )
@@ -485,14 +485,14 @@ function OnboardingPage() {
         .ob-logo { width: 120px; height: 120px; }
         .ob-progress { width: 100%; max-width: 720px; margin-bottom: 1rem; }
         .ob-topnav { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
-        .ob-topnav a, .ob-topnav button { font-family: Raleway, sans-serif; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 4px; cursor: pointer; border: 1px solid rgba(13,31,60,0.18); background: transparent; color: #2c4a6e; }
-        .ob-topnav button { color: #9e2a2b; border-color: rgba(158,42,43,0.2); }
-        .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(13,31,60,0.12); border: 1px solid rgba(13,31,60,0.08); overflow: hidden; }
+        .ob-topnav a, .ob-topnav button { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing:0.01em; text-transform: none; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 4px; cursor: pointer; border: 1px solid rgba(19,26,43,0.18); background: transparent; color: #353d52; }
+        .ob-topnav button { color: #b3302b; border-color: rgba(179,48,43,0.2); }
+        .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(19,26,43,0.12); border: 1px solid rgba(19,26,43,0.08); overflow: hidden; }
         .ob-card-inner { padding: 2.5rem 2.5rem 1.5rem; }
-        .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid rgba(13,31,60,0.06); }
-        .ob-btn-back { padding: 0.9rem 2rem; background: transparent; border: 1px solid rgba(13,31,60,0.2); color: #5a6e82; font-family: Raleway, sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; border-radius: 4px; white-space: nowrap; }
-        .ob-btn-next { padding: 0.9rem 2.25rem; border: none; font-family: Raleway, sans-serif; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.15em; text-transform: uppercase; border-radius: 4px; transition: background 0.2s; white-space: nowrap; }
-        .ob-step-h2 { font-family: var(--font-playfair, "Playfair Display", serif); font-size: 1.9rem; font-weight: 600; }
+        .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid rgba(19,26,43,0.06); }
+        .ob-btn-back { padding: 0.9rem 2rem; background: transparent; border: 1px solid rgba(19,26,43,0.2); color: #565c6c; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; letter-spacing:0.01em; text-transform: none; cursor: pointer; border-radius: 4px; white-space: nowrap; }
+        .ob-btn-next { padding: 0.9rem 2.25rem; border: none; font-family: var(--font-body); font-size: 0.85rem; font-weight: 600; letter-spacing:0.01em; text-transform: none; border-radius: 4px; transition: background 0.2s; white-space: nowrap; }
+        .ob-step-h2 { font-family: var(--font-display); font-size: 1.9rem; font-weight: 600; }
         @keyframes obFieldIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
         .ob-step-anim > div > * { opacity: 0; animation: obFieldIn 0.55s ease forwards; }
         .ob-step-anim > div > *:nth-child(1)  { animation-delay: 0.05s; }
@@ -513,10 +513,10 @@ function OnboardingPage() {
           .ob-progress { margin-bottom: 0.75rem; }
           .ob-card-inner { padding: 1.1rem 1rem 0.9rem !important; }
           .ob-nav { padding: 0.85rem 1rem 1.25rem !important; }
-          .ob-btn-back { padding: 0.8rem 1rem !important; font-size: 0.75rem !important; }
-          .ob-btn-next { padding: 0.8rem 1rem !important; font-size: 0.75rem !important; flex: 1 !important; }
+          .ob-btn-back { padding: 0.8rem 1rem !important; font-size: 0.8rem !important; }
+          .ob-btn-next { padding: 0.8rem 1rem !important; font-size: 0.8rem !important; flex: 1 !important; }
           .ob-step-h2 { font-size: 1.5rem !important; }
-          .ob-topnav a, .ob-topnav button { font-size: 0.65rem !important; padding: 0.3rem 0.6rem !important; }
+          .ob-topnav a, .ob-topnav button { font-size: 0.8rem !important; padding: 0.3rem 0.6rem !important; }
         }
       `}</style>
 
@@ -531,23 +531,23 @@ function OnboardingPage() {
       <div className="ob-progress">
         <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-            <img src="/banduraa-logo.png" alt="Banduraa" className="ob-logo" style={{ objectFit: 'contain', borderRadius: '12px', boxShadow: '0 4px 20px rgba(13,31,60,0.12)' }} />
+            <img src="/banduraa-logo.png" alt="Banduraa" className="ob-logo" style={{ objectFit: 'contain', borderRadius: '12px', boxShadow: '0 4px 20px rgba(19,26,43,0.12)' }} />
           </Link>
         </div>
 
         {/* Progress bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: c.gold }}>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold }}>
             Step {step + 1} of {STEPS.length}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, color: '#fff', background: 'rgba(139,105,20,0.75)', padding: '0.2rem 0.6rem', borderRadius: '20px', letterSpacing: '0.05em' }}>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, color: '#fff', background: 'rgba(139,105,20,0.75)', padding: '0.2rem 0.6rem', borderRadius: '20px', letterSpacing: '0.01em' }}>
               ⏱ {STEP_TIME[step]}
             </span>
-            <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.9rem', color: c.sepia }}>{STEPS[step]}</span>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: c.sepia }}>{STEPS[step]}</span>
           </div>
         </div>
-        <div style={{ height: '3px', background: 'rgba(13,31,60,0.08)', borderRadius: '2px' }}>
+        <div style={{ height: '3px', background: 'rgba(19,26,43,0.08)', borderRadius: '2px' }}>
           <motion.div
             style={{ height: '100%', background: c.gold, borderRadius: '2px' }}
             initial={false}
@@ -560,7 +560,7 @@ function OnboardingPage() {
             <motion.div key={i}
               style={{ width: '6px', height: '6px', borderRadius: '50%' }}
               initial={false}
-              animate={{ background: i <= step ? c.gold : 'rgba(13,31,60,0.12)', scale: i === step ? 1.5 : 1 }}
+              animate={{ background: i <= step ? c.gold : 'rgba(19,26,43,0.12)', scale: i === step ? 1.5 : 1 }}
               transition={{ type: 'spring', stiffness: 300, damping: 18 }}
             />
           ))}
@@ -592,7 +592,7 @@ function OnboardingPage() {
 
           {error && (
             <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35 }}
-              style={{ marginTop: '1rem', background: 'rgba(158,42,43,0.07)', border: '1px solid rgba(158,42,43,0.2)', borderRadius: '4px', padding: '0.65rem 0.9rem', color: c.rose, fontSize: '0.9rem', fontFamily: '"Cormorant Garamond", serif', textAlign: 'center' }}>
+              style={{ marginTop: '1rem', background: 'rgba(179,48,43,0.07)', border: '1px solid rgba(179,48,43,0.2)', borderRadius: '4px', padding: '0.65rem 0.9rem', color: c.rose, fontSize: '0.9rem', fontFamily: 'var(--font-body)', textAlign: 'center' }}>
               {error}
             </motion.div>
           )}
@@ -605,7 +605,7 @@ function OnboardingPage() {
           <div style={{ display: 'flex', justifyContent: step > 0 ? 'space-between' : 'flex-end', width: '100%' }}>
             {step > 0 && (
               <motion.button onClick={() => { setDirection(-1); setStep(s => s - 1); setError('') }} disabled={saving} className="ob-btn-back"
-                whileHover={{ y: -1, borderColor: 'rgba(13,31,60,0.45)' }} whileTap={{ scale: 0.97 }}>
+                whileHover={{ y: -1, borderColor: 'rgba(19,26,43,0.45)' }} whileTap={{ scale: 0.97 }}>
                 ← Back
               </motion.button>
             )}
@@ -623,13 +623,13 @@ function OnboardingPage() {
               onClick={handleSave}
               disabled={saving}
               title="Save your progress on this step without continuing"
-              style={{ padding: '0.7rem 1.6rem', background: 'transparent', border: `1px solid rgba(13,31,60,0.22)`, color: c.navyMid, fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: '4px', cursor: saving ? 'default' : 'pointer', whiteSpace: 'nowrap' }}>
+              style={{ padding: '0.7rem 1.6rem', background: 'transparent', border: `1px solid rgba(19,26,43,0.22)`, color: c.navyMid, fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', borderRadius: '4px', cursor: saving ? 'default' : 'pointer', whiteSpace: 'nowrap' }}>
               💾 Save Progress
             </button>
             <button
               onClick={handleSaveAndExit}
               disabled={saving}
-              style={{ padding: '0.7rem 1.6rem', background: 'transparent', border: '1px solid rgba(13,31,60,0.22)', color: '#2c4a6e', fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: '4px', cursor: saving ? 'default' : 'pointer', whiteSpace: 'nowrap' }}>
+              style={{ padding: '0.7rem 1.6rem', background: 'transparent', border: '1px solid rgba(19,26,43,0.22)', color: '#353d52', fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', borderRadius: '4px', cursor: saving ? 'default' : 'pointer', whiteSpace: 'nowrap' }}>
               Save &amp; Exit
             </button>
           </div>
@@ -639,23 +639,23 @@ function OnboardingPage() {
             <AnimatePresence mode="wait">
             {autoSaveStatus === 'saving' && (
               <motion.p key="saving" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-                style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', color: c.sepia, margin: '0 0 0.3rem', letterSpacing: '0.06em' }}>↻ Auto-saving…</motion.p>
+                style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, margin: '0 0 0.3rem', letterSpacing: '0.01em' }}>↻ Auto-saving…</motion.p>
             )}
             {autoSaveStatus === 'saved' && (
               <motion.p key="saved"
                 initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0 }}
                 transition={{ type: 'spring', stiffness: 380, damping: 16 }}
-                style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', color: '#16a34a', margin: '0 0 0.3rem', letterSpacing: '0.06em' }}>✓ Progress saved</motion.p>
+                style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: '#16a34a', margin: '0 0 0.3rem', letterSpacing: '0.01em' }}>✓ Progress saved</motion.p>
             )}
             </AnimatePresence>
-            <p style={{ margin: 0, fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', color: '#7a8a9a', lineHeight: 1.55 }}>
+            <p style={{ margin: 0, fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: '#7a8a9a', lineHeight: 1.55 }}>
               Your progress is saved automatically as you type. Use <strong>Save Progress</strong> to save manually, or <strong>Save &amp; Exit</strong> to continue later — simply log back in to pick up exactly where you left off.
             </p>
           </div>
         </div>
       </div>
 
-      <p style={{ marginTop: '1rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.58rem', letterSpacing: '0.1em', color: c.sepia, textAlign: 'center' }}>
+      <p style={{ marginTop: '1rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', color: c.sepia, textAlign: 'center' }}>
         Your data is encrypted and private
       </p>
     </div>

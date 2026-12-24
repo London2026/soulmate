@@ -4,8 +4,8 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 const c = {
-  navy: '#0d1f3c', gold: '#c9a84c', ivory: '#f5f0e6',
-  sepia: '#5a6e82', border: 'rgba(201,168,76,0.2)', text: '#e8e3d8',
+  navy: '#fafaf8', gold: '#9c2722', ivory: '#131a2b',
+  sepia: '#565c6c', border: 'rgba(19,26,43,0.2)', text: '#131a2b',
 }
 
 const LABELS = ['', 'Not a good fit', 'Somewhat compatible', 'Decent connection', 'Really enjoyed it', 'Exceptional — a great match']
@@ -45,40 +45,40 @@ export default function FeedbackClient({
   }
 
   return (
-    <div style={{ background: '#0d1f3c', border: `1px solid ${c.border}`, borderRadius: 14, padding: 'clamp(1.25rem, 5vw, 2.5rem) clamp(1rem, 5vw, 2rem)', maxWidth: 480, width: '100%', position: 'relative', zIndex: 1, boxSizing: 'border-box' }}>
+    <div style={{ background: '#fafaf8', border: `1px solid ${c.border}`, borderRadius: 14, padding: 'clamp(1.25rem, 5vw, 2.5rem) clamp(1rem, 5vw, 2rem)', maxWidth: 480, width: '100%', position: 'relative', zIndex: 1, boxSizing: 'border-box' }}>
       <style>{`@media (max-width: 500px) { .fb-textarea { font-size: 16px !important; } }`}</style>
       {/* Header */}
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase', color: c.gold, margin: '0 0 0.4rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold, margin: '0 0 0.4rem' }}>
         ✦ Banduraa
       </p>
-      <h1 style={{ fontFamily: '"Playfair Display", Georgia, serif', fontSize: '1.6rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.35rem' }}>
+      <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.35rem' }}>
         {done ? 'Thank you' : 'How did it go?'}
       </h1>
-      <div style={{ height: '1px', background: 'linear-gradient(to right, #c9a84c, transparent)', marginBottom: '1.5rem' }} />
+      <div style={{ height: '1px', background: 'linear-gradient(to right, #9c2722, transparent)', marginBottom: '1.5rem' }} />
 
       {done ? (
         <>
           <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
             <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>🌹</div>
-            <p style={{ fontFamily: '"Playfair Display", Georgia, serif', fontSize: '1.15rem', color: c.ivory, margin: '0 0 0.75rem', lineHeight: 1.6 }}>
+            <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.15rem', color: c.ivory, margin: '0 0 0.75rem', lineHeight: 1.6 }}>
               Your feedback has been saved.
             </p>
-            <p style={{ fontFamily: 'Georgia, serif', fontSize: '0.95rem', color: c.sepia, lineHeight: 1.7, margin: '0 0 2rem' }}>
+            <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: c.sepia, lineHeight: 1.7, margin: '0 0 2rem' }}>
               Your response is private and helps us improve the quality of matches on Banduraa.
             </p>
           </div>
           <button onClick={() => router.push('/discover')}
-            style={{ width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg,#e8c876,#c9a84c)', color: '#0d1f3c', fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', border: 'none', borderRadius: 6, cursor: 'pointer' }}>
+            style={{ width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: 6, cursor: 'pointer' }}>
             Back to Discover
           </button>
         </>
       ) : (
         <>
-          <p style={{ fontFamily: 'Georgia, serif', fontSize: '1rem', color: c.sepia, lineHeight: 1.7, margin: '0 0 1.5rem' }}>
+          <p style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: c.sepia, lineHeight: 1.7, margin: '0 0 1.5rem' }}>
             Your meeting with <strong style={{ color: c.ivory }}>{otherFirstName}</strong>
             {dateStr ? ` on ${dateStr}` : ''} — how did it go?
           </p>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: c.sepia, margin: '0 0 0.75rem' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.sepia, margin: '0 0 0.75rem' }}>
             Your rating (required)
           </p>
 
@@ -95,14 +95,14 @@ export default function FeedbackClient({
             ))}
           </div>
           {(hovered || rating) > 0 && (
-            <p style={{ fontFamily: 'Georgia, serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.gold, margin: '0 0 1.5rem', minHeight: '1.3rem' }}>
+            <p style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal', fontSize: '0.9rem', color: c.gold, margin: '0 0 1.5rem', minHeight: '1.3rem' }}>
               {LABELS[hovered || rating]}
             </p>
           )}
           {!(hovered || rating) && <div style={{ marginBottom: '1.5rem' }} />}
 
           {/* Note */}
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.6rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: c.sepia, margin: '0 0 0.5rem' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.sepia, margin: '0 0 0.5rem' }}>
             Add a note (optional)
           </p>
           <textarea
@@ -112,22 +112,22 @@ export default function FeedbackClient({
             maxLength={500}
             rows={3}
             className="fb-textarea"
-            style={{ width: '100%', padding: '0.75rem', background: 'rgba(255,255,255,0.05)', border: `1px solid ${c.border}`, borderRadius: 6, color: c.ivory, fontFamily: 'Georgia, serif', fontSize: '1rem', lineHeight: 1.6, outline: 'none', resize: 'vertical', boxSizing: 'border-box', marginBottom: '0.4rem' }}
+            style={{ width: '100%', padding: '0.75rem', background: 'rgba(19,26,43,0.05)', border: `1px solid ${c.border}`, borderRadius: 6, color: c.ivory, fontFamily: 'var(--font-display)', fontSize: '1rem', lineHeight: 1.6, outline: 'none', resize: 'vertical', boxSizing: 'border-box', marginBottom: '0.4rem' }}
             onFocus={e => (e.target.style.borderColor = c.gold)}
             onBlur={e => (e.target.style.borderColor = c.border)}
           />
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', color: c.sepia, margin: '0 0 1.5rem', textAlign: 'right' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, margin: '0 0 1.5rem', textAlign: 'right' }}>
             {note.length}/500
           </p>
 
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', color: c.sepia, margin: '0 0 1.25rem', fontStyle: 'italic' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, margin: '0 0 1.25rem', fontStyle: 'normal' }}>
             Your feedback is completely private and never shared with other members.
           </p>
 
-          {error && <p style={{ color: '#f87171', fontSize: '0.85rem', marginBottom: '1rem' }}>{error}</p>}
+          {error && <p style={{ color: '#b91c1c', fontSize: '0.85rem', marginBottom: '1rem' }}>{error}</p>}
 
           <button onClick={handleSubmit} disabled={!rating || submitting}
-            style={{ width: '100%', padding: '0.85rem', background: rating ? 'linear-gradient(135deg,#e8c876,#c9a84c)' : 'rgba(201,168,76,0.15)', color: rating ? '#0d1f3c' : c.sepia, fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 800, letterSpacing: '0.15em', textTransform: 'uppercase', border: 'none', borderRadius: 6, cursor: rating && !submitting ? 'pointer' : 'default', opacity: submitting ? 0.6 : 1, transition: 'all 0.2s' }}>
+            style={{ width: '100%', padding: '0.85rem', background: rating ? 'linear-gradient(135deg,#b3302b,#9c2722)' : 'rgba(19,26,43,0.15)', color: rating ? '#fafaf8' : c.sepia, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: 6, cursor: rating && !submitting ? 'pointer' : 'default', opacity: submitting ? 0.6 : 1, transition: 'all 0.2s' }}>
             {submitting ? 'Saving…' : 'Submit Feedback'}
           </button>
         </>

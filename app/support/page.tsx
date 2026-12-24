@@ -5,17 +5,18 @@ import Link from 'next/link'
 import Navigation from '@/components/Navigation'
 import BottomNav from '@/components/BottomNav'
 import { createClient } from '@/lib/supabase/client'
+import SkyWaves from '@/components/SkyWaves'
 
 const c = {
-  bg: '#07111f',
-  navy: '#0d1f3c',
-  gold: '#8b6914',
-  goldLight: '#c9a84c',
-  sepia: '#5a6e82',
-  ivory: '#f5f0e6',
-  ivoryDim: '#bdb5a6',
-  border: 'rgba(201,168,76,0.18)',
-  rose: '#9e2a2b',
+  bg: '#d9eefb',
+  navy: '#d9eefb',
+  gold: '#9c2722',
+  goldLight: '#9c2722',
+  sepia: '#565c6c',
+  ivory: '#131a2b',
+  ivoryDim: '#454c5e',
+  border: 'rgba(19,26,43,0.18)',
+  rose: '#b3302b',
 }
 
 const SUBJECTS = [
@@ -56,11 +57,11 @@ const SOCIAL_LINKS = [
 const inp = {
   width: '100%',
   padding: '0.85rem 1rem',
-  border: '1px solid rgba(201,168,76,0.2)',
-  background: 'rgba(26,58,92,0.25)',
-  color: '#f5f0e6',
+  border: '1px solid rgba(19,26,43,0.2)',
+  background: '#fafaf8',
+  color: '#131a2b',
   fontSize: '1rem',
-  fontFamily: '"Cormorant Garamond", Georgia, serif',
+  fontFamily: 'var(--font-body)',
   outline: 'none',
   borderRadius: '6px',
   boxSizing: 'border-box' as const,
@@ -69,12 +70,12 @@ const inp = {
 
 const label = {
   display: 'block',
-  fontFamily: 'Raleway, sans-serif',
-  fontSize: '0.72rem',
+  fontFamily: 'var(--font-body)',
+  fontSize: '0.8rem',
   fontWeight: 600 as const,
-  letterSpacing: '0.16em',
-  textTransform: 'uppercase' as const,
-  color: '#5a6e82',
+  letterSpacing: '0.01em',
+  textTransform: 'none' as const,
+  color: '#565c6c',
   marginBottom: '0.5rem',
 }
 
@@ -120,7 +121,8 @@ export default function SupportPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #0d0a1a 0%, #07111f 45%, #0f0a18 100%)' }}>
+    <div style={{ minHeight: '100vh', background: '#d9eefb', isolation: 'isolate' }}>
+      <SkyWaves fixed />
       <style>{`
         .sup-main { max-width: 600px; margin: 0 auto; padding: 5.5rem 1.5rem 5rem; }
         @media (max-width: 600px) { .sup-main { padding: 5rem 1rem 7rem; } }
@@ -132,14 +134,14 @@ export default function SupportPage() {
 
         {/* Heading */}
         <div style={{ marginBottom: '1.75rem' }}>
-          <h1 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '2rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.4rem' }}>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.4rem' }}>
             Help &amp; Support
           </h1>
-          <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.05rem', color: c.sepia, margin: '0 0 1rem' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1.05rem', color: c.sepia, margin: '0 0 1rem' }}>
             We typically respond within 24 hours
           </p>
           <div style={{ height: '1px', background: `linear-gradient(to right, ${c.goldLight}, transparent)` }} />
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', color: c.sepia, marginTop: '0.85rem' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.78rem', color: c.sepia, marginTop: '0.85rem' }}>
             Prefer email? Reach us directly at{' '}
             <a href="mailto:support@banduraa.com" style={{ color: c.goldLight }}>support@banduraa.com</a>
           </p>
@@ -164,22 +166,22 @@ export default function SupportPage() {
 
         {status === 'sent' ? (
           /* Success state */
-          <div style={{ background: 'rgba(26,58,92,0.3)', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '3rem 2rem', textAlign: 'center' }}>
+          <div style={{ background: '#ffffff', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '3rem 2rem', textAlign: 'center' }}>
             <div style={{ fontSize: '3rem', marginBottom: '1rem' }}>✅</div>
-            <h2 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.5rem', color: c.ivory, margin: '0 0 0.75rem' }}>
+            <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: c.ivory, margin: '0 0 0.75rem' }}>
               Message sent!
             </h2>
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.05rem', color: c.ivoryDim, lineHeight: 1.7, margin: '0 0 1.75rem' }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: c.ivoryDim, lineHeight: 1.7, margin: '0 0 1.75rem' }}>
               Thank you for getting in touch. We have received your query and will get back to you at <strong style={{ color: c.ivory }}>{email}</strong> within 24 hours.
             </p>
             <Link href="/discover"
-              style={{ display: 'inline-block', padding: '0.75rem 2rem', background: `linear-gradient(135deg, #e8c876, ${c.goldLight})`, color: c.navy, fontFamily: 'Raleway, sans-serif', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', textDecoration: 'none', borderRadius: '4px' }}>
+              style={{ display: 'inline-block', padding: '0.75rem 2rem', background: '#9c2722', color: c.navy, fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', textDecoration: 'none', borderRadius: '4px' }}>
               Back to Discover
             </Link>
           </div>
         ) : (
           /* Form */
-          <form onSubmit={handleSubmit} style={{ background: 'rgba(26,58,92,0.2)', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+          <form onSubmit={handleSubmit} style={{ background: '#ffffff', border: `1px solid ${c.border}`, borderRadius: '12px', padding: '2rem', display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
 
             {/* Name */}
             <div>
@@ -189,7 +191,7 @@ export default function SupportPage() {
                 placeholder="e.g. Priya Sharma"
                 style={inp}
                 onFocus={e => (e.target.style.borderColor = c.goldLight)}
-                onBlur={e => (e.target.style.borderColor = 'rgba(201,168,76,0.2)')}
+                onBlur={e => (e.target.style.borderColor = 'rgba(19,26,43,0.2)')}
               />
             </div>
 
@@ -201,7 +203,7 @@ export default function SupportPage() {
                 placeholder="e.g. you@example.com"
                 style={inp}
                 onFocus={e => (e.target.style.borderColor = c.goldLight)}
-                onBlur={e => (e.target.style.borderColor = 'rgba(201,168,76,0.2)')}
+                onBlur={e => (e.target.style.borderColor = 'rgba(19,26,43,0.2)')}
               />
             </div>
 
@@ -212,7 +214,7 @@ export default function SupportPage() {
                 value={subject} onChange={e => setSubject(e.target.value)}
                 style={{ ...inp, appearance: 'auto' }}
                 onFocus={e => (e.target.style.borderColor = c.goldLight)}
-                onBlur={e => (e.target.style.borderColor = 'rgba(201,168,76,0.2)')}
+                onBlur={e => (e.target.style.borderColor = 'rgba(19,26,43,0.2)')}
               >
                 <option value="">Select a topic…</option>
                 {SUBJECTS.map(s => <option key={s} value={s}>{s}</option>)}
@@ -228,19 +230,19 @@ export default function SupportPage() {
                 rows={6}
                 style={{ ...inp, resize: 'vertical', lineHeight: 1.65 }}
                 onFocus={e => (e.target.style.borderColor = c.goldLight)}
-                onBlur={e => (e.target.style.borderColor = 'rgba(201,168,76,0.2)')}
+                onBlur={e => (e.target.style.borderColor = 'rgba(19,26,43,0.2)')}
               />
             </div>
 
             {errMsg && (
-              <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', color: '#f87171', margin: 0 }}>
+              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', color: '#b91c1c', margin: 0 }}>
                 {errMsg}
               </p>
             )}
 
             <button
               type="submit" disabled={status === 'sending'}
-              style={{ padding: '0.95rem', background: status === 'sending' ? 'rgba(26,58,92,0.5)' : `linear-gradient(135deg, #e8c876, ${c.goldLight})`, color: c.navy, fontFamily: 'Raleway, sans-serif', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', border: 'none', borderRadius: '6px', cursor: status === 'sending' ? 'default' : 'pointer', transition: 'opacity 0.2s' }}>
+              style={{ padding: '0.95rem', background: status === 'sending' ? 'rgba(19,26,43,0.25)' : '#9c2722', color: c.navy, fontFamily: 'var(--font-body)', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: '6px', cursor: status === 'sending' ? 'default' : 'pointer', transition: 'opacity 0.2s' }}>
               {status === 'sending' ? 'Sending…' : 'Send Message →'}
             </button>
 

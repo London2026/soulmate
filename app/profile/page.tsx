@@ -9,16 +9,16 @@ import MeetingCard from './MeetingCard'
 import AccountSettings from './AccountSettings'
 
 const c = {
-  bg: '#07111f',
-  navy: '#0d1f3c',
-  navyMid: '#1a3a5c',
-  gold: '#8b6914',
-  goldLight: '#c9a84c',
-  sepia: '#5a6e82',
-  ivory: '#f5f0e6',
-  ivoryDim: '#bdb5a6',
-  border: 'rgba(201,168,76,0.18)',
-  borderSub: 'rgba(201,168,76,0.08)',
+  bg: '#fafaf8',
+  navy: '#fafaf8',
+  navyMid: '#ffffff',
+  gold: '#9c2722',
+  goldLight: '#9c2722',
+  sepia: '#565c6c',
+  ivory: '#131a2b',
+  ivoryDim: '#454c5e',
+  border: 'rgba(19,26,43,0.18)',
+  borderSub: 'rgba(19,26,43,0.08)',
 }
 
 function isProfileUrl(s: string): boolean {
@@ -203,7 +203,7 @@ export default async function ProfilePage() {
   const idCountry = (profile as Record<string, unknown>).id_country as string | null ?? null
 
   return (
-    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #0d0a1a 0%, #07111f 45%, #0f0a18 100%)' }}>
+    <div style={{ minHeight: '100vh', background: 'linear-gradient(160deg, #0d0a1a 0%, #fafaf8 45%, #0f0a18 100%)' }}>
       <style>{`
         @keyframes roseFall {
           0%   { transform: translateY(-80px) translateX(0px) rotate(0deg) scale(1); opacity: 0; }
@@ -216,12 +216,12 @@ export default async function ProfilePage() {
         .prof-main { max-width: 860px; margin: 0 auto; padding: 5.5rem 1.5rem 5rem; }
         .prof-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 0.5rem; }
         .prof-h1 { font-size: 2rem; }
-        .prof-id-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; background: rgba(201,168,76,0.1); border: 1px solid rgba(201,168,76,0.35); border-radius: 8px; }
+        .prof-id-badge { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 1rem; background: rgba(19,26,43,0.1); border: 1px solid rgba(19,26,43,0.35); border-radius: 8px; }
         .prof-id-code { font-size: 1.25rem; }
         .prof-personality-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
         .prof-revealed-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
         .prof-card-info { padding: 1.5rem 1.5rem 1.25rem; }
-        .prof-detail-row { display: grid; grid-template-columns: 44% 1fr; padding: 0.85rem 0; border-bottom: 1px solid rgba(201,168,76,0.08); }
+        .prof-detail-row { display: grid; grid-template-columns: 44% 1fr; padding: 0.85rem 0; border-bottom: 1px solid rgba(19,26,43,0.08); }
         .prof-section { padding: 1.75rem 1.5rem 1.25rem; }
         @media (max-width: 600px) {
           .prof-main { padding: 5rem 0.75rem 7rem; }
@@ -240,7 +240,7 @@ export default async function ProfilePage() {
           .prof-main { padding: 4.5rem 0.5rem 7rem; }
         }
         .prof-edit-btn { transition: background 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease; }
-        .prof-edit-btn:hover { background: rgba(201,168,76,0.12); box-shadow: 0 0 20px rgba(201,168,76,0.3); transform: translateY(-1px); }
+        .prof-edit-btn:hover { background: rgba(19,26,43,0.12); box-shadow: 0 0 20px rgba(19,26,43,0.3); transform: translateY(-1px); }
         @media (prefers-reduced-motion: reduce) {
           .rose { animation: none; display: none; }
           .prof-edit-btn, .prof-edit-btn:hover { transition: none; transform: none; }
@@ -281,7 +281,7 @@ export default async function ProfilePage() {
 
       {/* Ambient glow */}
       <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', zIndex: 0,
-        background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(201,168,76,0.06) 0%, transparent 65%), radial-gradient(ellipse 40% 30% at 20% 80%, rgba(180,40,80,0.06) 0%, transparent 60%)' }} />
+        background: 'radial-gradient(ellipse 70% 50% at 50% 0%, rgba(19,26,43,0.06) 0%, transparent 65%), radial-gradient(ellipse 40% 30% at 20% 80%, rgba(180,40,80,0.06) 0%, transparent 60%)' }} />
 
       <Navigation />
 
@@ -290,19 +290,19 @@ export default async function ProfilePage() {
         {/* Header */}
         <FadeDown className="prof-header">
           <div>
-            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem' }}>
+            <h1 className="prof-h1" style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem' }}>
               My Profile
             </h1>
             {/* Profile ID */}
             <div className="prof-id-badge">
-              <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: c.sepia }}>Profile ID</span>
-              <span className="prof-id-code" style={{ fontFamily: '"Courier New", monospace', fontWeight: 900, color: c.goldLight, letterSpacing: '0.12em' }}>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.sepia }}>Profile ID</span>
+              <span className="prof-id-code" style={{ fontFamily: '"Courier New", monospace', fontWeight: 900, color: c.goldLight, letterSpacing: '0.01em' }}>
                 {(profile as Record<string, unknown>).member_id as string ?? '#' + user.id.slice(0, 8).toUpperCase()}
               </span>
             </div>
           </div>
           <Link href="/onboarding?edit=true" className="prof-edit-btn"
-            style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.goldLight, textDecoration: 'none', padding: '0.5rem 1rem', border: `1px solid rgba(201,168,76,0.35)`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
+            style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, textDecoration: 'none', padding: '0.5rem 1rem', border: `1px solid rgba(19,26,43,0.35)`, borderRadius: '6px', whiteSpace: 'nowrap' }}>
             ✏ Edit Profile
           </Link>
         </FadeDown>
@@ -314,20 +314,20 @@ export default async function ProfilePage() {
           {/* Info section */}
           <Reveal className="prof-card-info" style={{ borderBottom: `1px solid ${c.borderSub}` }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
-              <h2 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.8rem', fontWeight: 600, color: c.ivory, margin: 0 }}>
+              <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', fontWeight: 600, color: c.ivory, margin: 0 }}>
                 {profile.full_name}
               </h2>
               {profile.id_verified ? (
-                <span title="ID Verified" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#16a34a', background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', borderRadius: '20px', padding: '0.25rem 0.65rem' }}>
+                <span title="ID Verified" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: '#16a34a', background: 'rgba(22,163,74,0.1)', border: '1px solid rgba(22,163,74,0.3)', borderRadius: '20px', padding: '0.25rem 0.65rem' }}>
                   ✅ ID Verified
                 </span>
               ) : (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, letterSpacing: '0.08em', textTransform: 'uppercase', color: '#f59e0b', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: '20px', padding: '0.25rem 0.65rem' }}>
+                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.3rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', color: '#f59e0b', background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: '20px', padding: '0.25rem 0.65rem' }}>
                   🪪 ID Verification Pending
                 </span>
               )}
             </div>
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.2rem', color: c.ivoryDim, margin: 0 }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1.2rem', color: c.ivoryDim, margin: 0 }}>
               {profile.age} yrs · {profile.gender} · {profile.city}, {profile.country}
             </p>
           </Reveal>
@@ -346,13 +346,13 @@ export default async function ProfilePage() {
               )}
               {frontUrl && (
                 <div style={{ borderTop: `1px solid ${c.borderSub}`, padding: '1rem 1.5rem' }}>
-                  <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.75rem' }}>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.75rem' }}>
                     🤳 Reveal Photo (face)
                   </p>
                   <HoverZoom style={{ maxWidth: '320px', borderRadius: '8px', border: `1px solid ${c.border}` }}>
                     <img src={frontUrl} alt="Face photo" style={{ width: '100%', display: 'block', objectFit: 'cover' }} />
                   </HoverZoom>
-                  <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.82rem', color: c.sepia, margin: '0.5rem 0 0' }}>
+                  <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.82rem', color: c.sepia, margin: '0.5rem 0 0' }}>
                     Only shared with members you approve.
                   </p>
                 </div>
@@ -366,13 +366,13 @@ export default async function ProfilePage() {
               <ProfileSectionHeader icon="🎙" title="Voice Introduction" />
               {nativeVoiceUrl && (
                 <div>
-                  <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇮🇳 Mother Tongue</p>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇮🇳 Mother Tongue</p>
                   <VoicePlayer src={nativeVoiceUrl} accent={c.goldLight} />
                 </div>
               )}
               {voiceUrl && (
                 <div>
-                  <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇬🇧 English</p>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.5rem', opacity: 0.85 }}>🇬🇧 English</p>
                   <VoicePlayer src={voiceUrl} accent={c.goldLight} />
                 </div>
               )}
@@ -438,9 +438,9 @@ export default async function ProfilePage() {
                 <ProfileDetailRow label="Ethnicity"            value={p.pref_ethnicity as string} />
               </div>
               {otherPreferences && (
-                <div style={{ marginTop: '1rem', padding: '0.75rem', background: 'rgba(201,168,76,0.05)', borderRadius: '8px', border: '1px solid rgba(201,168,76,0.1)' }}>
-                  <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.4rem' }}>Other Preferences</p>
-                  <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: c.ivory, margin: 0, lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{otherPreferences}</p>
+                <div style={{ marginTop: '1rem', padding: '0.75rem', background: 'rgba(19,26,43,0.05)', borderRadius: '8px', border: '1px solid rgba(19,26,43,0.1)' }}>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.4rem' }}>Other Preferences</p>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', color: c.ivory, margin: 0, lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{otherPreferences}</p>
                 </div>
               )}
             </Reveal>
@@ -453,17 +453,17 @@ export default async function ProfilePage() {
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1rem', marginTop: '0.5rem' }}>
                 {personalityFields.map((f) => (
                   <div key={f.label}>
-                    <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.goldLight, margin: '0 0 0.4rem', opacity: 0.85 }}>{f.label}</p>
+                    <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.goldLight, margin: '0 0 0.4rem', opacity: 0.85 }}>{f.label}</p>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
                       {splitChips(f.value!).map((chip) => (
-                        <div key={chip} style={{ padding: '0.25rem 0.7rem', background: 'rgba(201,168,76,0.07)', border: '1px solid rgba(201,168,76,0.18)', borderRadius: '20px' }}>
+                        <div key={chip} style={{ padding: '0.25rem 0.7rem', background: 'rgba(19,26,43,0.07)', border: '1px solid rgba(19,26,43,0.18)', borderRadius: '20px' }}>
                           {isProfileUrl(chip) ? (
                             <a href={toFullUrl(chip)} target="_blank" rel="noopener noreferrer"
-                              style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', color: c.goldLight, textDecoration: 'underline' }}>
+                              style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: c.goldLight, textDecoration: 'underline' }}>
                               {shortProfileLabel(toFullUrl(chip))}
                             </a>
                           ) : (
-                            <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.9rem', color: c.ivory }}>{chip}</span>
+                            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: c.ivory }}>{chip}</span>
                           )}
                         </div>
                       ))}
@@ -479,17 +479,17 @@ export default async function ProfilePage() {
         {(idCountry || idDocumentUrl) && (
           <Reveal style={{ marginBottom: '2rem' }}>
             <SectionHeader title="ID Document" count={0} />
-            <div style={{ background: 'rgba(26,58,92,0.2)', border: `1px solid ${c.borderSub}`, borderRadius: '8px', padding: '1rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
+            <div style={{ background: '#ffffff', border: `1px solid ${c.borderSub}`, borderRadius: '8px', padding: '1rem', display: 'flex', flexWrap: 'wrap', gap: '1rem', alignItems: 'center' }}>
               {idDocumentUrl && (
                 <img src={idDocumentUrl} alt="ID document" style={{ width: '120px', height: '80px', objectFit: 'cover', borderRadius: '6px', border: `1px solid ${c.border}` }} />
               )}
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.35rem' }}>
                 {idCountry && (
-                  <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', color: c.ivory, margin: 0 }}>
-                    <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.14em', textTransform: 'uppercase', color: c.sepia }}>Country of ID: </span>{idCountry}
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '1rem', color: c.ivory, margin: 0 }}>
+                    <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.sepia }}>Country of ID: </span>{idCountry}
                   </p>
                 )}
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.sepia, margin: 0 }}>
+                <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.9rem', color: c.sepia, margin: 0 }}>
                   {profile.id_verified ? 'Verified ✅' : 'Pending review by the Banduraa team'}
                 </p>
               </div>
@@ -501,7 +501,7 @@ export default async function ProfilePage() {
         <Reveal style={{ marginBottom: '2rem' }}>
           <SectionHeader title="Who Revealed Your Photo" count={viewers.length} />
           {viewers.length === 0 ? (
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: c.sepia }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.95rem', color: c.sepia }}>
               No one has revealed your photo yet.
             </p>
           ) : (
@@ -517,7 +517,7 @@ export default async function ProfilePage() {
         <Reveal style={{ marginBottom: '2rem' }}>
           <SectionHeader title="Video Meetings" count={meetings.length} />
           {meetings.length === 0 ? (
-            <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.95rem', color: c.sepia }}>
+            <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.95rem', color: c.sepia }}>
               No video meeting requests yet.
             </p>
           ) : (
@@ -548,8 +548,8 @@ function ProfileDetailRow({ label, value }: { label: string; value: string | num
   if (!value) return null
   return (
     <div className="prof-detail-row">
-      <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.95rem', fontWeight: 700, color: '#f5f0e6', lineHeight: 1.3 }}>{label}</span>
-      <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.15rem', fontWeight: 500, color: '#f5f0e6', lineHeight: 1.4 }}>{value}</span>
+      <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', fontWeight: 700, color: '#131a2b', lineHeight: 1.3 }}>{label}</span>
+      <span style={{ fontFamily: 'var(--font-body)', fontSize: '1.15rem', fontWeight: 500, color: '#131a2b', lineHeight: 1.4 }}>{value}</span>
     </div>
   )
 }
@@ -558,7 +558,7 @@ function ProfileSectionHeader({ icon, title }: { icon: string; title: string }) 
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '0.25rem' }}>
       <span style={{ fontSize: '1.2rem' }}>{icon}</span>
-      <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '1.1rem', fontWeight: 800, letterSpacing: '0.06em', textTransform: 'uppercase', color: '#f5f0e6' }}>{title}</span>
+      <span style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', color: '#131a2b' }}>{title}</span>
     </div>
   )
 }
@@ -566,11 +566,11 @@ function ProfileSectionHeader({ icon, title }: { icon: string; title: string }) 
 function SectionHeader({ title, count }: { title: string; count: number }) {
   return (
     <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', marginBottom: '1rem' }}>
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.18em', textTransform: 'uppercase', color: '#c9a84c', margin: 0 }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: '#9c2722', margin: 0 }}>
         ✦ {title}
       </p>
       {count > 0 && (
-        <span style={{ width: '20px', height: '20px', borderRadius: '50%', background: '#c9a84c', color: '#0d1f3c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700 }}>
+        <span style={{ width: '20px', height: '20px', borderRadius: '50%', background: '#9c2722', color: '#fafaf8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700 }}>
           <CountUp value={count} duration={1} />
         </span>
       )}

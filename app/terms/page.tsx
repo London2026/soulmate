@@ -9,27 +9,27 @@ export const metadata: Metadata = {
 }
 
 const c = {
-  bg: '#07111f', navy: '#0d1f3c', gold: '#c9a84c',
-  ivory: '#f5f0e6', ivoryDim: '#bdb5a6', sepia: '#5a6e82',
-  border: 'rgba(201,168,76,0.15)',
+  bg: '#fafaf8', navy: '#fafaf8', gold: '#9c2722',
+  ivory: '#131a2b', ivoryDim: '#454c5e', sepia: '#565c6c',
+  border: 'rgba(19,26,43,0.15)',
 }
 
-const h2 = { fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '1.35rem', fontWeight: 600, color: c.ivory, margin: '2rem 0 0.75rem' } as const
-const p  = { fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '1.05rem', color: c.ivoryDim, lineHeight: 1.8, margin: '0 0 0.9rem' } as const
-const li = { fontFamily: '"Cormorant Garamond", Georgia, serif', fontSize: '1.05rem', color: c.ivoryDim, lineHeight: 1.8, marginBottom: '0.4rem' } as const
+const h2 = { fontFamily: 'var(--font-display)', fontSize: '1.35rem', fontWeight: 600, color: c.ivory, margin: '2rem 0 0.75rem' } as const
+const p  = { fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: c.ivoryDim, lineHeight: 1.8, margin: '0 0 0.9rem' } as const
+const li = { fontFamily: 'var(--font-body)', fontSize: '1.05rem', color: c.ivoryDim, lineHeight: 1.8, marginBottom: '0.4rem' } as const
 
 export default function TermsPage() {
   return (
     <div style={{ minHeight: '100vh', background: c.bg }}>
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.04) 0%, transparent 70%)' }} />
+      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(19,26,43,0.04) 0%, transparent 70%)' }} />
       <Navigation />
 
       <main style={{ maxWidth: '760px', margin: '0 auto', padding: '6rem 1.5rem 5rem' }}>
 
         <div style={{ marginBottom: '2rem' }}>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 600, letterSpacing: '0.2em', textTransform: 'uppercase', color: c.gold, margin: '0 0 0.5rem' }}>Legal</p>
-          <h1 style={{ fontFamily: 'var(--font-playfair, "Playfair Display", serif)', fontSize: '2.4rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem' }}>Terms of Service</h1>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', color: c.sepia, margin: 0 }}>Last updated: July 2026</p>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', color: c.gold, margin: '0 0 0.5rem' }}>Legal</p>
+          <h1 style={{ fontFamily: 'var(--font-display)', fontSize: '2.4rem', fontWeight: 600, color: c.ivory, margin: '0 0 0.5rem' }}>Terms of Service</h1>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, margin: 0 }}>Last updated: July 2026</p>
           <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginTop: '1.25rem' }} />
         </div>
 
@@ -151,11 +151,11 @@ export default function TermsPage() {
         </p>
 
         <div style={{ marginTop: '3rem', paddingTop: '1.5rem', borderTop: `1px solid ${c.border}`, display: 'flex', gap: '1.5rem' }}>
-          <Link href="/privacy" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.gold, textDecoration: 'none', letterSpacing: '0.06em' }}>Privacy Policy →</Link>
-          <Link href="/" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.sepia, textDecoration: 'none', letterSpacing: '0.06em' }}>← Back to Home</Link>
+          <Link href="/privacy" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.gold, textDecoration: 'none', letterSpacing: '0.01em' }}>Privacy Policy →</Link>
+          <Link href="/" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, textDecoration: 'none', letterSpacing: '0.01em' }}>← Back to Home</Link>
         </div>
 
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.sepia, lineHeight: 1.7, marginTop: '1.5rem' }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, lineHeight: 1.7, marginTop: '1.5rem' }}>
           banduraa.com is owned and operated by Oxyn AI Ltd, Company Registration Number: 17134431, Registered office: Brentford London.
         </p>
 

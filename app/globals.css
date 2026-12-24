@@ -21,8 +21,11 @@
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(to bottom, transparent, rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-body: var(--font-instrument), system-ui, sans-serif;
+  font-family: var(--font-body);
+  color: #131a2b;
+  background: #fafaf8;
   min-height: 100vh;
 }
 
@@ -37,7 +40,7 @@ body {
 
 .wave-bar:nth-child(odd) {
   animation-duration: 0.7s;
-  background: #f472b6;
+  background: #b3302b;
 }
 
 @keyframes pulse-ring {
@@ -85,7 +88,7 @@ body {
 }
 
 .gradient-text {
-  background: linear-gradient(135deg, #f472b6, #a78bfa);
+  background: linear-gradient(135deg, #b3302b, #9c2722);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -121,7 +124,7 @@ html, body { overflow-x: hidden; max-width: 100%; }
 }
 
 .chip.selected {
-  background: linear-gradient(135deg, #ec4899, #8b5cf6);
+  background: linear-gradient(135deg, #9c2722, #9c2722);
   color: white;
   border-color: transparent;
   box-shadow: 0 4px 15px rgba(236, 72, 153, 0.4);
