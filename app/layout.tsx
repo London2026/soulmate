@@ -1,11 +1,16 @@
 import './globals.css'
 import type { Metadata } from 'next'
-import { Fraunces, Instrument_Sans } from 'next/font/google'
+import { Fraunces, Instrument_Sans, Playfair_Display } from 'next/font/google'
 import { MotionProvider } from '@/components/motion'
 
 const fraunces = Fraunces({
   subsets: ['latin'],
   variable: '--font-fraunces',
+  display: 'swap',
+})
+const playfair = Playfair_Display({
+  subsets: ['latin'],
+  variable: '--font-playfair',
   display: 'swap',
 })
 const instrument = Instrument_Sans({
@@ -58,7 +63,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${fraunces.variable} ${instrument.variable} antialiased min-h-screen`}>
+      <body className={`${fraunces.variable} ${instrument.variable} ${playfair.variable} antialiased min-h-screen`}>
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
