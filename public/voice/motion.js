@@ -38,29 +38,6 @@
         .to('.hero-wave .wave-b', { strokeDashoffset: 0, duration: 2.1, ease: 'power2.inOut' }, 0.45);
     }
 
-    /* Hero photo: a slow pan, woman to man and back, so both are seen.
-       Moves object-position only; paused while the hero is off screen. */
-    var photo = document.querySelector('.hero-photo .hero-bg-img-el');
-    if (photo) {
-      var vertical = window.matchMedia('(max-width: 900px)').matches ? '20%' : '40%';
-      gsap.set(photo, { objectPosition: '0% ' + vertical });
-      var pan = gsap.to(photo, {
-        objectPosition: '100% ' + vertical,
-        duration: 14,
-        ease: 'sine.inOut',
-        repeat: -1,
-        yoyo: true,
-        repeatDelay: 1.5,
-        delay: 1.5
-      });
-      ScrollTrigger.create({
-        trigger: '.hero',
-        start: 'top bottom',
-        end: 'bottom top',
-        onToggle: function (self) { self.isActive ? pan.play() : pan.pause(); }
-      });
-    }
-
     if (progress) {
       gsap.set(progress, { scaleY: 0 });
       gsap.to(progress, {
@@ -71,6 +48,66 @@
     }
   });
 
+
+
+  /* Hero photo: a slow pan, woman to man and back, so both are seen.
+     The picture is widened to its full "cover" size and slid sideways with a
+     transform (smooth on phones). Rebuilt on resize; paused off screen. */
+  mm.add('(prefers-reduced-motion: no-preference)', function () {
+    var photo = document.querySelector('.hero-photo .hero-bg-img-el');
+    if (!photo) return;
+    var box = photo.parentElement;
+    var tween = null, visible = true, built = false;
+
+    function clear() {
+      if (tween) { tween.kill(); tween = null; }
+      gsap.set(photo, { clearProps: 'x,width,maxWidth,right,left,objectPosition' });
+      built = false;
+    }
+    function build() {
+      clear();
+      var W = box.clientWidth, H = box.clientHeight;
+      if (!W || !H) return;
+      var ratio = (photo.naturalWidth || 1672) / (photo.naturalHeight || 941);
+      var w = Math.max(W, H * ratio);
+      var travel = w - W;
+      if (travel < 8) return;
+      var vertical = window.matchMedia('(max-width: 900px)').matches ? '20%' : '40%';
+      gsap.set(photo, { width: w, maxWidth: 'none', left: 0, right: 'auto', objectPosition: '50% ' + vertical, x: 0 });
+      tween = gsap.to(photo, {
+        x: -travel,
+        duration: 14,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        repeatDelay: 1.5,
+        delay: 1.5,
+        force3D: true
+      });
+      if (!visible) tween.pause();
+      built = true;
+    }
+
+    var io = null;
+    if ('IntersectionObserver' in window) {
+      io = new IntersectionObserver(function (en) {
+        visible = en[0].isIntersecting;
+        if (tween) { visible ? tween.play() : tween.pause(); }
+      });
+      io.observe(box);
+    }
+    var timer = null;
+    function onResize() { clearTimeout(timer); timer = setTimeout(build, 200); }
+    window.addEventListener('resize', onResize);
+    if (photo.complete) build(); else photo.addEventListener('load', build, { once: true });
+
+    return function () {
+      window.removeEventListener('resize', onResize);
+      clearTimeout(timer);
+      if (io) io.disconnect();
+      clear();
+    };
+  });
 
   /* 3. Sky bands: faint sound-wave lines drift slowly. Built here so the page
         is complete without JS; paused while off screen, still for reduced motion. */
