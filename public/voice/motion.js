@@ -1,4 +1,4 @@
-/* Two moments of motion plus one quiet ambient loop:
+/* Two moments of motion plus two quiet ambient loops (hero photo pan, sky waves):
    1. Hero: the headline resolves word by word while the voice waveform draws.
    2. How it works: the timeline line draws as you scroll.
    Everything is visible by default; start states are set here, not in CSS. */
@@ -36,6 +36,29 @@
       tl.from('.hero h1 .w > span', { yPercent: 110, duration: 0.9, stagger: 0.09 })
         .to('.hero-wave .wave-a', { strokeDashoffset: 0, duration: 1.8, ease: 'power2.inOut' }, 0.25)
         .to('.hero-wave .wave-b', { strokeDashoffset: 0, duration: 2.1, ease: 'power2.inOut' }, 0.45);
+    }
+
+    /* Hero photo: a slow pan, woman to man and back, so both are seen.
+       Moves object-position only; paused while the hero is off screen. */
+    var photo = document.querySelector('.hero-photo .hero-bg-img-el');
+    if (photo) {
+      var vertical = window.matchMedia('(max-width: 900px)').matches ? '20%' : '40%';
+      gsap.set(photo, { objectPosition: '0% ' + vertical });
+      var pan = gsap.to(photo, {
+        objectPosition: '100% ' + vertical,
+        duration: 14,
+        ease: 'sine.inOut',
+        repeat: -1,
+        yoyo: true,
+        repeatDelay: 1.5,
+        delay: 1.5
+      });
+      ScrollTrigger.create({
+        trigger: '.hero',
+        start: 'top bottom',
+        end: 'bottom top',
+        onToggle: function (self) { self.isActive ? pan.play() : pan.pause(); }
+      });
     }
 
     if (progress) {
