@@ -64,11 +64,13 @@
   "description": "Voice-first matrimony platform"
 }
 </script>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,600;0,6..96,700;0,6..96,900;1,6..96,400;1,6..96,600&family=Raleway:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/fonts/instrument-sans/font.css">
 <style>
   :root {
-    --cream: #f4f1eb;
-    --parchment: #e8e3d8;
+    --cream: #fafaf8;
+    --parchment: #e7ecf3;
     --deep-brown: #0d1f3c;
     --warm-brown: #1a3a5c;
     --burgundy: #1b3a6b;
@@ -86,7 +88,7 @@
   html { scroll-behavior: smooth; overflow-x: hidden; }
 
   body {
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     background-color: var(--cream);
     color: var(--text-dark);
     overflow-x: hidden;
@@ -114,7 +116,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(245, 239, 224, 0.95);
+    background: rgba(250,250,248, 0.95);
     border-bottom: 1px solid rgba(139, 111, 71, 0.3);
     backdrop-filter: blur(8px);
   }
@@ -139,7 +141,7 @@
   }
 
   .nav-links a {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.8rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -151,7 +153,7 @@
   .nav-links a:hover { color: var(--burgundy); }
 
   .nav-cta {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.78rem;
     letter-spacing: 0.12em;
     text-transform: uppercase;
@@ -167,7 +169,7 @@
   .nav-cta:hover { background: var(--warm-brown); box-shadow: 0 0 20px rgba(201,168,76,0.5); }
 
   .nav-signin-btn {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.12em;
@@ -195,7 +197,7 @@
     padding: 8rem 2rem 4rem;
     position: relative;
     overflow: hidden;
-    background: #f4f1eb;
+    background: #fafaf8;
   }
 
   
@@ -249,7 +251,7 @@
   }
 
   .hero h1 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: clamp(2rem, 5vw, 3.8rem);
     font-weight: 700;
     color: var(--burgundy);
@@ -270,7 +272,7 @@
   }
 
   .hero-tagline {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.8rem;
     letter-spacing: 0.35em;
     text-transform: uppercase;
@@ -288,7 +290,7 @@
   }
 
   .hero-divider span {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -320,7 +322,7 @@
   }
 
   .btn-primary {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.82rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -343,7 +345,7 @@
   }
 
   .btn-outline {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.82rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -376,7 +378,7 @@
   }
 
   .scroll-hint span {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.68rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
@@ -411,7 +413,7 @@
   }
 
   .section-label {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.35em;
     text-transform: uppercase;
@@ -421,7 +423,7 @@
   }
 
   .section-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: clamp(2rem, 4vw, 3rem);
     font-weight: 700;
     color: var(--deep-brown);
@@ -479,7 +481,7 @@
     color: var(--light-gold);
     text-align: center;
     padding: 0.8rem;
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.78rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -534,7 +536,7 @@
   }
 
   .profile-name {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.4rem;
     font-weight: 600;
     color: var(--cream);
@@ -542,7 +544,7 @@
   }
 
   .profile-meta {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -566,7 +568,7 @@
   .profile-field:last-of-type { border-bottom: none; }
 
   .field-label {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.68rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -582,7 +584,7 @@
     background: rgba(124,31,31,0.08);
     border: 1px solid var(--burgundy);
     color: var(--burgundy);
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -631,7 +633,7 @@
     background: rgba(0,0,0,0.4);
     padding: 0.3rem 0.6rem;
     border-radius: 2px;
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.62rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -680,12 +682,12 @@
     width: 56px;
     height: 56px;
     border-radius: 50%;
-    background: var(--cream, #f5efe0);
+    background: var(--cream, #fafaf8);
     border: 2px solid rgba(139,111,71,0.32);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 0.88rem;
     font-weight: 700;
     color: var(--deep-brown, #2c1a0e);
@@ -717,7 +719,7 @@
 
   .ts-icon  { font-size: 1.8rem; margin-bottom: 0.55rem; display: block; }
   .ts-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.02rem;
     font-weight: 600;
     color: var(--deep-brown, #2c1a0e);
@@ -907,7 +909,7 @@
   }
 
   .meeting-feat-item h4 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--deep-brown);
@@ -1051,7 +1053,7 @@
   }
 
   .personality-card h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.2rem;
     font-weight: 600;
     color: var(--deep-brown);
@@ -1073,7 +1075,7 @@
   }
 
   .tag {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.65rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -1088,7 +1090,7 @@
 
   .pricing-section .section-title { color: var(--cream); }
   .pricing-section .section-label { color: var(--light-gold); }
-  .pricing-section .section-sub { color: rgba(245,239,224,0.6); }
+  .pricing-section .section-sub { color: rgba(250,250,248,0.6); }
 
   .pricing-grid {
     display: grid;
@@ -1140,7 +1142,7 @@
     transform: translateX(-50%);
     background: var(--light-gold);
     color: var(--deep-brown);
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.65rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -1149,7 +1151,7 @@
   }
 
   .pricing-name {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.75rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
@@ -1158,7 +1160,7 @@
   }
 
   .pricing-price {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 3.5rem;
     font-weight: 700;
     color: var(--cream);
@@ -1173,10 +1175,10 @@
   }
 
   .pricing-period {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.15em;
-    color: rgba(245,239,224,0.5);
+    color: rgba(250,250,248,0.5);
     margin-bottom: 2rem;
     margin-top: 0.3rem;
   }
@@ -1188,7 +1190,7 @@
 
   .pricing-features li {
     font-size: 0.95rem;
-    color: rgba(245,239,224,0.8);
+    color: rgba(250,250,248,0.8);
     padding: 0.6rem 0;
     border-bottom: 1px solid rgba(212,168,67,0.15);
     display: flex;
@@ -1205,17 +1207,17 @@
   }
 
   .pricing-features li.unavailable {
-    color: rgba(245,239,224,0.28);
+    color: rgba(250,250,248,0.28);
     border-bottom-color: rgba(212,168,67,0.07);
   }
 
   .pricing-features li.unavailable::before {
     content: '✕';
-    color: rgba(245,239,224,0.22);
+    color: rgba(250,250,248,0.22);
   }
 
   .btn-gold {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.78rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -1232,7 +1234,7 @@
   .btn-gold:hover { background: var(--gold); }
 
   .btn-gold-outline {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.78rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -1275,7 +1277,7 @@
   }
 
   .safety-item h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.05rem;
     color: var(--deep-brown);
     margin-bottom: 0.5rem;
@@ -1309,7 +1311,7 @@
     background: #fff;
     border: 1px solid rgba(13,31,60,0.14);
     border-radius: 50px;
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.88rem;
     font-weight: 600;
     color: var(--deep-brown);
@@ -1334,7 +1336,7 @@
   }
   .global-stat { text-align: center; }
   .global-stat-number {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 2.4rem;
     font-weight: 700;
     color: var(--burgundy);
@@ -1342,7 +1344,7 @@
     line-height: 1;
   }
   .global-stat-label {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.75rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -1376,7 +1378,7 @@
   }
 
   .health-card-body h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.55rem;
     font-weight: 600;
     color: var(--deep-brown);
@@ -1397,7 +1399,7 @@
     background: rgba(158,42,43,0.07);
     border: 1px solid rgba(158,42,43,0.2);
     color: var(--rose);
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.1em;
@@ -1442,7 +1444,7 @@
   }
 
   .form-label {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.68rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -1453,7 +1455,7 @@
     padding: 0.8rem 1rem;
     border: 1px solid rgba(139,111,71,0.4);
     background: rgba(255,255,255,0.7);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 1rem;
     color: var(--text-dark);
     outline: none;
@@ -1468,7 +1470,7 @@
     padding: 0.8rem 1rem;
     border: 1px solid rgba(139,111,71,0.4);
     background: rgba(255,255,255,0.7);
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 1rem;
     color: var(--text-dark);
     outline: none;
@@ -1527,7 +1529,7 @@
   }
 
   .usp-item {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.75rem;
     letter-spacing: 0.3em;
     text-transform: uppercase;
@@ -1562,7 +1564,7 @@
   .usp-card-icon { font-size: 2rem; margin-bottom: 1rem; }
 
   .usp-card h3 {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.1rem;
     color: var(--cream);
     margin-bottom: 0.7rem;
@@ -1571,7 +1573,7 @@
 
   .usp-card p {
     font-size: 0.9rem;
-    color: rgba(245,239,224,0.6);
+    color: rgba(250,250,248,0.6);
     line-height: 1.7;
   }
 
@@ -1606,11 +1608,11 @@
   }
 
   .footer-links a {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: rgba(245,239,224,0.4);
+    color: rgba(250,250,248,0.4);
     text-decoration: none;
     transition: color 0.3s;
   }
@@ -1637,7 +1639,7 @@
     height: 38px;
     border-radius: 50%;
     border: 1px solid rgba(212,168,67,0.18);
-    color: rgba(245,239,224,0.5);
+    color: rgba(250,250,248,0.5);
     transition: color 0.3s, border-color 0.3s, transform 0.3s;
   }
 
@@ -1653,7 +1655,7 @@
     border-top: 1px solid rgba(212,168,67,0.1);
     padding-top: 2rem;
     font-size: 0.85rem;
-    color: rgba(245,239,224,0.3);
+    color: rgba(250,250,248,0.3);
   }
 
   /* CURSOR GLOW */
@@ -1744,7 +1746,7 @@
   .modal-close:hover { color: #1b3a6b; }
 
   .modal-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.7rem;
     font-weight: 700;
     font-style: italic;
@@ -1754,7 +1756,7 @@
   }
 
   .modal-subtitle {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.65rem;
     letter-spacing: 0.25em;
     text-transform: uppercase;
@@ -1771,7 +1773,7 @@
   }
 
   .modal-tab {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -1832,7 +1834,7 @@
   .m-group { display: flex; flex-direction: column; gap: 0.3rem; }
 
   .m-label {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.62rem;
     letter-spacing: 0.2em;
     text-transform: uppercase;
@@ -1844,7 +1846,7 @@
     padding: 0.65rem 0.8rem;
     background: rgba(255,255,255,0.75);
     border: 1px solid #d6cfc4;
-    font-family: 'Cormorant Garamond', serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.95rem;
     color: #1a1208;
     outline: none;
@@ -1875,7 +1877,7 @@
     margin-top: 1.5rem;
     background: #1b3a6b;
     color: #fff;
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.75rem;
     letter-spacing: 0.22em;
     text-transform: uppercase;
@@ -1898,7 +1900,7 @@
     padding: 0.9rem;
     background: transparent;
     color: #6b5a3e;
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.15em;
     text-transform: uppercase;
@@ -1923,7 +1925,7 @@
     height: 56px;
     border: 1px solid #d6cfc4;
     background: rgba(255,255,255,0.75);
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.5rem;
     text-align: center;
     color: #1b2d4f;
@@ -1963,7 +1965,7 @@
   .toast.show { transform: translateX(0); }
 
   .toast-title {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1rem;
     font-weight: 600;
     margin-bottom: 0.3rem;
@@ -1971,7 +1973,7 @@
   }
 
   .toast-msg {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     letter-spacing: 0.1em;
     opacity: 0.7;
@@ -1992,7 +1994,7 @@
     background: transparent;
     border: 1px solid rgba(139,111,71,0.4);
     color: var(--sepia);
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.68rem;
     letter-spacing: 0.18em;
     text-transform: uppercase;
@@ -2048,7 +2050,7 @@
   }
 
   .flow-label {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 0.95rem;
     color: var(--deep-brown);
     font-style: italic;
@@ -2102,7 +2104,7 @@
   }
   .mobile-menu.open { display: flex; }
   .mobile-menu-brand {
-    font-family: 'Playfair Display', serif;
+    font-family: 'Fraunces', serif;
     font-size: 1.25rem;
     font-style: italic;
     color: var(--cream);
@@ -2117,12 +2119,12 @@
     margin: 0.85rem 0;
   }
   .mobile-menu a {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.78rem;
     font-weight: 600;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: rgba(245,240,230,0.85);
+    color: rgba(250,250,248,0.85);
     text-decoration: none;
     padding: 0.5rem 1rem;
     transition: color 0.2s;
@@ -2136,12 +2138,12 @@
     margin-top: 1.5rem;
   }
   .mobile-menu-signin {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     font-weight: 600;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: rgba(245,240,230,0.6);
+    color: rgba(250,250,248,0.6);
     text-decoration: none;
     border: 1px solid rgba(255,255,255,0.15);
     padding: 0.5rem 1.8rem;
@@ -2150,7 +2152,7 @@
   }
   .mobile-menu-signin:hover { color: var(--cream); border-color: rgba(255,255,255,0.35); }
   .mobile-menu-cta {
-    font-family: 'Raleway', sans-serif;
+    font-family: 'Instrument Sans', system-ui, sans-serif;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.15em;
@@ -2166,7 +2168,7 @@
     position: absolute;
     top: 1.2rem; right: 1.4rem;
     background: none; border: none;
-    color: rgba(245,240,230,0.5); font-size: 1.5rem;
+    color: rgba(250,250,248,0.5); font-size: 1.5rem;
     cursor: pointer; line-height: 1;
     transition: color 0.2s;
   }
@@ -2287,9 +2289,9 @@
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba(245,240,230,0.70) 0%,
-      rgba(245,240,230,0.55) 50%,
-      rgba(245,240,230,0.78) 100%
+      rgba(250,250,248,0.70) 0%,
+      rgba(250,250,248,0.55) 50%,
+      rgba(250,250,248,0.78) 100%
     );
     z-index: 1;
   }
@@ -2416,9 +2418,9 @@
     .hero-bg-overlay {
       background: linear-gradient(
         to bottom,
-        rgba(245,240,230,0.80) 0%,
-        rgba(245,240,230,0.65) 50%,
-        rgba(245,240,230,0.85) 100%
+        rgba(250,250,248,0.80) 0%,
+        rgba(250,250,248,0.65) 50%,
+        rgba(250,250,248,0.85) 100%
       );
     }
   }
@@ -2427,6 +2429,7 @@
     z-index: 2;
   }
 </style>
+<link rel="stylesheet" href="/voice-first.css">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
   const supabase = window.supabase.createClient(
@@ -2460,14 +2463,14 @@
 
       authArea.innerHTML = `
         <div style="display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap;">
-          <span class="nav-user-name" style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--text-mid);font-style:italic;">
+          <span class="nav-user-name" style="font-family:'Instrument Sans',serif;font-size:1rem;color:var(--text-mid);font-style:italic;">
             ${name}
           </span>
-          <span class="nav-plan-badge" style="font-family:'Raleway',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.2rem 0.65rem;background:rgba(139,105,20,0.08);border:1px solid rgba(139,105,20,0.3);color:var(--gold);border-radius:20px;">
+          <span class="nav-plan-badge" style="font-family:'Instrument Sans',sans-serif;font-size:0.55rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;padding:0.2rem 0.65rem;background:rgba(139,105,20,0.08);border:1px solid rgba(139,105,20,0.3);color:var(--gold);border-radius:20px;">
             Free Plan
           </span>
           <a href="${profileHref}" class="nav-cta" style="margin:0;text-decoration:none;">${profileLabel}</a>
-          <button onclick="handleSignOut()" style="font-family:'Raleway',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);background:none;border:1px solid rgba(90,110,130,0.3);border-radius:4px;cursor:pointer;padding:0.45rem 0.75rem;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--burgundy)';this.style.color='var(--burgundy)'" onmouseout="this.style.borderColor='rgba(90,110,130,0.3)';this.style.color='var(--sepia)'">
+          <button onclick="handleSignOut()" style="font-family:'Instrument Sans',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--sepia);background:none;border:1px solid rgba(90,110,130,0.3);border-radius:4px;cursor:pointer;padding:0.45rem 0.75rem;transition:all 0.2s;" onmouseover="this.style.borderColor='var(--burgundy)';this.style.color='var(--burgundy)'" onmouseout="this.style.borderColor='rgba(90,110,130,0.3)';this.style.color='var(--sepia)'">
             Sign Out
           </button>
         </div>
@@ -2543,42 +2546,28 @@
 </div>
 
 <!-- HERO -->
-<header class="hero">
-  <div class="hero-bg-wrap"><img class="hero-bg-img-el" src="/banduraa-hero-bg.png" alt=""></div>
-  <div class="hero-bg-overlay"></div>
-  <div class="hero-sparkles" aria-hidden="true">
-    <span style="left:6%;  font-size:0.8rem; --dur:14s; --delay:0s;    --op:0.45;">✦</span>
-    <span style="left:14%; font-size:0.55rem;--dur:18s; --delay:4s;    --op:0.35;">✦</span>
-    <span style="left:23%; font-size:1rem;   --dur:12s; --delay:7s;    --op:0.5;">✦</span>
-    <span style="left:34%; font-size:0.6rem; --dur:20s; --delay:2s;    --op:0.3;">✦</span>
-    <span style="left:45%; font-size:0.75rem;--dur:15s; --delay:9s;    --op:0.4;">✦</span>
-    <span style="left:55%; font-size:0.5rem; --dur:19s; --delay:5.5s;  --op:0.35;">✦</span>
-    <span style="left:64%; font-size:0.9rem; --dur:13s; --delay:1s;    --op:0.5;">✦</span>
-    <span style="left:73%; font-size:0.6rem; --dur:17s; --delay:8s;    --op:0.3;">✦</span>
-    <span style="left:82%; font-size:0.8rem; --dur:14s; --delay:3.5s;  --op:0.45;">✦</span>
-    <span style="left:91%; font-size:0.55rem;--dur:21s; --delay:6.5s;  --op:0.35;">✦</span>
-    <span style="left:38%; font-size:0.45rem;--dur:16s; --delay:11s;   --op:0.3;">✦</span>
-    <span style="left:68%; font-size:0.5rem; --dur:18s; --delay:12.5s; --op:0.3;">✦</span>
+<header class="hero" id="top">
+  <div class="hero-panel">
+    <div class="hero-scene" id="heroScene" aria-hidden="true"></div>
+    <div class="hero-copy">
+      <h1 id="heroTitle">Hear them before you see them.</h1>
+      <svg class="hero-wave" viewBox="0 0 520 60" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path class="wave-a" d="M0 30 C 20 30, 24 12, 40 12 S 60 48, 80 48 S 96 6, 120 6 S 140 54, 160 54 S 176 18, 196 18 S 214 42, 234 42 S 250 26, 270 26 S 290 36, 310 36 S 330 28, 350 28 S 380 32, 410 31 S 470 30, 520 30"/>
+        <path class="wave-b" d="M0 30 C 30 30, 40 22, 60 22 S 90 40, 110 40 S 140 14, 170 14 S 200 46, 230 46 S 260 22, 290 22 S 330 38, 360 36 S 440 30, 520 30"/>
+      </svg>
+      <p class="hero-desc">
+        Banduraa is a privacy-first matrimony platform where you truly know someone before you see them. Hear their voice. Discover their passions. Then, and only then, reveal their face.
+      </p>
+      <div class="hero-buttons">
+        <button class="btn-primary" onclick="openModal()">Start Your Journey</button>
+        <a href="#demo" class="btn-outline">Browse Profiles</a>
+      </div>
+      <p class="hero-tagline">Voice before face. Personality before photos. Privacy first.</p>
+    </div>
   </div>
-  <h1>Bound by Destiny, <em>United in Love</em></h1>
-
-  <p class="hero-tagline">✦ Voice Before Face · Personality Before Photos · Privacy First ✦</p>
-
-  <div class="hero-divider">
-    <div class="ornament-line"></div>
-    <span>A New Way to Find Love</span>
-    <div class="ornament-line"></div>
-  </div>
-
-  <p class="hero-desc">
-    Banduraa is a privacy-first matrimony platform where you truly know someone before you see them. Hear their voice. Discover their passions. Then, and only then, reveal their face.
-  </p>
-
-  <div class="hero-buttons">
-    <button class="btn-primary" onclick="openModal()">Start Your Journey</button>
-    <a href="#demo" class="btn-outline">Browse Profiles</a>
-  </div>
-
+  <figure class="hero-photo">
+    <img class="hero-bg-img-el" src="/banduraa-hero-bg.png" alt="A woman playing a bandura while a man looks on, both seated outdoors in embroidered clothing" width="1672" height="941" fetchpriority="high">
+  </figure>
 </header>
 
 <!-- DEMO PROFILES -->
@@ -2605,8 +2594,8 @@
           </div>
           <div class="profile-avatar" style="position:relative;z-index:2;border-color:rgba(201,168,76,0.8);">
             <svg class="avatar-silhouette" viewBox="0 0 60 80" fill="none">
-              <ellipse cx="30" cy="22" rx="14" ry="15" fill="#f4f1eb"/>
-              <path d="M8 75 Q8 48 30 46 Q52 48 52 75" fill="#f4f1eb"/>
+              <ellipse cx="30" cy="22" rx="14" ry="15" fill="#fafaf8"/>
+              <path d="M8 75 Q8 48 30 46 Q52 48 52 75" fill="#fafaf8"/>
             </svg>
           </div>
           <div class="profile-name" style="position:relative;z-index:2;">Oliver H.</div>
@@ -2650,9 +2639,9 @@
           </div>
           <div class="profile-avatar" style="position:relative;z-index:2;border-color:rgba(201,168,76,0.8);">
             <svg class="avatar-silhouette" viewBox="0 0 60 80" fill="none">
-              <ellipse cx="30" cy="20" rx="12" ry="14" fill="#f4f1eb"/>
-              <path d="M10 75 Q10 46 30 44 Q50 46 50 75" fill="#f4f1eb"/>
-              <path d="M18 18 Q20 8 30 8 Q42 10 42 20" fill="none" stroke="#f4f1eb" stroke-width="3"/>
+              <ellipse cx="30" cy="20" rx="12" ry="14" fill="#fafaf8"/>
+              <path d="M10 75 Q10 46 30 44 Q50 46 50 75" fill="#fafaf8"/>
+              <path d="M18 18 Q20 8 30 8 Q42 10 42 20" fill="none" stroke="#fafaf8" stroke-width="3"/>
             </svg>
           </div>
           <div class="profile-name" style="position:relative;z-index:2;">Charlotte W.</div>
@@ -2691,7 +2680,7 @@
       <div class="profile-card reveal">
         <div class="profile-card-top oliver-card-top james-card-top">
           <div class="reveal-locked">🔒 Face Hidden</div>
-          <div class="profile-name" style="position:relative;z-index:2;color:#f5efe0;">James T.</div>
+          <div class="profile-name" style="position:relative;z-index:2;color:#fafaf8;">James T.</div>
           <div class="profile-meta" style="position:relative;z-index:2;">30 · Edinburgh, Scotland · Architect</div>
         </div>
         <div class="profile-card-body">
@@ -2728,7 +2717,7 @@
       <div class="profile-card reveal">
         <div class="profile-card-top oliver-card-top sophie-card-top">
           <div class="reveal-locked">🔒 Face Hidden</div>
-          <div class="profile-name" style="position:relative;z-index:2;color:#f5efe0;">Sophie B.</div>
+          <div class="profile-name" style="position:relative;z-index:2;color:#fafaf8;">Sophie B.</div>
           <div class="profile-meta" style="position:relative;z-index:2;">27 · Bristol, England · Nurse</div>
         </div>
         <div class="profile-card-body">
@@ -3046,14 +3035,14 @@
 
       <!-- Card 1 -->
       <div class="reveal" style="background:#fff; border-radius:1.25rem; padding:2rem; box-shadow:0 4px 24px rgba(13,31,60,0.07); display:flex; flex-direction:column; gap:1.5rem;">
-        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Playfair Display',serif;">&ldquo;</span>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
+        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Fraunces',serif;">&ldquo;</span>
+        <p style="font-family:'Instrument Sans',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
           We matched on hiking and Netflix documentaries, had two wonderful video calls, and got engaged four months later. Banduraa felt safe and genuine from day one.
         </p>
         <div style="display:flex; align-items:center; gap:0.9rem;">
           <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--rose),var(--burgundy)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💑</div>
           <div>
-            <p style="font-family:'Playfair Display',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Emma &amp; James</p>
+            <p style="font-family:'Fraunces',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Emma &amp; James</p>
             <p style="font-size:0.8rem; color:var(--text-light);">London, UK</p>
           </div>
         </div>
@@ -3061,14 +3050,14 @@
 
       <!-- Card 2 -->
       <div class="reveal" style="background:#fff; border-radius:1.25rem; padding:2rem; box-shadow:0 4px 24px rgba(13,31,60,0.07); display:flex; flex-direction:column; gap:1.5rem;">
-        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Playfair Display',serif;">&ldquo;</span>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
+        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Fraunces',serif;">&ldquo;</span>
+        <p style="font-family:'Instrument Sans',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
           The voice intro was what made me say yes to the first call. You can feel so much more from a voice than a profile photo.
         </p>
         <div style="display:flex; align-items:center; gap:0.9rem;">
           <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--rose),var(--burgundy)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💑</div>
           <div>
-            <p style="font-family:'Playfair Display',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Sarah &amp; Michael</p>
+            <p style="font-family:'Fraunces',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Sarah &amp; Michael</p>
             <p style="font-size:0.8rem; color:var(--text-light);">Toronto, Canada</p>
           </div>
         </div>
@@ -3076,14 +3065,14 @@
 
       <!-- Card 3 -->
       <div class="reveal" style="background:#fff; border-radius:1.25rem; padding:2rem; box-shadow:0 4px 24px rgba(13,31,60,0.07); display:flex; flex-direction:column; gap:1.5rem;">
-        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Playfair Display',serif;">&ldquo;</span>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
+        <span style="font-size:2rem; color:var(--rose); line-height:1; font-family:'Fraunces',serif;">&ldquo;</span>
+        <p style="font-family:'Instrument Sans',serif; font-size:1.1rem; line-height:1.7; color:var(--text-mid); flex:1;">
           I loved that my photo stayed private until I was ready. It takes so much pressure off. I finally felt in control of my own story.
         </p>
         <div style="display:flex; align-items:center; gap:0.9rem;">
           <div style="width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,var(--rose),var(--burgundy)); display:flex; align-items:center; justify-content:center; font-size:1.3rem; flex-shrink:0;">💑</div>
           <div>
-            <p style="font-family:'Playfair Display',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Aisha &amp; Daniel</p>
+            <p style="font-family:'Fraunces',serif; font-weight:600; color:var(--text-dark); font-size:1rem;">Aisha &amp; Daniel</p>
             <p style="font-size:0.8rem; color:var(--text-light);">New York, USA</p>
           </div>
         </div>
@@ -3100,7 +3089,7 @@
       <span class="section-label">Membership</span>
       <h2 class="section-title" style="color: var(--cream);">Simple, Honest <em style="color:var(--light-gold);">Pricing</em></h2>
       <div class="ornament-divider"><span class="ornament-heart" style="color: var(--light-gold);">♥</span></div>
-      <p class="section-sub" style="color: rgba(245,239,224,0.6);">Start free for your first month — no card required. Upgrade whenever you're ready.</p>
+      <p class="section-sub" style="color: rgba(250,250,248,0.6);">Start free for your first month — no card required. Upgrade whenever you're ready.</p>
     </div>
 
     <div class="pricing-grid">
@@ -3121,8 +3110,8 @@
           <li>2 video meetings per month (mutual like required)</li>
         </ul>
         <button class="btn-gold-outline" style="border-color:rgba(74,222,128,0.5); color:#4ade80;" onclick="openModal()">Start Your Free Trial</button>
-        <p style="font-family:'Raleway',sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(74,222,128,0.6); text-align:center; margin:0.75rem 0 0;">No credit card required</p>
-        <p style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:0.82rem; color:rgba(245,239,224,0.38); text-align:center; margin:0.6rem 0 0; line-height:1.5;">If you enjoy the experience, upgrade to a paid plan after your first month to unlock unlimited photo reveals and more meetings.</p>
+        <p style="font-family:'Instrument Sans',sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.12em; text-transform:uppercase; color:rgba(74,222,128,0.6); text-align:center; margin:0.75rem 0 0;">No credit card required</p>
+        <p style="font-family:'Instrument Sans',serif; font-style:italic; font-size:0.82rem; color:rgba(250,250,248,0.38); text-align:center; margin:0.6rem 0 0; line-height:1.5;">If you enjoy the experience, upgrade to a paid plan after your first month to unlock unlimited photo reveals and more meetings.</p>
       </div>
 
       <!-- STARTER -->
@@ -3165,17 +3154,17 @@
     <!-- Extra meetings add-on -->
     <div class="pricing-addon">
       <div class="pricing-addon-text">
-        <p style="font-family:'Raleway',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-gold); margin:0 0 0.3rem;">Add-On</p>
-        <p style="font-family:'Playfair Display',serif; font-size:1.2rem; color:var(--cream); margin:0 0 0.2rem;">Need more video meetings?</p>
-        <p style="font-family:'Cormorant Garamond',serif; font-size:0.95rem; font-style:italic; color:rgba(245,239,224,0.5); margin:0;">Purchase additional meeting slots anytime on any paid plan.</p>
+        <p style="font-family:'Instrument Sans',sans-serif; font-size:0.7rem; letter-spacing:0.2em; text-transform:uppercase; color:var(--light-gold); margin:0 0 0.3rem;">Add-On</p>
+        <p style="font-family:'Fraunces',serif; font-size:1.2rem; color:var(--cream); margin:0 0 0.2rem;">Need more video meetings?</p>
+        <p style="font-family:'Instrument Sans',serif; font-size:0.95rem; font-style:italic; color:rgba(250,250,248,0.5); margin:0;">Purchase additional meeting slots anytime on any paid plan.</p>
       </div>
       <div class="pricing-addon-price">
-        <span style="font-family:'Playfair Display',serif; font-size:2rem; color:var(--light-gold); font-weight:700;"><sup style="font-size:1rem;vertical-align:top;margin-top:0.4rem;display:inline-block;">$</sup>3</span>
-        <p style="font-family:'Raleway',sans-serif; font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,239,224,0.4); margin:0;">per extra meeting</p>
+        <span style="font-family:'Fraunces',serif; font-size:2rem; color:var(--light-gold); font-weight:700;"><sup style="font-size:1rem;vertical-align:top;margin-top:0.4rem;display:inline-block;">$</sup>3</span>
+        <p style="font-family:'Instrument Sans',sans-serif; font-size:0.6rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(250,250,248,0.4); margin:0;">per extra meeting</p>
       </div>
     </div>
 
-    <p style="text-align:center; margin-top:2rem; font-family:'Raleway',sans-serif; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(245,239,224,0.35);">
+    <p style="text-align:center; margin-top:2rem; font-family:'Instrument Sans',sans-serif; font-size:0.75rem; letter-spacing:0.15em; text-transform:uppercase; color:rgba(250,250,248,0.35);">
       Video meetings are booked in the app with your preferred date and time · Banduraa advises not sharing personal contact details during your first meeting
     </p>
   </div>
@@ -3406,7 +3395,7 @@
   </div>
   <div class="footer-bottom">
     © 2026 Banduraa · All rights reserved · Privacy-first matrimony platform
-    <p style="margin: 0.75rem 0 0; font-size: 0.78rem; color: rgba(245,239,224,0.3);">
+    <p style="margin: 0.75rem 0 0; font-size: 0.78rem; color: rgba(250,250,248,0.3);">
       banduraa.com is owned and operated by Oxyn AI Ltd, Company Registration Number: 17134431, Registered office: Brentford London.
     </p>
   </div>
@@ -3493,7 +3482,7 @@
 
       <!-- Step 2: OTP -->
       <div id="mstep-2" style="display:none;">
-        <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#6b5a3e;line-height:1.6;margin-bottom:1rem;">
+        <p style="font-family:'Instrument Sans',serif;font-size:1rem;color:#6b5a3e;line-height:1.6;margin-bottom:1rem;">
           Enter the 6-digit OTP sent to your phone. <strong style="color:#1b3a6b;">(Demo: 123456)</strong>
         </p>
         <div class="m-otp-wrap">
@@ -3522,7 +3511,7 @@
             </select>
           </div>
         </div>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:0.92rem;color:#8b7a6a;line-height:1.6;margin-bottom:0.5rem;">
+        <p style="font-family:'Instrument Sans',serif;font-size:0.92rem;color:#8b7a6a;line-height:1.6;margin-bottom:0.5rem;">
           You'll complete your full profile — voice introduction, photos and personality — on the next screen.
         </p>
         <div class="m-btn-row">
@@ -3548,7 +3537,7 @@
         </div>
       </div>
       <button class="m-btn-continue" onclick="closeModal()">Sign In &rarr;</button>
-      <p style="text-align:center;margin-top:1rem;font-family:'Raleway',sans-serif;font-size:0.7rem;letter-spacing:0.12em;color:#8b7a6a;cursor:pointer;">
+      <p style="text-align:center;margin-top:1rem;font-family:'Instrument Sans',sans-serif;font-size:0.7rem;letter-spacing:0.12em;color:#8b7a6a;cursor:pointer;">
         Forgot password?
       </p>
     </div>
@@ -3741,15 +3730,15 @@
       <button class="modal-close" onclick="closeModal()" style="position:absolute;top:1.2rem;right:1.4rem;background:none;border:none;font-size:1.3rem;cursor:pointer;color:#7a6a5a;">&#215;</button>
       <div style="text-align:center;padding:2rem 1rem;">
         <div style="width:72px;height:72px;border-radius:50%;background:rgba(27,58,107,0.08);border:2px solid rgba(27,58,107,0.25);display:flex;align-items:center;justify-content:center;font-size:2rem;margin:0 auto 1.5rem;">✦</div>
-        <div style="font-family:'Playfair Display',serif;font-size:1.6rem;font-style:italic;color:#1b2d4f;margin-bottom:0.5rem;">Details Saved!</div>
-        <p style="font-family:'Cormorant Garamond',serif;font-size:1rem;color:#6b5a3e;line-height:1.7;margin-bottom:1.8rem;">
+        <div style="font-family:'Fraunces',serif;font-size:1.6rem;font-style:italic;color:#1b2d4f;margin-bottom:0.5rem;">Details Saved!</div>
+        <p style="font-family:'Instrument Sans',serif;font-size:1rem;color:#6b5a3e;line-height:1.7;margin-bottom:1.8rem;">
           Now let's complete your full profile — voice introduction, photos and personality section.
         </p>
-        <a href="/signup" style="display:block;width:100%;padding:1.05rem;background:#1b3a6b;color:#fff;font-family:'Raleway',sans-serif;font-size:0.75rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;text-decoration:none;text-align:center;box-sizing:border-box;transition:background 0.2s;"
+        <a href="/signup" style="display:block;width:100%;padding:1.05rem;background:#1b3a6b;color:#fff;font-family:'Instrument Sans',sans-serif;font-size:0.75rem;letter-spacing:0.22em;text-transform:uppercase;font-weight:700;border:none;cursor:pointer;text-decoration:none;text-align:center;box-sizing:border-box;transition:background 0.2s;"
           onmouseover="this.style.background='#0d2248'" onmouseout="this.style.background='#1b3a6b'">
           Continue to Profile &rarr;
         </a>
-        <button onclick="closeModal()" style="margin-top:1rem;background:none;border:none;font-family:'Raleway',sans-serif;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:#a09080;cursor:pointer;">
+        <button onclick="closeModal()" style="margin-top:1rem;background:none;border:none;font-family:'Instrument Sans',sans-serif;font-size:0.7rem;letter-spacing:0.15em;text-transform:uppercase;color:#a09080;cursor:pointer;">
           Close
         </button>
       </div>
@@ -3808,5 +3797,9 @@
       });
     })();
   </script>
+<script src="/vendor/gsap/gsap.min.js"></script>
+<script src="/vendor/gsap/ScrollTrigger.min.js"></script>
+<script src="/voice/ribbon-scene.js" defer></script>
+<script src="/voice/motion.js" defer></script>
 </body>
 </html>

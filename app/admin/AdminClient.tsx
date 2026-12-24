@@ -4,12 +4,12 @@ import React, { useState } from 'react'
 import { verifyMember, rejectMemberId, updateMemberCRM, markMemberContacted, updateTicket, suspendMember, unsuspendMember, updateReportStatus, resendPaymentReceipt, updateMemberProfile, deleteMemberProfile } from './actions'
 
 const c = {
-  navy: '#0d1f3c', navy2: '#122d52', navy3: '#1a3a6b',
-  gold: '#c9a84c', gold2: '#e8c96b',
-  text: '#e8e3d8', text2: 'rgba(232,227,216,0.65)', text3: 'rgba(232,227,216,0.35)',
-  border: 'rgba(201,168,76,0.2)', border2: 'rgba(201,168,76,0.08)',
-  card: 'rgba(255,255,255,0.04)', card2: 'rgba(255,255,255,0.07)',
-  green: '#2e7d52', amber: '#c97a2e', rose: '#9e2a2b',
+  navy: '#fafaf8', navy2: '#ffffff', navy3: '#ffffff',
+  gold: '#9c2722', gold2: '#b3302b',
+  text: '#131a2b', text2: 'rgba(19,26,43,0.65)', text3: 'rgba(19,26,43,0.35)',
+  border: 'rgba(19,26,43,0.2)', border2: 'rgba(19,26,43,0.08)',
+  card: 'rgba(19,26,43,0.04)', card2: 'rgba(19,26,43,0.07)',
+  green: '#2e7d52', amber: '#c97a2e', rose: '#b3302b',
 }
 
 type Tab = 'dashboard' | 'members' | 'meetings' | 'reveals' | 'subscriptions' | 'id_verification' | 'crm' | 'tickets' | 'reports'
@@ -74,17 +74,17 @@ const TABS: { id: Tab; icon: string; label: string }[] = [
 ]
 
 const TICKET_STATUSES = [
-  { value: 'open',        label: 'Open',        color: '#fbbf24', bg: 'rgba(201,122,46,0.2)' },
+  { value: 'open',        label: 'Open',        color: '#a16207', bg: 'rgba(201,122,46,0.2)' },
   { value: 'in_progress', label: 'In Progress', color: '#60a5fa', bg: 'rgba(37,99,235,0.2)'  },
-  { value: 'resolved',    label: 'Resolved',    color: '#4ade80', bg: 'rgba(46,125,82,0.2)'  },
+  { value: 'resolved',    label: 'Resolved',    color: '#15803d', bg: 'rgba(46,125,82,0.2)'  },
 ]
 
 const CRM_STATUSES = [
-  { value: 'active',    label: 'Active',    color: '#4ade80', bg: 'rgba(46,125,82,0.2)' },
-  { value: 'follow_up', label: 'Follow Up', color: '#fbbf24', bg: 'rgba(201,122,46,0.2)' },
-  { value: 'vip',       label: 'VIP',       color: '#c9a84c', bg: 'rgba(201,168,76,0.2)' },
-  { value: 'inactive',  label: 'Inactive',  color: '#9aabb8', bg: 'rgba(154,171,184,0.15)' },
-  { value: 'churned',   label: 'Churned',   color: '#f87171', bg: 'rgba(158,42,43,0.2)' },
+  { value: 'active',    label: 'Active',    color: '#15803d', bg: 'rgba(46,125,82,0.2)' },
+  { value: 'follow_up', label: 'Follow Up', color: '#a16207', bg: 'rgba(201,122,46,0.2)' },
+  { value: 'vip',       label: 'VIP',       color: '#9c2722', bg: 'rgba(19,26,43,0.2)' },
+  { value: 'inactive',  label: 'Inactive',  color: '#565c6c', bg: 'rgba(154,171,184,0.15)' },
+  { value: 'churned',   label: 'Churned',   color: '#b91c1c', bg: 'rgba(158,42,43,0.2)' },
 ]
 
 function fmt(dateStr: string) {
@@ -94,14 +94,14 @@ function fmt(dateStr: string) {
 
 function planBadge(plan: string) {
   const styles: Record<string, { bg: string; color: string }> = {
-    free:     { bg: 'rgba(232,227,216,0.08)', color: c.text3 },
-    starter:  { bg: 'rgba(201,168,76,0.15)',  color: c.gold  },
-    standard: { bg: 'rgba(46,125,82,0.2)',    color: '#4ade80' },
+    free:     { bg: 'rgba(19,26,43,0.08)', color: c.text3 },
+    starter:  { bg: 'rgba(19,26,43,0.15)',  color: c.gold  },
+    standard: { bg: 'rgba(46,125,82,0.2)',    color: '#15803d' },
   }
   const s = styles[plan] ?? styles.free
   return (
-    <span style={{ padding: '0.2rem 0.6rem', borderRadius: 20, fontSize: '0.7rem', fontWeight: 700,
-      letterSpacing: '0.08em', textTransform: 'uppercase', background: s.bg, color: s.color }}>
+    <span style={{ padding: '0.2rem 0.6rem', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700,
+      letterSpacing: '0.01em', textTransform: 'none', background: s.bg, color: s.color }}>
       {plan ?? 'free'}
     </span>
   )
@@ -109,16 +109,16 @@ function planBadge(plan: string) {
 
 function statusBadge(status: string) {
   const map: Record<string, { bg: string; color: string }> = {
-    pending:  { bg: 'rgba(201,122,46,0.2)',  color: '#fbbf24' },
-    accepted: { bg: 'rgba(46,125,82,0.2)',   color: '#4ade80' },
-    declined: { bg: 'rgba(158,42,43,0.2)',   color: '#f87171' },
-    success:  { bg: 'rgba(46,125,82,0.2)',   color: '#4ade80' },
-    failed:   { bg: 'rgba(158,42,43,0.2)',   color: '#f87171' },
+    pending:  { bg: 'rgba(201,122,46,0.2)',  color: '#a16207' },
+    accepted: { bg: 'rgba(46,125,82,0.2)',   color: '#15803d' },
+    declined: { bg: 'rgba(158,42,43,0.2)',   color: '#b91c1c' },
+    success:  { bg: 'rgba(46,125,82,0.2)',   color: '#15803d' },
+    failed:   { bg: 'rgba(158,42,43,0.2)',   color: '#b91c1c' },
   }
   const s = map[status] ?? map.pending
   return (
-    <span style={{ padding: '0.2rem 0.6rem', borderRadius: 20, fontSize: '0.7rem', fontWeight: 700,
-      letterSpacing: '0.08em', textTransform: 'uppercase', background: s.bg, color: s.color }}>
+    <span style={{ padding: '0.2rem 0.6rem', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700,
+      letterSpacing: '0.01em', textTransform: 'none', background: s.bg, color: s.color }}>
       {status}
     </span>
   )
@@ -128,18 +128,18 @@ function StatCard({ icon, label, value, sub }: { icon: string; label: string; va
   return (
     <div style={{ background: c.card2, border: `1px solid ${c.border}`, borderRadius: 8, padding: '1.25rem 1.5rem' }}>
       <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{icon}</div>
-      <div style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', letterSpacing: '0.2em',
-        textTransform: 'uppercase', color: c.text3, marginBottom: '0.3rem' }}>{label}</div>
-      <div style={{ fontFamily: '"Playfair Display", serif', fontSize: '2.2rem', fontWeight: 700,
+      <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em',
+        textTransform: 'none', color: c.text3, marginBottom: '0.3rem' }}>{label}</div>
+      <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.2rem', fontWeight: 700,
         color: c.gold, lineHeight: 1 }}>{value}</div>
-      {sub && <div style={{ fontSize: '0.72rem', color: c.text3, marginTop: '0.3rem' }}>{sub}</div>}
+      {sub && <div style={{ fontSize: '0.8rem', color: c.text3, marginTop: '0.3rem' }}>{sub}</div>}
     </div>
   )
 }
 
 const th: React.CSSProperties = {
-  fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', fontWeight: 700,
-  letterSpacing: '0.18em', textTransform: 'uppercase', color: c.text3,
+  fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700,
+  letterSpacing: '0.01em', textTransform: 'none', color: c.text3,
   padding: '0.75rem 1rem', textAlign: 'left', borderBottom: `1px solid ${c.border2}`,
   whiteSpace: 'nowrap',
 }
@@ -149,16 +149,16 @@ const td: React.CSSProperties = {
 }
 
 const REPORT_STATUSES = [
-  { value: 'pending',   label: 'Pending',   color: '#fbbf24', bg: 'rgba(201,122,46,0.2)' },
-  { value: 'acted_on',  label: 'Acted On',  color: '#4ade80', bg: 'rgba(46,125,82,0.2)'  },
-  { value: 'dismissed', label: 'Dismissed', color: '#9aabb8', bg: 'rgba(154,171,184,0.15)' },
+  { value: 'pending',   label: 'Pending',   color: '#a16207', bg: 'rgba(201,122,46,0.2)' },
+  { value: 'acted_on',  label: 'Acted On',  color: '#15803d', bg: 'rgba(46,125,82,0.2)'  },
+  { value: 'dismissed', label: 'Dismissed', color: '#565c6c', bg: 'rgba(154,171,184,0.15)' },
 ]
 
 const GENDER_OPTIONS = ['Man', 'Woman', 'Other']
 
 const editInp: React.CSSProperties = {
-  width: '100%', padding: '0.3rem 0.5rem', borderRadius: 4, border: '1px solid rgba(201,168,76,0.3)',
-  background: 'rgba(255,255,255,0.06)', color: '#e8e3d8', fontSize: '0.8rem', fontFamily: 'Raleway, sans-serif',
+  width: '100%', padding: '0.3rem 0.5rem', borderRadius: 4, border: '1px solid rgba(19,26,43,0.3)',
+  background: 'rgba(19,26,43,0.06)', color: '#131a2b', fontSize: '0.8rem', fontFamily: 'var(--font-body)',
 }
 
 export default function AdminClient({ stats, members, meetings, reveals, planCounts, idVerifications, tickets, reports, payments, defaultTab }: Props) {
@@ -347,10 +347,10 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
   const sectionTitle = (title: string, count?: number) => (
     <div style={{ marginBottom: '1.5rem' }}>
       <div style={{ display: 'flex', alignItems: 'baseline', gap: '0.75rem' }}>
-        <h2 style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.5rem', color: c.text, margin: 0 }}>{title}</h2>
+        <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', color: c.text, margin: 0 }}>{title}</h2>
         {count !== undefined && (
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', color: c.text3,
-            letterSpacing: '0.15em', textTransform: 'uppercase' }}>{count} records</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.text3,
+            letterSpacing: '0.01em', textTransform: 'none' }}>{count} records</span>
         )}
       </div>
       <div style={{ height: 1, background: `linear-gradient(to right, ${c.gold}, transparent)`, marginTop: '0.5rem' }} />
@@ -378,10 +378,10 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
         borderRight: `1px solid ${c.border}`, position: 'fixed', top: 0, left: 0, zIndex: 50,
         display: 'flex', flexDirection: 'column' }}>
         <div style={{ padding: '1.5rem 1.25rem 1rem', borderBottom: `1px solid ${c.border}` }}>
-          <span className="brand-text" style={{ fontFamily: '"Playfair Display", serif', fontStyle: 'italic',
+          <span className="brand-text" style={{ fontFamily: 'var(--font-display)', fontStyle: 'normal',
             fontSize: '1.25rem', color: c.gold, display: 'block' }}>Banduraa</span>
-          <span className="brand-text" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.55rem',
-            letterSpacing: '0.3em', textTransform: 'uppercase', color: c.text3 }}>Admin Panel</span>
+          <span className="brand-text" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem',
+            letterSpacing: '0.01em', textTransform: 'none', color: c.text3 }}>Admin Panel</span>
         </div>
         <nav style={{ flex: 1, padding: '0.75rem 0' }}>
           {TABS.map(t => (
@@ -389,19 +389,19 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
               style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%',
                 padding: '0.7rem 1.25rem', border: 'none', cursor: 'pointer',
                 borderLeft: `2px solid ${tab === t.id ? c.gold : 'transparent'}`,
-                background: tab === t.id ? 'rgba(201,168,76,0.06)' : 'transparent',
+                background: tab === t.id ? 'rgba(19,26,43,0.06)' : 'transparent',
                 color: tab === t.id ? c.gold : c.text2,
-                fontFamily: 'Raleway, sans-serif', fontSize: '0.82rem', fontWeight: 500,
+                fontFamily: 'var(--font-body)', fontSize: '0.82rem', fontWeight: 500,
                 transition: 'all 0.15s', textAlign: 'left' }}>
               <span style={{ fontSize: '1rem', width: 18, textAlign: 'center', flexShrink: 0 }}>{t.icon}</span>
               <span className="nav-label" style={{ flex: 1 }}>{t.label}</span>
               {t.id === 'id_verification' && idDocs.length > 0 && (
-                <span className="nav-label" style={{ minWidth: 20, height: 20, borderRadius: '50%', background: '#f59e0b', color: '#0d1f3c', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem', fontWeight: 700, flexShrink: 0 }}>
+                <span className="nav-label" style={{ minWidth: 20, height: 20, borderRadius: '50%', background: '#f59e0b', color: '#fafaf8', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, flexShrink: 0 }}>
                   {idDocs.length}
                 </span>
               )}
               {t.id === 'reports' && stats.reportsPending > 0 && (
-                <span className="nav-label" style={{ minWidth: 20, height: 20, borderRadius: '50%', background: '#f87171', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.65rem', fontWeight: 700, flexShrink: 0 }}>
+                <span className="nav-label" style={{ minWidth: 20, height: 20, borderRadius: '50%', background: '#b91c1c', color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, flexShrink: 0 }}>
                   {stats.reportsPending}
                 </span>
               )}
@@ -409,8 +409,8 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
           ))}
         </nav>
         <div style={{ padding: '1rem 1.25rem', borderTop: `1px solid ${c.border}` }}>
-          <a href="/discover" style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem',
-            color: c.text3, textDecoration: 'none', letterSpacing: '0.1em' }}>← Back to app</a>
+          <a href="/discover" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem',
+            color: c.text3, textDecoration: 'none', letterSpacing: '0.01em' }}>← Back to app</a>
         </div>
       </aside>
 
@@ -436,13 +436,13 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
               {[
                 { plan: 'free',     label: 'Free',     icon: '🔓', color: c.text3 },
                 { plan: 'starter',  label: 'Starter',  icon: '⭐', color: c.gold  },
-                { plan: 'standard', label: 'Standard', icon: '💎', color: '#4ade80' },
+                { plan: 'standard', label: 'Standard', icon: '💎', color: '#15803d' },
               ].map(({ plan, label, icon, color }) => (
                 <div key={plan} style={{ background: c.card2, border: `1px solid ${c.border}`, borderRadius: 8, padding: '1rem 1.25rem', display: 'flex', alignItems: 'center', gap: '1rem' }}>
                   <span style={{ fontSize: '1.4rem' }}>{icon}</span>
                   <div>
-                    <div style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.62rem', letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: c.text3 }}>{label}</div>
-                    <div style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.8rem', fontWeight: 700, color, lineHeight: 1 }}>{planCounts[plan] ?? 0}</div>
+                    <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', textTransform: 'none' as const, color: c.text3 }}>{label}</div>
+                    <div style={{ fontFamily: 'var(--font-display)', fontSize: '1.8rem', fontWeight: 700, color, lineHeight: 1 }}>{planCounts[plan] ?? 0}</div>
                   </div>
                 </div>
               ))}
@@ -450,7 +450,7 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
 
             {/* Recent members */}
             <div style={{ marginBottom: '2rem' }}>
-              <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.1rem', color: c.text,
+              <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: c.text,
                 margin: '0 0 1rem' }}>Recent Members</h3>
               <div style={{ overflowX: 'auto', border: `1px solid ${c.border2}`, borderRadius: 6 }}>
                 <table style={{ width: '100%', borderCollapse: 'collapse' }}>
@@ -519,12 +519,12 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                         <td style={td}>{planBadge(m.plan ?? 'free')}</td>
                         <td style={td}>
                           {m.suspended
-                            ? <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.65rem', fontWeight: 700, background: 'rgba(158,42,43,0.2)', color: '#f87171' }}>Suspended</span>
-                            : <span style={{ color: '#4ade80', fontSize: '0.75rem' }}>Active</span>
+                            ? <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700, background: 'rgba(158,42,43,0.2)', color: '#b91c1c' }}>Suspended</span>
+                            : <span style={{ color: '#15803d', fontSize: '0.8rem' }}>Active</span>
                           }
                         </td>
                         <td style={td}>
-                          <span style={{ color: m.phone ? '#4ade80' : c.text3, fontSize: '0.75rem' }}>
+                          <span style={{ color: m.phone ? '#15803d' : c.text3, fontSize: '0.8rem' }}>
                             {m.phone ? '✓ ' + m.phone : '—'}
                           </span>
                         </td>
@@ -533,44 +533,44 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                           {isEditing ? (
                             <div style={{ display: 'flex', gap: '0.4rem' }}>
                               <button onClick={() => saveEditMember(m.id)} disabled={savingMember}
-                                style={{ background: 'none', border: `1px solid ${c.gold}`, color: c.gold, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.7rem', cursor: 'pointer', fontFamily: 'Raleway, sans-serif' }}>
+                                style={{ background: 'none', border: `1px solid ${c.gold}`, color: c.gold, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>
                                 {savingMember ? 'Saving…' : 'Save'}
                               </button>
                               <button onClick={() => setEditingMemberId(null)} disabled={savingMember}
-                                style={{ background: 'none', border: `1px solid ${c.border}`, color: c.text3, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.7rem', cursor: 'pointer', fontFamily: 'Raleway, sans-serif' }}>
+                                style={{ background: 'none', border: `1px solid ${c.border}`, color: c.text3, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>
                                 Cancel
                               </button>
                             </div>
                           ) : deleteState[m.id] === 'confirm' ? (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem' }}>
-                              <span style={{ fontSize: '0.66rem', color: '#f87171', fontFamily: 'Raleway, sans-serif' }}>Delete permanently?</span>
+                              <span style={{ fontSize: '0.8rem', color: '#b91c1c', fontFamily: 'var(--font-body)' }}>Delete permanently?</span>
                               <div style={{ display: 'flex', gap: '0.4rem' }}>
                                 <button onClick={() => confirmDeleteMember(m.id)}
-                                  style={{ background: 'rgba(158,42,43,0.18)', border: '1px solid #f87171', color: '#f87171', borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.68rem', cursor: 'pointer', fontFamily: 'Raleway, sans-serif', fontWeight: 700 }}>
+                                  style={{ background: 'rgba(158,42,43,0.18)', border: '1px solid #b91c1c', color: '#b91c1c', borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'var(--font-body)', fontWeight: 700 }}>
                                   Yes, Delete
                                 </button>
                                 <button onClick={() => setDeleteState(prev => { const n = { ...prev }; delete n[m.id]; return n })}
-                                  style={{ background: 'none', border: `1px solid ${c.border}`, color: c.text3, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.68rem', cursor: 'pointer', fontFamily: 'Raleway, sans-serif' }}>
+                                  style={{ background: 'none', border: `1px solid ${c.border}`, color: c.text3, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>
                                   Cancel
                                 </button>
                               </div>
                             </div>
                           ) : deleteState[m.id] === 'deleting' ? (
-                            <span style={{ fontSize: '0.72rem', color: c.text3, fontFamily: 'Raleway, sans-serif' }}>Deleting…</span>
+                            <span style={{ fontSize: '0.8rem', color: c.text3, fontFamily: 'var(--font-body)' }}>Deleting…</span>
                           ) : (
                             <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', alignItems: 'flex-start' }}>
                               <div style={{ display: 'flex', gap: '0.4rem' }}>
                                 <button onClick={() => startEditMember(m)}
-                                  style={{ background: 'none', border: `1px solid ${c.border}`, color: c.text2, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.7rem', cursor: 'pointer', fontFamily: 'Raleway, sans-serif' }}>
+                                  style={{ background: 'none', border: `1px solid ${c.border}`, color: c.text2, borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>
                                   Edit
                                 </button>
                                 <button onClick={() => setDeleteState(prev => ({ ...prev, [m.id]: 'confirm' }))}
-                                  style={{ background: 'none', border: '1px solid rgba(158,42,43,0.4)', color: '#f87171', borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.7rem', cursor: 'pointer', fontFamily: 'Raleway, sans-serif' }}>
+                                  style={{ background: 'none', border: '1px solid rgba(158,42,43,0.4)', color: '#b91c1c', borderRadius: 4, padding: '0.25rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>
                                   Delete
                                 </button>
                               </div>
                               {deleteError[m.id] && (
-                                <span style={{ fontSize: '0.64rem', color: '#f87171', fontFamily: 'Raleway, sans-serif' }}>{deleteError[m.id]}</span>
+                                <span style={{ fontSize: '0.8rem', color: '#b91c1c', fontFamily: 'var(--font-body)' }}>{deleteError[m.id]}</span>
                               )}
                             </div>
                           )}
@@ -651,8 +651,8 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
             {idDocs.length === 0 ? (
               <div style={{ textAlign: 'center', padding: '4rem 2rem', background: c.card, border: `1px solid ${c.border2}`, borderRadius: 8 }}>
                 <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>✅</div>
-                <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.2rem', color: c.text, margin: '0 0 0.4rem' }}>All clear</p>
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', color: c.text3 }}>No pending ID verifications at this time.</p>
+                <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: c.text, margin: '0 0 0.4rem' }}>All clear</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.text3 }}>No pending ID verifications at this time.</p>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
@@ -660,37 +660,37 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                   <div key={doc.id} style={{ background: c.card2, border: `1px solid ${c.border}`, borderRadius: 8, overflow: 'hidden' }}>
                     <div style={{ padding: '1.25rem 1.5rem', borderBottom: `1px solid ${c.border2}`, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
                       <div>
-                        <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.1rem', color: c.text, margin: '0 0 0.25rem' }}>{doc.full_name}</p>
-                        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.text3, margin: 0, letterSpacing: '0.08em' }}>
+                        <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: c.text, margin: '0 0 0.25rem' }}>{doc.full_name}</p>
+                        <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.text3, margin: 0, letterSpacing: '0.01em' }}>
                           ID Country: <strong style={{ color: c.text2 }}>{doc.id_country}</strong> · Submitted: {fmt(doc.created_at)}
                         </p>
                       </div>
                       <div style={{ display: 'flex', gap: '0.5rem' }}>
                         <button onClick={() => handleVerify(doc.id)} disabled={!!idAction[doc.id]}
-                          style={{ padding: '0.5rem 1.25rem', background: 'rgba(46,125,82,0.2)', border: '1px solid rgba(46,125,82,0.5)', color: '#4ade80', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 4, cursor: idAction[doc.id] ? 'default' : 'pointer', opacity: idAction[doc.id] ? 0.6 : 1 }}>
+                          style={{ padding: '0.5rem 1.25rem', background: 'rgba(46,125,82,0.2)', border: '1px solid rgba(46,125,82,0.5)', color: '#15803d', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', borderRadius: 4, cursor: idAction[doc.id] ? 'default' : 'pointer', opacity: idAction[doc.id] ? 0.6 : 1 }}>
                           {idAction[doc.id] === 'verifying' ? 'Verifying…' : '✅ Verify'}
                         </button>
                         <button onClick={() => handleReject(doc.id)} disabled={!!idAction[doc.id]}
-                          style={{ padding: '0.5rem 1.25rem', background: 'rgba(158,42,43,0.2)', border: '1px solid rgba(158,42,43,0.5)', color: '#f87171', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', borderRadius: 4, cursor: idAction[doc.id] ? 'default' : 'pointer', opacity: idAction[doc.id] ? 0.6 : 1 }}>
+                          style={{ padding: '0.5rem 1.25rem', background: 'rgba(158,42,43,0.2)', border: '1px solid rgba(158,42,43,0.5)', color: '#b91c1c', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', borderRadius: 4, cursor: idAction[doc.id] ? 'default' : 'pointer', opacity: idAction[doc.id] ? 0.6 : 1 }}>
                           {idAction[doc.id] === 'rejecting' ? 'Rejecting…' : '✗ Reject'}
                         </button>
                       </div>
                     </div>
                     {doc.doc_url ? (
                       <div style={{ padding: '1rem 1.5rem' }}>
-                        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: c.text3, margin: '0 0 0.6rem' }}>ID Document</p>
+                        <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', textTransform: 'none', color: c.text3, margin: '0 0 0.6rem' }}>ID Document</p>
                         <a href={doc.doc_url} target="_blank" rel="noopener noreferrer" style={{ display: 'block' }}>
                           <img src={doc.doc_url} alt="ID document" style={{ maxWidth: '480px', width: '100%', borderRadius: 4, border: `1px solid ${c.border2}`, display: 'block' }}
                             onError={e => { (e.target as HTMLImageElement).style.display = 'none' }} />
                         </a>
                         <a href={doc.doc_url} target="_blank" rel="noopener noreferrer"
-                          style={{ display: 'inline-block', marginTop: '0.5rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.gold, textDecoration: 'underline' }}>
+                          style={{ display: 'inline-block', marginTop: '0.5rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.gold, textDecoration: 'underline' }}>
                           Open in new tab ↗
                         </a>
                       </div>
                     ) : (
                       <div style={{ padding: '1rem 1.5rem' }}>
-                        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.9rem', color: c.text3 }}>Document URL expired or unavailable. Reload the page to refresh.</p>
+                        <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.9rem', color: c.text3 }}>Document URL expired or unavailable. Reload the page to refresh.</p>
                       </div>
                     )}
                   </div>
@@ -708,20 +708,20 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
               {[
                 { plan: 'free',     label: 'Free',     icon: '🔓', color: c.text3 },
                 { plan: 'starter',  label: 'Starter',  icon: '⭐', color: c.gold  },
-                { plan: 'standard', label: 'Standard', icon: '💎', color: '#4ade80' },
+                { plan: 'standard', label: 'Standard', icon: '💎', color: '#15803d' },
               ].map(({ plan, label, icon, color }) => (
                 <div key={plan} style={{ background: c.card2, border: `1px solid ${c.border}`, borderRadius: 8, padding: '1.5rem' }}>
                   <div style={{ fontSize: '1.5rem', marginBottom: '0.5rem' }}>{icon}</div>
-                  <div style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', letterSpacing: '0.2em',
-                    textTransform: 'uppercase', color: c.text3, marginBottom: '0.25rem' }}>{label}</div>
-                  <div style={{ fontFamily: '"Playfair Display", serif', fontSize: '2.5rem',
+                  <div style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em',
+                    textTransform: 'none', color: c.text3, marginBottom: '0.25rem' }}>{label}</div>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: '2.5rem',
                     fontWeight: 700, color, lineHeight: 1 }}>{planCounts[plan] ?? 0}</div>
-                  <div style={{ fontSize: '0.72rem', color: c.text3, marginTop: '0.3rem' }}>members</div>
+                  <div style={{ fontSize: '0.8rem', color: c.text3, marginTop: '0.3rem' }}>members</div>
                 </div>
               ))}
             </div>
 
-            <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.1rem', color: c.text, margin: '0 0 1rem' }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: c.text, margin: '0 0 1rem' }}>
               Member Plan Breakdown
             </h3>
             <div style={{ overflowX: 'auto', border: `1px solid ${c.border2}`, borderRadius: 6 }}>
@@ -739,7 +739,7 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                       <td style={td}>{[m.city, m.country].filter(Boolean).join(', ') || '—'}</td>
                       <td style={td}>{planBadge(m.plan ?? 'free')}</td>
                       <td style={td}>
-                        <span style={{ color: m.phone ? '#4ade80' : c.text3, fontSize: '0.75rem' }}>
+                        <span style={{ color: m.phone ? '#15803d' : c.text3, fontSize: '0.8rem' }}>
                           {m.phone ? '✓' : '—'}
                         </span>
                       </td>
@@ -750,7 +750,7 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
               </table>
             </div>
 
-            <h3 style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.1rem', color: c.text, margin: '2.5rem 0 1rem' }}>
+            <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.1rem', color: c.text, margin: '2.5rem 0 1rem' }}>
               Recent Payments
             </h3>
             <div style={{ overflowX: 'auto', border: `1px solid ${c.border2}`, borderRadius: 6 }}>
@@ -775,14 +775,14 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                           {p.status !== 'success' ? (
                             <span style={{ color: c.text3 }}>—</span>
                           ) : action === 'sent' ? (
-                            <span style={{ color: '#4ade80', fontSize: '0.75rem' }}>✓ Sent</span>
+                            <span style={{ color: '#15803d', fontSize: '0.8rem' }}>✓ Sent</span>
                           ) : action === 'sending' ? (
-                            <span style={{ color: c.text3, fontSize: '0.75rem' }}>Sending…</span>
+                            <span style={{ color: c.text3, fontSize: '0.8rem' }}>Sending…</span>
                           ) : action ? (
-                            <span style={{ color: '#f87171', fontSize: '0.72rem' }}>{action}</span>
+                            <span style={{ color: '#b91c1c', fontSize: '0.8rem' }}>{action}</span>
                           ) : (
                             <button onClick={() => handleResendReceipt(p.id)}
-                              style={{ background: 'none', border: `1px solid ${c.border}`, color: c.gold, borderRadius: 4, padding: '0.3rem 0.7rem', fontSize: '0.72rem', cursor: 'pointer', fontFamily: 'Raleway, sans-serif' }}>
+                              style={{ background: 'none', border: `1px solid ${c.border}`, color: c.gold, borderRadius: 4, padding: '0.3rem 0.7rem', fontSize: '0.8rem', cursor: 'pointer', fontFamily: 'var(--font-body)' }}>
                               Resend Receipt
                             </button>
                           )}
@@ -807,9 +807,9 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                   : reports.filter(r => (reportData[r.id] ?? 'pending') === s.value).length
                 return (
                   <button key={s.value} onClick={() => setReportFilter(s.value)}
-                    style={{ padding: '0.35rem 0.85rem', border: `1px solid ${reportFilter === s.value ? c.gold : c.border}`, borderRadius: 20, background: reportFilter === s.value ? 'rgba(201,168,76,0.12)' : 'transparent', color: reportFilter === s.value ? c.gold : c.text2, fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    style={{ padding: '0.35rem 0.85rem', border: `1px solid ${reportFilter === s.value ? c.gold : c.border}`, borderRadius: 20, background: reportFilter === s.value ? 'rgba(19,26,43,0.12)' : 'transparent', color: reportFilter === s.value ? c.gold : c.text2, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     {s.label}
-                    <span style={{ background: 'rgba(255,255,255,0.1)', borderRadius: 10, padding: '0 0.35rem', fontSize: '0.65rem' }}>{count}</span>
+                    <span style={{ background: 'rgba(19,26,43,0.1)', borderRadius: 10, padding: '0 0.35rem', fontSize: '0.8rem' }}>{count}</span>
                   </button>
                 )
               })}
@@ -818,8 +818,8 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
             {reports.filter(r => reportFilter === 'all' || (reportData[r.id] ?? 'pending') === reportFilter).length === 0 ? (
               <div style={{ textAlign: 'center', padding: '4rem 2rem', background: c.card, border: `1px solid ${c.border2}`, borderRadius: 8 }}>
                 <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>✅</div>
-                <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.2rem', color: c.text, margin: '0 0 0.4rem' }}>All clear</p>
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', color: c.text3 }}>No {reportFilter === 'all' ? '' : reportFilter.replace('_', ' ') + ' '}reports.</p>
+                <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: c.text, margin: '0 0 0.4rem' }}>All clear</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.text3 }}>No {reportFilter === 'all' ? '' : reportFilter.replace('_', ' ') + ' '}reports.</p>
               </div>
             ) : (
               <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -835,18 +835,18 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                         <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
                           <div style={{ flex: 1, minWidth: 0 }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-                              <span style={{ fontFamily: '"Playfair Display", serif', fontSize: '1rem', color: c.text, fontWeight: 500 }}>{r.reason}</span>
-                              <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const, background: statusInfo.bg, color: statusInfo.color }}>{statusInfo.label}</span>
-                              {isSuspended && <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const, background: 'rgba(158,42,43,0.2)', color: '#f87171' }}>Suspended</span>}
+                              <span style={{ fontFamily: 'var(--font-display)', fontSize: '1rem', color: c.text, fontWeight: 500 }}>{r.reason}</span>
+                              <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none' as const, background: statusInfo.bg, color: statusInfo.color }}>{statusInfo.label}</span>
+                              {isSuspended && <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none' as const, background: 'rgba(158,42,43,0.2)', color: '#b91c1c' }}>Suspended</span>}
                             </div>
-                            <div style={{ display: 'flex', gap: '1.5rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.text3, flexWrap: 'wrap' }}>
+                            <div style={{ display: 'flex', gap: '1.5rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.text3, flexWrap: 'wrap' }}>
                               <span>🚩 Reporter: <strong style={{ color: c.gold, fontFamily: 'monospace' }}>{r.reporter_member_id}</strong> {r.reporter_name}</span>
-                              <span>👤 Reported: <strong style={{ color: '#f87171', fontFamily: 'monospace' }}>{r.reported_member_id}</strong> {r.reported_name}</span>
+                              <span>👤 Reported: <strong style={{ color: '#b91c1c', fontFamily: 'monospace' }}>{r.reported_member_id}</strong> {r.reported_name}</span>
                               <span>🕐 {fmt(r.created_at)}</span>
                             </div>
                             {r.message && (
                               <div style={{ marginTop: '0.6rem', background: 'rgba(0,0,0,0.2)', borderRadius: 4, padding: '0.6rem 0.85rem' }}>
-                                <p style={{ fontFamily: 'Georgia, serif', fontSize: '0.85rem', color: c.text2, lineHeight: 1.6, margin: 0, fontStyle: 'italic' }}>"{r.message}"</p>
+                                <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.85rem', color: c.text2, lineHeight: 1.6, margin: 0, fontStyle: 'normal' }}>"{r.message}"</p>
                               </div>
                             )}
                           </div>
@@ -854,24 +854,24 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                         <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                           {status !== 'dismissed' && (
                             <button onClick={() => handleReportStatus(r.id, 'dismissed')} disabled={!!reportAction[r.id]}
-                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(154,171,184,0.15)', border: '1px solid rgba(154,171,184,0.3)', color: '#9aabb8', fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', borderRadius: 4, cursor: reportAction[r.id] ? 'default' : 'pointer', opacity: reportAction[r.id] ? 0.6 : 1 }}>
+                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(154,171,184,0.15)', border: '1px solid rgba(154,171,184,0.3)', color: '#565c6c', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', borderRadius: 4, cursor: reportAction[r.id] ? 'default' : 'pointer', opacity: reportAction[r.id] ? 0.6 : 1 }}>
                               Dismiss
                             </button>
                           )}
                           {status !== 'acted_on' && (
                             <button onClick={() => handleReportStatus(r.id, 'acted_on')} disabled={!!reportAction[r.id]}
-                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(46,125,82,0.15)', border: '1px solid rgba(46,125,82,0.4)', color: '#4ade80', fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', borderRadius: 4, cursor: reportAction[r.id] ? 'default' : 'pointer', opacity: reportAction[r.id] ? 0.6 : 1 }}>
+                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(46,125,82,0.15)', border: '1px solid rgba(46,125,82,0.4)', color: '#15803d', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', borderRadius: 4, cursor: reportAction[r.id] ? 'default' : 'pointer', opacity: reportAction[r.id] ? 0.6 : 1 }}>
                               Mark Acted On
                             </button>
                           )}
                           {isSuspended ? (
                             <button onClick={() => handleUnsuspend(r.reported_id)} disabled={!!suspendBusy}
-                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: c.gold, fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', borderRadius: 4, cursor: suspendBusy ? 'default' : 'pointer', opacity: suspendBusy ? 0.6 : 1 }}>
+                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(19,26,43,0.12)', border: `1px solid ${c.border}`, color: c.gold, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', borderRadius: 4, cursor: suspendBusy ? 'default' : 'pointer', opacity: suspendBusy ? 0.6 : 1 }}>
                               {suspendBusy ? 'Unsuspending…' : 'Unsuspend Member'}
                             </button>
                           ) : (
                             <button onClick={() => handleSuspend(r.reported_id)} disabled={!!suspendBusy}
-                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(158,42,43,0.15)', border: '1px solid rgba(158,42,43,0.5)', color: '#f87171', fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 700, letterSpacing: '0.08em', borderRadius: 4, cursor: suspendBusy ? 'default' : 'pointer', opacity: suspendBusy ? 0.6 : 1 }}>
+                              style={{ padding: '0.35rem 0.85rem', background: 'rgba(158,42,43,0.15)', border: '1px solid rgba(158,42,43,0.5)', color: '#b91c1c', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', borderRadius: 4, cursor: suspendBusy ? 'default' : 'pointer', opacity: suspendBusy ? 0.6 : 1 }}>
                               {suspendBusy ? 'Suspending…' : '⛔ Suspend Member'}
                             </button>
                           )}
@@ -896,9 +896,9 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                   : (tickets as any[]).filter(t => (ticketData[t.id]?.status ?? 'open') === s.value).length
                 return (
                   <button key={s.value} onClick={() => setTicketFilter(s.value)}
-                    style={{ padding: '0.35rem 0.85rem', border: `1px solid ${ticketFilter === s.value ? c.gold : c.border}`, borderRadius: 20, background: ticketFilter === s.value ? 'rgba(201,168,76,0.12)' : 'transparent', color: ticketFilter === s.value ? c.gold : c.text2, fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    style={{ padding: '0.35rem 0.85rem', border: `1px solid ${ticketFilter === s.value ? c.gold : c.border}`, borderRadius: 20, background: ticketFilter === s.value ? 'rgba(19,26,43,0.12)' : 'transparent', color: ticketFilter === s.value ? c.gold : c.text2, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     {s.label}
-                    <span style={{ background: 'rgba(255,255,255,0.1)', borderRadius: 10, padding: '0 0.35rem', fontSize: '0.65rem' }}>{count}</span>
+                    <span style={{ background: 'rgba(19,26,43,0.1)', borderRadius: 10, padding: '0 0.35rem', fontSize: '0.8rem' }}>{count}</span>
                   </button>
                 )
               })}
@@ -917,10 +917,10 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                         onClick={() => { setExpandedTicket(isExpanded ? null : t.id); setTicketNoteText(tdata.admin_notes) }}>
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', marginBottom: '0.3rem', flexWrap: 'wrap' }}>
-                            <span style={{ fontFamily: '"Playfair Display", serif', fontSize: '0.95rem', color: c.text, fontWeight: 500 }}>{t.subject}</span>
-                            <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.65rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' as const, background: statusInfo.bg, color: statusInfo.color }}>{statusInfo.label}</span>
+                            <span style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: c.text, fontWeight: 500 }}>{t.subject}</span>
+                            <span style={{ padding: '0.15rem 0.5rem', borderRadius: 20, fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none' as const, background: statusInfo.bg, color: statusInfo.color }}>{statusInfo.label}</span>
                           </div>
-                          <div style={{ display: 'flex', gap: '1rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: c.text3, flexWrap: 'wrap' }}>
+                          <div style={{ display: 'flex', gap: '1rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.text3, flexWrap: 'wrap' }}>
                             <span>👤 {t.name}</span>
                             <span>📧 {t.email}</span>
                             <span>🕐 {fmt(t.created_at)}</span>
@@ -931,32 +931,32 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
 
                       {isExpanded && (
                         <div style={{ borderTop: `1px solid ${c.border2}`, padding: '1.25rem 1.5rem' }}>
-                          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase' as const, color: c.text3, margin: '0 0 0.5rem' }}>Message</p>
+                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', textTransform: 'none' as const, color: c.text3, margin: '0 0 0.5rem' }}>Message</p>
                           <div style={{ background: 'rgba(0,0,0,0.2)', border: `1px solid ${c.border2}`, borderRadius: 6, padding: '1rem', marginBottom: '1.25rem' }}>
-                            <p style={{ fontFamily: 'Georgia, serif', fontSize: '0.9rem', color: c.text2, lineHeight: 1.7, margin: 0, whiteSpace: 'pre-wrap' }}>{t.message}</p>
+                            <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.9rem', color: c.text2, lineHeight: 1.7, margin: 0, whiteSpace: 'pre-wrap' }}>{t.message}</p>
                           </div>
 
                           <div style={{ display: 'flex', gap: '1rem', marginBottom: '1.25rem', flexWrap: 'wrap', alignItems: 'flex-end' }}>
                             <div>
-                              <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase' as const, color: c.text3, margin: '0 0 0.4rem' }}>Status</p>
+                              <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', textTransform: 'none' as const, color: c.text3, margin: '0 0 0.4rem' }}>Status</p>
                               <select value={tdata.status} onChange={e => handleUpdateTicket(t.id, { status: e.target.value })}
-                                style={{ background: statusInfo.bg, color: statusInfo.color, border: `1px solid ${statusInfo.color}44`, borderRadius: 4, padding: '0.35rem 0.75rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', outline: 'none' }}>
-                                {TICKET_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#0d1f3c', color: '#e8e3d8' }}>{s.label}</option>)}
+                                style={{ background: statusInfo.bg, color: statusInfo.color, border: `1px solid ${statusInfo.color}44`, borderRadius: 4, padding: '0.35rem 0.75rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', outline: 'none' }}>
+                                {TICKET_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#fafaf8', color: '#131a2b' }}>{s.label}</option>)}
                               </select>
                             </div>
                             <a href={`mailto:${t.email}?subject=Re: ${encodeURIComponent(t.subject)} — Banduraa Support`}
-                              style={{ display: 'inline-block', padding: '0.4rem 1rem', background: 'linear-gradient(135deg,#e8c876,#c9a84c)', color: '#0d1f3c', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', textDecoration: 'none', borderRadius: 4 }}>
+                              style={{ display: 'inline-block', padding: '0.4rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textDecoration: 'none', borderRadius: 4 }}>
                               ✉ Reply via Email
                             </a>
                           </div>
 
-                          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase' as const, color: c.text3, margin: '0 0 0.4rem' }}>Internal Notes</p>
+                          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', textTransform: 'none' as const, color: c.text3, margin: '0 0 0.4rem' }}>Internal Notes</p>
                           <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                             <textarea value={ticketNoteText} onChange={e => setTicketNoteText(e.target.value)}
                               placeholder="Add internal notes about this ticket…" rows={2}
-                              style={{ flex: 1, background: 'rgba(255,255,255,0.05)', border: `1px solid ${c.border}`, borderRadius: 4, padding: '0.5rem 0.75rem', color: c.text, fontFamily: 'Georgia, serif', fontSize: '0.85rem', lineHeight: 1.6, resize: 'vertical' as const, outline: 'none' }} />
+                              style={{ flex: 1, background: 'rgba(19,26,43,0.05)', border: `1px solid ${c.border}`, borderRadius: 4, padding: '0.5rem 0.75rem', color: c.text, fontFamily: 'var(--font-display)', fontSize: '0.85rem', lineHeight: 1.6, resize: 'vertical' as const, outline: 'none' }} />
                             <button onClick={() => handleUpdateTicket(t.id, { admin_notes: ticketNoteText })} disabled={savingTicket[t.id]}
-                              style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#e8c876,#c9a84c)', color: '#0d1f3c', border: 'none', borderRadius: 4, cursor: savingTicket[t.id] ? 'default' : 'pointer', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, opacity: savingTicket[t.id] ? 0.6 : 1, whiteSpace: 'nowrap' as const }}>
+                              style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', border: 'none', borderRadius: 4, cursor: savingTicket[t.id] ? 'default' : 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, opacity: savingTicket[t.id] ? 0.6 : 1, whiteSpace: 'nowrap' as const }}>
                               {savingTicket[t.id] ? 'Saving…' : 'Save Note'}
                             </button>
                           </div>
@@ -969,8 +969,8 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
               {(tickets as any[]).filter(t => ticketFilter === 'all' || (ticketData[t.id]?.status ?? 'open') === ticketFilter).length === 0 && (
                 <div style={{ textAlign: 'center', padding: '4rem 2rem', background: c.card, border: `1px solid ${c.border2}`, borderRadius: 8 }}>
                   <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>✅</div>
-                  <p style={{ fontFamily: '"Playfair Display", serif', fontSize: '1.2rem', color: c.text, margin: '0 0 0.4rem' }}>All clear</p>
-                  <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', color: c.text3 }}>No {ticketFilter === 'all' ? '' : ticketFilter.replace('_', ' ') + ' '}tickets at this time.</p>
+                  <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.2rem', color: c.text, margin: '0 0 0.4rem' }}>All clear</p>
+                  <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.text3 }}>No {ticketFilter === 'all' ? '' : ticketFilter.replace('_', ' ') + ' '}tickets at this time.</p>
                 </div>
               )}
             </div>
@@ -990,9 +990,9 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                   : members.filter((m: any) => m.onboarding_complete && (crmData[m.id]?.status ?? 'active') === s.value).length
                 return (
                   <button key={s.value} onClick={() => setCrmFilter(s.value)}
-                    style={{ padding: '0.35rem 0.85rem', border: `1px solid ${crmFilter === s.value ? c.gold : c.border}`, borderRadius: 20, background: crmFilter === s.value ? 'rgba(201,168,76,0.12)' : 'transparent', color: crmFilter === s.value ? c.gold : c.text2, fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    style={{ padding: '0.35rem 0.85rem', border: `1px solid ${crmFilter === s.value ? c.gold : c.border}`, borderRadius: 20, background: crmFilter === s.value ? 'rgba(19,26,43,0.12)' : 'transparent', color: crmFilter === s.value ? c.gold : c.text2, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                     {s.label}
-                    <span style={{ background: 'rgba(255,255,255,0.1)', borderRadius: 10, padding: '0 0.35rem', fontSize: '0.65rem' }}>{count}</span>
+                    <span style={{ background: 'rgba(19,26,43,0.1)', borderRadius: 10, padding: '0 0.35rem', fontSize: '0.8rem' }}>{count}</span>
                   </button>
                 )
               })}
@@ -1019,30 +1019,30 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                             <td style={td}>{planBadge(m.plan ?? 'free')}</td>
                             <td style={td}>
                               <select value={crm.status} onChange={e => handleStatusChange(m.id, e.target.value)}
-                                style={{ background: statusInfo.bg, color: statusInfo.color, border: `1px solid ${statusInfo.color}44`, borderRadius: 4, padding: '0.25rem 0.5rem', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, cursor: 'pointer', outline: 'none' }}>
-                                {CRM_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#0d1f3c', color: '#e8e3d8' }}>{s.label}</option>)}
+                                style={{ background: statusInfo.bg, color: statusInfo.color, border: `1px solid ${statusInfo.color}44`, borderRadius: 4, padding: '0.25rem 0.5rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', outline: 'none' }}>
+                                {CRM_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#fafaf8', color: '#131a2b' }}>{s.label}</option>)}
                               </select>
                             </td>
                             <td style={td}>{crm.last_contacted ? fmt(crm.last_contacted) : <span style={{ color: c.text3 }}>Never</span>}</td>
                             <td style={{ ...td, maxWidth: 220 }}>
                               {isEditing ? (
-                                <span style={{ color: c.gold, fontSize: '0.72rem' }}>editing…</span>
+                                <span style={{ color: c.gold, fontSize: '0.8rem' }}>editing…</span>
                               ) : crm.notes ? (
                                 <span style={{ fontSize: '0.78rem', color: c.text2 }} title={crm.notes}>
                                   {crm.notes.length > 45 ? crm.notes.slice(0, 45) + '…' : crm.notes}
                                 </span>
                               ) : (
-                                <span style={{ color: c.text3, fontSize: '0.72rem' }}>—</span>
+                                <span style={{ color: c.text3, fontSize: '0.8rem' }}>—</span>
                               )}
                             </td>
                             <td style={td}>
                               <div style={{ display: 'flex', gap: '0.4rem' }}>
                                 <button onClick={() => handleMarkContacted(m.id)}
-                                  style={{ padding: '0.3rem 0.6rem', background: 'rgba(46,125,82,0.15)', border: '1px solid rgba(46,125,82,0.4)', color: '#4ade80', borderRadius: 4, cursor: 'pointer', fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
+                                  style={{ padding: '0.3rem 0.6rem', background: 'rgba(46,125,82,0.15)', border: '1px solid rgba(46,125,82,0.4)', color: '#15803d', borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, whiteSpace: 'nowrap' }}>
                                   ✓ Contacted
                                 </button>
                                 <button onClick={() => isEditing ? setEditingNote(null) : startEditNote(m.id, crm.notes)}
-                                  style={{ padding: '0.3rem 0.6rem', background: 'rgba(201,168,76,0.12)', border: `1px solid ${c.border}`, color: c.gold, borderRadius: 4, cursor: 'pointer', fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', fontWeight: 700 }}>
+                                  style={{ padding: '0.3rem 0.6rem', background: 'rgba(19,26,43,0.12)', border: `1px solid ${c.border}`, color: c.gold, borderRadius: 4, cursor: 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700 }}>
                                   {isEditing ? '✕' : '📝'}
                                 </button>
                               </div>
@@ -1050,13 +1050,13 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                           </tr>
                           {isEditing && (
                             <tr>
-                              <td colSpan={7} style={{ padding: '0.75rem 1rem', background: 'rgba(255,255,255,0.03)', borderBottom: `1px solid ${c.border2}` }}>
+                              <td colSpan={7} style={{ padding: '0.75rem 1rem', background: 'rgba(19,26,43,0.03)', borderBottom: `1px solid ${c.border2}` }}>
                                 <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'flex-start' }}>
                                   <textarea value={noteText} onChange={e => setNoteText(e.target.value)}
                                     placeholder="Add a note about this member…" rows={3}
-                                    style={{ flex: 1, background: 'rgba(255,255,255,0.05)', border: `1px solid ${c.border}`, borderRadius: 4, padding: '0.5rem 0.75rem', color: c.text, fontFamily: 'Georgia, serif', fontSize: '0.85rem', lineHeight: 1.6, resize: 'vertical', outline: 'none' }} />
+                                    style={{ flex: 1, background: 'rgba(19,26,43,0.05)', border: `1px solid ${c.border}`, borderRadius: 4, padding: '0.5rem 0.75rem', color: c.text, fontFamily: 'var(--font-display)', fontSize: '0.85rem', lineHeight: 1.6, resize: 'vertical', outline: 'none' }} />
                                   <button onClick={() => handleSaveNote(m.id)} disabled={savingCrm[m.id]}
-                                    style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#e8c876,#c9a84c)', color: '#0d1f3c', border: 'none', borderRadius: 4, cursor: savingCrm[m.id] ? 'default' : 'pointer', fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.08em', opacity: savingCrm[m.id] ? 0.6 : 1, whiteSpace: 'nowrap' }}>
+                                    style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', border: 'none', borderRadius: 4, cursor: savingCrm[m.id] ? 'default' : 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', opacity: savingCrm[m.id] ? 0.6 : 1, whiteSpace: 'nowrap' }}>
                                     {savingCrm[m.id] ? 'Saving…' : 'Save Note'}
                                   </button>
                                 </div>

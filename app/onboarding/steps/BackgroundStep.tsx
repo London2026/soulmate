@@ -1,9 +1,9 @@
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
-const label = { display: 'block', fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 600, letterSpacing: '0.18em', textTransform: 'uppercase' as const, color: c.textMid, marginBottom: '0.5rem' }
-const inp = { width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(13,31,60,0.18)', background: 'rgba(244,241,235,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: '"Cormorant Garamond", Georgia, serif', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
+const c = { navy: '#131a2b', gold: '#8b6914', sepia: '#565c6c', textMid: '#353d52' }
+const label = { display: 'block', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none' as const, color: c.textMid, marginBottom: '0.5rem' }
+const inp = { width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(19,26,43,0.18)', background: 'rgba(250,250,248,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: 'var(--font-body)', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 const field = { marginBottom: '1.4rem' }
-const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#1b3a6b')
-const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(13,31,60,0.18)')
+const focus = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = '#9c2722')
+const blur  = (e: React.FocusEvent<HTMLInputElement | HTMLSelectElement>) => (e.target.style.borderColor = 'rgba(19,26,43,0.18)')
 
 const RELIGIONS         = ['Hindu', 'Muslim', 'Christian', 'Sikh', 'Jain', 'Buddhist', 'Jewish', 'Zoroastrian', 'Other', 'Prefer not to say']
 const EDUCATIONS        = ["High School", "Diploma", "Bachelor's Degree", "Master's Degree", "Doctorate (PhD)", "Other"]
@@ -29,7 +29,7 @@ export default function BackgroundStep({ data, onChange }: Props) {
       <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.25rem' }}>
         Your heritage
       </h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1rem', color: c.sepia, margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1rem', color: c.sepia, margin: '0 0 1rem' }}>
         Background helps us find meaningful connections
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
@@ -48,7 +48,7 @@ export default function BackgroundStep({ data, onChange }: Props) {
         <label style={label}>Sub-Religion <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0, fontSize: '0.78rem', color: c.sepia }}>(Optional)</span></label>
         <input type="text" value={data.subReligion} onChange={e => onChange('subReligion', e.target.value)}
           placeholder="e.g. Sunni, Shia, Catholic, Protestant, Vaishnavite…" style={inp} onFocus={focus} onBlur={blur} />
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.88rem', color: c.sepia, margin: '0.3rem 0 0' }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.88rem', color: c.sepia, margin: '0.3rem 0 0' }}>
           Specify your denomination or sect if relevant to your match preferences.
         </p>
       </div>
@@ -88,7 +88,7 @@ export default function BackgroundStep({ data, onChange }: Props) {
         <label style={label}>Additional Qualifications <span style={{ fontWeight: 400, textTransform: 'none', letterSpacing: 0, fontSize: '0.78rem', color: c.sepia }}>(Optional)</span></label>
         <input type="text" value={data.otherQualifications} onChange={e => onChange('otherQualifications', e.target.value)}
           placeholder="e.g. MBA, ACCA, PhD, PMP Certification, Bar Exam…" style={inp} onFocus={focus} onBlur={blur} />
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '0.88rem', color: c.sepia, margin: '0.3rem 0 0' }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '0.88rem', color: c.sepia, margin: '0.3rem 0 0' }}>
           List any further degrees, professional certificates, or postgraduate qualifications.
         </p>
       </div>

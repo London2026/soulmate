@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e', ivory: '#f5f0e6', border: 'rgba(13,31,60,0.18)' }
+const c = { navy: '#131a2b', gold: '#8b6914', sepia: '#565c6c', textMid: '#353d52', ivory: '#f5f0e6', border: 'rgba(19,26,43,0.18)' }
 
 const CATEGORIES = [
   { key: 'favReels',      icon: '🎬', label: 'Your Favourite Social Media Reels',   placeholder: 'e.g. paste a link or type Travel vlogs',  full: false },
@@ -43,14 +43,14 @@ export default function PersonalityStep({ data, onChange }: Props) {
         Your personality
       </h2>
       <div style={{ background: 'rgba(139,105,20,0.07)', border: '1px solid rgba(139,105,20,0.2)', borderRadius: '5px', padding: '0.75rem 1rem', margin: '0 0 0.85rem' }}>
-        <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.95rem', color: c.navy, margin: 0, lineHeight: 1.65 }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', color: c.navy, margin: 0, lineHeight: 1.65 }}>
           Sharing your favourite content and interests gives other members a real sense of who you are — your tastes, your curiosity, and what makes you unique. This helps you find someone who truly connects with you.
         </p>
       </div>
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', color: c.gold, letterSpacing: '0.1em', margin: '0 0 0.4rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.gold, letterSpacing: '0.01em', margin: '0 0 0.4rem' }}>
         ADD UP TO 3 ITEMS PER CATEGORY — type a name or paste a link, then press Enter
       </p>
-      <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', color: '#9e2a2b', letterSpacing: '0.06em', margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: '#b3302b', letterSpacing: '0.01em', margin: '0 0 1rem' }}>
         ✦ At least one entry is required in every category to continue.
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.25rem' }} />
@@ -107,16 +107,16 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
   }
 
   return (
-    <div style={{ background: 'rgba(244,241,235,0.3)', border: `1px solid ${c.border}`, borderRadius: '6px', padding: '0.75rem', minWidth: 0, overflow: 'hidden' }}>
+    <div style={{ background: 'rgba(250,250,248,0.3)', border: `1px solid ${c.border}`, borderRadius: '6px', padding: '0.75rem', minWidth: 0, overflow: 'hidden' }}>
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
         <span style={{ fontSize: '1rem', flexShrink: 0 }}>{icon}</span>
-        <label style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: c.textMid, flex: 1, lineHeight: 1.4 }}>
+        <label style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.textMid, flex: 1, lineHeight: 1.4 }}>
           {label}
         </label>
         <span style={{ flexShrink: 0, display: 'flex', alignItems: 'baseline', gap: '1px', marginLeft: '0.5rem' }}>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, color: chips.length >= 3 ? c.gold : c.sepia }}>{chips.length}</span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', color: 'rgba(90,110,130,0.5)' }}>/</span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '1.1rem', fontWeight: 900, color: c.gold, lineHeight: 1 }}>3</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, color: chips.length >= 3 ? c.gold : c.sepia }}>{chips.length}</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'rgba(90,110,130,0.5)' }}>/</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', fontWeight: 900, color: c.gold, lineHeight: 1 }}>3</span>
         </span>
       </div>
 
@@ -131,16 +131,16 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
                   target="_blank"
                   rel="noopener noreferrer"
                   title={chip}
-                  style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.85rem', color: '#1b3a6b', textDecoration: 'underline', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, minWidth: 0 }}
+                  style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: '#9c2722', textDecoration: 'underline', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, minWidth: 0 }}
                 >
                   {shortLabel(chip)}
                 </a>
               ) : (
-                <span style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.85rem', color: c.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, minWidth: 0 }}>
+                <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: c.navy, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', flex: 1, minWidth: 0 }}>
                   {chip}
                 </span>
               )}
-              <button type="button" onClick={() => removeChip(i)} style={{ background: 'none', border: 'none', color: c.sepia, cursor: 'pointer', padding: 0, fontSize: '0.75rem', lineHeight: 1, flexShrink: 0 }}>×</button>
+              <button type="button" onClick={() => removeChip(i)} style={{ background: 'none', border: 'none', color: c.sepia, cursor: 'pointer', padding: 0, fontSize: '0.8rem', lineHeight: 1, flexShrink: 0 }}>×</button>
             </div>
           ))}
         </div>
@@ -155,12 +155,12 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
             onChange={e => setInput(e.target.value)}
             onKeyDown={handleKey}
             placeholder={chips.length === 0 ? placeholder : 'Add another…'}
-            style={{ flex: 1, padding: '0.6rem 0.75rem', border: `1px solid ${c.border}`, background: 'rgba(244,241,235,0.6)', color: c.navy, fontFamily: '"Cormorant Garamond", serif', fontSize: '1rem', fontStyle: 'italic', borderRadius: '4px', outline: 'none', minWidth: 0 }}
-            onFocus={e => (e.target.style.borderColor = '#1b3a6b')}
+            style={{ flex: 1, padding: '0.6rem 0.75rem', border: `1px solid ${c.border}`, background: 'rgba(250,250,248,0.6)', color: c.navy, fontFamily: 'var(--font-body)', fontSize: '1rem', fontStyle: 'normal', borderRadius: '4px', outline: 'none', minWidth: 0 }}
+            onFocus={e => (e.target.style.borderColor = '#9c2722')}
             onBlur={e => (e.target.style.borderColor = c.border)}
           />
           <button type="button" onClick={addChip} disabled={!input.trim()}
-            style={{ padding: '0.4rem 0.7rem', minWidth: 44, minHeight: 44, background: input.trim() ? c.navy : 'rgba(13,31,60,0.2)', color: '#f5f0e6', border: 'none', borderRadius: '4px', cursor: input.trim() ? 'pointer' : 'default', fontSize: '0.85rem', fontWeight: 600, flexShrink: 0 }}>
+            style={{ padding: '0.4rem 0.7rem', minWidth: 44, minHeight: 44, background: input.trim() ? c.navy : 'rgba(19,26,43,0.2)', color: '#f5f0e6', border: 'none', borderRadius: '4px', cursor: input.trim() ? 'pointer' : 'default', fontSize: '0.85rem', fontWeight: 600, flexShrink: 0 }}>
             +
           </button>
         </div>

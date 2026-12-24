@@ -41,8 +41,8 @@ export default async function FeedbackPage({ params }: { params: Promise<{ meeti
   const otherFirstName = (otherProfile?.full_name ?? 'your match').split(' ')[0]
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#07111f', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem' }}>
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(201,168,76,0.05) 0%, transparent 70%)' }} />
+    <div style={{ minHeight: '100vh', backgroundColor: '#fafaf8', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '2rem 1rem' }}>
+      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(19,26,43,0.05) 0%, transparent 70%)' }} />
       <FeedbackClient
         meetingId={meetingId}
         otherFirstName={otherFirstName}

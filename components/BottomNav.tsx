@@ -51,9 +51,9 @@ export default function BottomNav() {
   return (
     <nav style={{
       position: 'fixed', bottom: 0, left: 0, right: 0, zIndex: 50,
-      background: 'rgba(7,17,31,0.97)', backdropFilter: 'blur(16px)',
+      background: 'rgba(250,250,248,0.97)', backdropFilter: 'blur(16px)',
       WebkitBackdropFilter: 'blur(16px)',
-      borderTop: '1px solid rgba(201,168,76,0.18)',
+      borderTop: '1px solid rgba(19,26,43,0.18)',
       display: 'flex', justifyContent: 'space-around', alignItems: 'stretch',
       padding: '0',
       height: '62px',
@@ -67,7 +67,7 @@ export default function BottomNav() {
             gap: '0.28rem',
             textDecoration: 'none',
             position: 'relative',
-            color: isActive ? '#c9a84c' : '#4a5a6e',
+            color: isActive ? '#9c2722' : '#4a5a6e',
             transition: 'color 0.2s',
           }}>
             {/* Active top bar */}
@@ -75,7 +75,7 @@ export default function BottomNav() {
               <span style={{
                 position: 'absolute', top: 0, left: '20%', right: '20%',
                 height: '2px',
-                background: 'linear-gradient(to right, #e8c876, #c9a84c)',
+                background: 'linear-gradient(to right, #b3302b, #9c2722)',
                 borderRadius: '0 0 2px 2px',
               }} />
             )}
@@ -84,18 +84,18 @@ export default function BottomNav() {
             <span style={{
               display: 'flex', alignItems: 'center', justifyContent: 'center',
               width: '36px', height: '36px', borderRadius: '10px',
-              background: isActive ? 'rgba(201,168,76,0.12)' : 'transparent',
+              background: isActive ? 'rgba(19,26,43,0.12)' : 'transparent',
               transition: 'background 0.2s',
             }}>
               {item.icon}
             </span>
 
             <span style={{
-              fontFamily: 'Raleway, sans-serif',
-              fontSize: '0.58rem',
+              fontFamily: 'var(--font-body)',
+              fontSize: '0.8rem',
               fontWeight: isActive ? 700 : 500,
-              letterSpacing: '0.1em',
-              textTransform: 'uppercase',
+              letterSpacing: '0.01em',
+              textTransform: 'none',
               lineHeight: 1,
             }}>
               {item.label}

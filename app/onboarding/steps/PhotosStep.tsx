@@ -10,7 +10,7 @@ interface Props {
   existingFrontUrl?: string | null
 }
 
-const c = { navy: '#0d1f3c', gold: '#8b6914', sepia: '#5a6e82', textMid: '#2c4a6e' }
+const c = { navy: '#131a2b', gold: '#8b6914', sepia: '#565c6c', textMid: '#353d52' }
 
 export default function PhotosStep({ back1, back2, front, onPhotosChange, existingBack1Url, existingBack2Url, existingFrontUrl }: Props) {
   // Mobile-responsive grids injected inline since this component has no wrapping style block
@@ -45,7 +45,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
       <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.25rem' }}>
         Your photos
       </h2>
-      <p style={{ fontFamily: '"Cormorant Garamond", serif', fontStyle: 'italic', fontSize: '1.15rem', color: c.sepia, margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', fontSize: '1.15rem', color: c.sepia, margin: '0 0 1rem' }}>
         All photos are required — back-side photos are visible to members, your face photo stays private until revealed.
       </p>
       <div style={{ height: '1px', background: `linear-gradient(to right, ${c.gold}, transparent)`, marginBottom: '1.5rem' }} />
@@ -53,22 +53,22 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
       {/* Back photos */}
       <div style={{ marginBottom: '1.75rem' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem' }}>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: c.gold }}>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold }}>
             Back-Side Photos
           </span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.1em', padding: '0.2rem 0.6rem', background: 'rgba(139,105,20,0.08)', border: '1px solid rgba(139,105,20,0.25)', color: c.gold, borderRadius: '20px' }}>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', padding: '0.2rem 0.6rem', background: 'rgba(139,105,20,0.08)', border: '1px solid rgba(139,105,20,0.25)', color: c.gold, borderRadius: '20px' }}>
             Visible to members
           </span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, color: '#c0392b' }}>* Required</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, color: '#c0392b' }}>* Required</span>
         </div>
 
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.1rem', color: c.textMid, margin: '0 0 1rem', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', color: c.textMid, margin: '0 0 1rem', lineHeight: 1.6 }}>
           Your back-side photos will be visible on your profile to all members. Please do not show your face here — share a back view, silhouette, or side profile instead.
         </p>
 
         {/* Example guide */}
         <div style={{ marginBottom: '1rem', padding: '0.85rem 1rem', background: 'rgba(139,105,20,0.05)', border: '1px solid rgba(139,105,20,0.2)', borderRadius: '8px' }}>
-          <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.72rem', fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: c.gold, margin: '0 0 0.6rem' }}>
+          <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold, margin: '0 0 0.6rem' }}>
             Example back-side photos
           </p>
           <div className="ob-photo-3col">
@@ -77,10 +77,10 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
               { icon: '🌅', label: 'Silhouette', sub: 'Against sky or window' },
               { icon: '↩️', label: 'Side profile', sub: 'Looking away, outdoors' },
             ].map(ex => (
-              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: 'rgba(244,241,235,0.5)', border: '1px dashed rgba(139,105,20,0.2)', borderRadius: '6px' }}>
+              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: 'rgba(250,250,248,0.5)', border: '1px dashed rgba(139,105,20,0.2)', borderRadius: '6px' }}>
                 <div style={{ fontSize: '1.75rem', marginBottom: '0.3rem' }}>{ex.icon}</div>
-                <p style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, color: c.textMid, margin: '0 0 0.15rem' }}>{ex.label}</p>
-                <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '0.85rem', color: c.sepia, margin: 0 }}>{ex.sub}</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, color: c.textMid, margin: '0 0 0.15rem' }}>{ex.label}</p>
+                <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: c.sepia, margin: 0 }}>{ex.sub}</p>
               </div>
             ))}
           </div>
@@ -92,20 +92,20 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
         </div>
       </div>
 
-      <div style={{ height: '1px', background: 'rgba(13,31,60,0.08)', margin: '0 0 1.5rem' }} />
+      <div style={{ height: '1px', background: 'rgba(19,26,43,0.08)', margin: '0 0 1.5rem' }} />
 
       {/* Reveal photo */}
       <div>
         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.6rem' }}>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.15em', textTransform: 'uppercase', color: c.gold }}>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold }}>
             Your Reveal Photo
           </span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', fontWeight: 600, letterSpacing: '0.1em', padding: '0.2rem 0.6rem', background: 'rgba(13,31,60,0.05)', border: '1px solid rgba(13,31,60,0.15)', color: c.sepia, borderRadius: '20px' }}>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', padding: '0.2rem 0.6rem', background: 'rgba(19,26,43,0.05)', border: '1px solid rgba(19,26,43,0.15)', color: c.sepia, borderRadius: '20px' }}>
             🔒 Hidden until revealed
           </span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', fontWeight: 700, color: '#c0392b' }}>* Required</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, color: '#c0392b' }}>* Required</span>
         </div>
-        <p style={{ fontFamily: '"Cormorant Garamond", serif', fontSize: '1.1rem', color: c.textMid, margin: '0 0 1rem', lineHeight: 1.6 }}>
+        <p style={{ fontFamily: 'var(--font-body)', fontSize: '1.1rem', color: c.textMid, margin: '0 0 1rem', lineHeight: 1.6 }}>
           Your front face photo will only be revealed when another member clicks &ldquo;Reveal Photo&rdquo; on your profile. The moment this happens, you will receive a notification letting you know which profile has viewed your photo — so you are always in control.
         </p>
         <PhotoBox label="Face photo" preview={pf} existingUrl={existingFrontUrl ?? null} inputRef={rf} onChange={pickF} onFile={applyF} blurred={true} fullWidth required />
@@ -134,25 +134,25 @@ function PhotoBox({ label, preview, existingUrl, inputRef, onChange, onFile, blu
         const f = e.dataTransfer.files?.[0]
         if (f && f.type.startsWith('image/')) onFile?.(f)
       }}
-      style={{ position: 'relative', width: '100%', aspectRatio: '4/3', borderRadius: '6px', overflow: 'hidden', border: dragOver ? '2px solid #c9a84c' : displayUrl ? '1px solid rgba(27,58,107,0.4)' : '1px dashed rgba(13,31,60,0.25)', background: dragOver ? 'rgba(201,168,76,0.12)' : 'rgba(244,241,235,0.4)', boxShadow: dragOver ? '0 0 24px rgba(201,168,76,0.35)' : 'none', transform: dragOver ? 'scale(1.015)' : 'none', transition: 'border 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s', cursor: 'pointer', display: 'block', ...(fullWidth ? { aspectRatio: '16/7' } : {}) }}>
+      style={{ position: 'relative', width: '100%', aspectRatio: '4/3', borderRadius: '6px', overflow: 'hidden', border: dragOver ? '2px solid #e8b04a' : displayUrl ? '1px solid rgba(27,58,107,0.4)' : '1px dashed rgba(19,26,43,0.25)', background: dragOver ? 'rgba(201,168,76,0.12)' : 'rgba(250,250,248,0.4)', boxShadow: dragOver ? '0 0 24px rgba(201,168,76,0.35)' : 'none', transform: dragOver ? 'scale(1.015)' : 'none', transition: 'border 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s', cursor: 'pointer', display: 'block', ...(fullWidth ? { aspectRatio: '16/7' } : {}) }}>
       {displayUrl ? (
         <>
           <img src={displayUrl} alt={label} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: blurred ? 'blur(10px)' : 'none', transform: blurred ? 'scale(1.1)' : 'none' }} />
           {blurred && (
-            <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(13,31,60,0.35)' }}>
+            <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: 'rgba(19,26,43,0.35)' }}>
               <span style={{ fontSize: '1.5rem' }}>🔒</span>
-              <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.7rem', color: '#fff', letterSpacing: '0.1em', marginTop: '0.25rem' }}>Hidden</span>
+              <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: '#fff', letterSpacing: '0.01em', marginTop: '0.25rem' }}>Hidden</span>
             </div>
           )}
-          <div style={{ position: 'absolute', bottom: '6px', right: '6px', padding: '0.2rem 0.5rem', background: 'rgba(13,31,60,0.7)', borderRadius: '3px', fontFamily: 'Raleway, sans-serif', fontSize: '0.65rem', color: '#c9a84c', letterSpacing: '0.05em' }}>
+          <div style={{ position: 'absolute', bottom: '6px', right: '6px', padding: '0.2rem 0.5rem', background: 'rgba(19,26,43,0.7)', borderRadius: '3px', fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: '#e8b04a', letterSpacing: '0.01em' }}>
             {isExisting ? '✓ Saved — tap to change' : '✓ Ready to upload'}
           </div>
         </>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', height: '100%', gap: '0.5rem' }}>
           <span style={{ fontSize: '1.75rem' }}>{blurred ? '🔒' : '📷'}</span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.75rem', fontWeight: 600, color: '#5a6e82', letterSpacing: '0.05em' }}>{label}{required ? ' *' : ''}</span>
-          <span style={{ fontFamily: 'Raleway, sans-serif', fontSize: '0.68rem', color: 'rgba(90,110,130,0.7)' }}>Tap to upload</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, color: '#565c6c', letterSpacing: '0.01em' }}>{label}{required ? ' *' : ''}</span>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: 'rgba(90,110,130,0.7)' }}>Tap to upload</span>
         </div>
       )}
       <input ref={inputRef} type="file" accept="image/*" style={{ display: 'none' }} onChange={onChange} />
