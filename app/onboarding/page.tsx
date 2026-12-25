@@ -13,7 +13,7 @@ import PhotosStep from './steps/PhotosStep'
 import PersonalityStep from './steps/PersonalityStep'
 import IdVerificationStep from './steps/IdVerificationStep'
 import HabitsStep from './steps/HabitsStep'
-import SkyWaves from '@/components/SkyWaves'
+import CloudSky from '@/components/CloudSky'
 
 const STEPS = ['About You', 'Your Heritage', 'Preferences', 'Voice Intro', 'Your Photos', 'Personality', 'Lifestyle & Habits', 'ID Verification']
 const STEP_TIME = ['~2 minutes', '~2 minutes', '~2 minutes', '~3 minutes', '~3 minutes', '~5 minutes', '~2 minutes', '~2 minutes']
@@ -417,10 +417,10 @@ function OnboardingPage() {
 
   if (!ready) {
     return (
-      <div style={{ minHeight: '100vh', background: '#d9eefb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#a9d6f5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
           <img src="/banduraa-logo.png" alt="Banduraa" style={{ width: '120px', height: '120px', objectFit: 'contain', borderRadius: '12px', marginBottom: '0.75rem' }} />
-          <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', color: c.sepia }}>Preparing your profile…</p>
+          <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', color: '#131a2b' }}>Preparing your profile…</p>
         </div>
       </div>
     )
@@ -480,15 +480,15 @@ function OnboardingPage() {
   }
 
   return (
-    <div className="ob-page" style={{ isolation: 'isolate', minHeight: '100dvh', background: '#d9eefb', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1.5rem 0.75rem' }}>
+    <div className="ob-page" style={{ isolation: 'isolate', minHeight: '100dvh', background: '#a9d6f5', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1.5rem 0.75rem' }}>
       <style>{`
         .ob-page { box-sizing: border-box; }
         .ob-card { position: relative; }
         .ob-logo { width: 120px; height: 120px; }
         .ob-progress { width: 100%; max-width: 720px; margin-bottom: 1rem; }
         .ob-topnav { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
-        .ob-topnav a, .ob-topnav button { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing:0.01em; text-transform: none; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 4px; cursor: pointer; border: 1px solid rgba(19,26,43,0.18); background: transparent; color: #353d52; }
-        .ob-topnav button { color: #b3302b; border-color: rgba(179,48,43,0.2); }
+        .ob-topnav a, .ob-topnav button { font-family: var(--font-body); font-size: 0.8rem; font-weight: 600; letter-spacing:0.01em; text-transform: none; text-decoration: none; padding: 0.35rem 0.85rem; border-radius: 4px; cursor: pointer; border: 1px solid rgba(19,26,43,0.18); background: rgba(255,255,255,0.78); color: #131a2b; }
+        .ob-topnav button { color: #9c2722; border-color: rgba(156,39,34,0.3); }
         .ob-card { width: 100%; max-width: 720px; background: #fff; border-radius: 10px; box-shadow: 0 16px 60px rgba(19,26,43,0.12); border: 1px solid rgba(19,26,43,0.08); overflow: hidden; }
         .ob-card-inner { padding: 2.5rem 2.5rem 1.5rem; }
         .ob-nav { padding: 1.25rem 2.5rem 2rem; display: flex; gap: 0.75rem; border-top: 1px solid rgba(19,26,43,0.06); }
@@ -523,7 +523,7 @@ function OnboardingPage() {
       `}</style>
 
       {/* Top navigation */}
-      <SkyWaves fixed />
+      <CloudSky />
       <nav className="ob-topnav">
         <Link href="/discover">← Discover</Link>
         <Link href="/">Home</Link>
@@ -540,17 +540,17 @@ function OnboardingPage() {
 
         {/* Progress bar */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold }}>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: '#131a2b' }}>
             Step {step + 1} of {STEPS.length}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
             <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, color: '#fff', background: '#131a2b', padding: '0.2rem 0.6rem', borderRadius: '20px', letterSpacing: '0.01em' }}>
               {STEP_TIME[step]}
             </span>
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: c.sepia }}>{STEPS[step]}</span>
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', fontWeight: 600, color: '#131a2b' }}>{STEPS[step]}</span>
           </div>
         </div>
-        <div style={{ height: '3px', background: 'rgba(19,26,43,0.08)', borderRadius: '2px' }}>
+        <div style={{ height: '4px', background: 'rgba(255,255,255,0.6)', borderRadius: '2px' }}>
           <motion.div
             style={{ height: '100%', background: c.gold, borderRadius: '2px' }}
             initial={false}
@@ -563,7 +563,7 @@ function OnboardingPage() {
             <motion.div key={i}
               style={{ width: '6px', height: '6px', borderRadius: '50%' }}
               initial={false}
-              animate={{ background: i <= step ? c.gold : 'rgba(19,26,43,0.12)', scale: i === step ? 1.5 : 1 }}
+              animate={{ background: i <= step ? c.gold : 'rgba(255,255,255,0.75)', scale: i === step ? 1.5 : 1 }}
               transition={{ type: 'spring', stiffness: 300, damping: 18 }}
             />
           ))}
@@ -658,7 +658,7 @@ function OnboardingPage() {
         </div>
       </div>
 
-      <p style={{ marginTop: '1rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', color: c.sepia, textAlign: 'center' }}>
+      <p style={{ marginTop: '1rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', color: '#131a2b', textAlign: 'center' }}>
         Your data is encrypted and private
       </p>
     </div>
