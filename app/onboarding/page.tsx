@@ -13,7 +13,6 @@ import PhotosStep from './steps/PhotosStep'
 import PersonalityStep from './steps/PersonalityStep'
 import IdVerificationStep from './steps/IdVerificationStep'
 import HabitsStep from './steps/HabitsStep'
-import CloudSky from '@/components/CloudSky'
 
 const STEPS = ['About You', 'Your Heritage', 'Preferences', 'Voice Intro', 'Your Photos', 'Personality', 'Lifestyle & Habits', 'ID Verification']
 const STEP_TIME = ['~2 minutes', '~2 minutes', '~2 minutes', '~3 minutes', '~3 minutes', '~5 minutes', '~2 minutes', '~2 minutes']
@@ -523,7 +522,7 @@ function OnboardingPage() {
       `}</style>
 
       {/* Top navigation */}
-      <CloudSky />
+      <div aria-hidden="true" style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', background: 'linear-gradient(180deg, #4d9fe8 0%, #a9d6f5 55%, #d4ecfb 100%)' }} />
       <nav className="ob-topnav">
         <Link href="/discover">← Discover</Link>
         <Link href="/">Home</Link>
