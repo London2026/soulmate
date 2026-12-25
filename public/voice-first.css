@@ -395,3 +395,6 @@ nav {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
 }
+
+/* Meet Our Members and the video-meeting section share the onboarding sky: deep blue fading to pale */
+#demo, #meeting { background: linear-gradient(180deg, #4d9fe8 0%, #a9d6f5 55%, #d4ecfb 100%) !important; }

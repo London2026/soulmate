@@ -99,7 +99,7 @@ export default function SubscriptionClient({
         @media (max-width: 600px) { .sub-h1 { font-size: 1.5rem; } }
       `}</style>
       {/* Heading */}
-      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold, margin: '0 0 0.4rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: '#131a2b', margin: '0 0 0.4rem' }}>
         ✦ Subscription
       </p>
       <h1 className="sub-h1" style={{ fontFamily: 'var(--font-display)', fontWeight: 600, color: c.ivory, margin: '0 0 0.35rem' }}>
@@ -108,7 +108,7 @@ export default function SubscriptionClient({
       <div style={{ height: '1px', background: 'linear-gradient(to right, #9c2722, transparent)', marginBottom: '2rem' }} />
 
       {/* Current plan summary card */}
-      <div style={{ background: 'rgba(19,26,43,0.03)', border: `1px solid ${c.border}`, borderRadius: 10, padding: '1.5rem', marginBottom: '2rem' }}>
+      <div style={{ background: '#ffffff', border: `1px solid ${c.border}`, borderRadius: 10, padding: '1.5rem', marginBottom: '2rem' }}>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.sepia, margin: '0 0 0.75rem' }}>Current Plan</p>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '1rem' }}>
           <div>
@@ -143,7 +143,7 @@ export default function SubscriptionClient({
       </div>
 
       {/* Plan comparison */}
-      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.sepia, margin: '0 0 1rem' }}>
+      <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: '#131a2b', margin: '0 0 1rem' }}>
         {isPaid ? 'All Plans' : 'Choose a Plan'}
       </p>
       <div className="sub-plan-grid">
@@ -151,7 +151,7 @@ export default function SubscriptionClient({
           const isCurrent = p.id === plan
           const isHigher = (p.id === 'standard' && plan !== 'standard') || (p.id === 'starter' && plan === 'free')
           return (
-            <div key={p.id} style={{ background: isCurrent ? 'rgba(19,26,43,0.07)' : 'rgba(19,26,43,0.02)', border: `1px solid ${isCurrent ? 'rgba(19,26,43,0.35)' : c.border}`, borderRadius: 10, padding: '1.25rem 1rem', position: 'relative', display: 'flex', flexDirection: 'column' as const }}>
+            <div key={p.id} style={{ background: '#ffffff', border: `1px solid ${isCurrent ? 'rgba(19,26,43,0.35)' : c.border}`, borderRadius: 10, padding: '1.25rem 1rem', position: 'relative', display: 'flex', flexDirection: 'column' as const }}>
               {(p as typeof p & { highlight?: boolean }).highlight && !isCurrent && (
                 <div style={{ position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none' as const, padding: '0.2rem 0.65rem', borderRadius: 20, whiteSpace: 'nowrap' }}>
                   Most Popular
@@ -195,7 +195,7 @@ export default function SubscriptionClient({
       </div>
 
       {/* FAQ-style note */}
-      <div style={{ background: 'rgba(19,26,43,0.02)', border: `1px solid ${c.border}`, borderRadius: 8, padding: '1rem 1.25rem', marginBottom: '2rem' }}>
+      <div style={{ background: '#ffffff', border: `1px solid ${c.border}`, borderRadius: 8, padding: '1rem 1.25rem', marginBottom: '2rem' }}>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold, margin: '0 0 0.5rem' }}>About billing</p>
         <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.88rem', color: c.sepia, lineHeight: 1.7, margin: 0 }}>
           Plans are billed monthly. You can cancel at any time and you will retain access until the end of your current billing period. Unused reveals and meetings do not carry over.
