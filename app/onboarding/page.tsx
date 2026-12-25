@@ -13,6 +13,7 @@ import PhotosStep from './steps/PhotosStep'
 import PersonalityStep from './steps/PersonalityStep'
 import IdVerificationStep from './steps/IdVerificationStep'
 import HabitsStep from './steps/HabitsStep'
+import SkyWaves from '@/components/SkyWaves'
 
 const STEPS = ['About You', 'Your Heritage', 'Preferences', 'Voice Intro', 'Your Photos', 'Personality', 'Lifestyle & Habits', 'ID Verification']
 const STEP_TIME = ['~2 minutes', '~2 minutes', '~2 minutes', '~3 minutes', '~3 minutes', '~5 minutes', '~2 minutes', '~2 minutes']
@@ -88,7 +89,7 @@ async function uploadPhotos(
 
 const c = {
   cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
-  gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b',
+  gold: '#9c2722', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b',
 }
 
 interface Draft {
@@ -416,7 +417,7 @@ function OnboardingPage() {
 
   if (!ready) {
     return (
-      <div style={{ minHeight: '100vh', background: c.cream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <div style={{ minHeight: '100vh', background: '#d9eefb', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
           <img src="/banduraa-logo.png" alt="Banduraa" style={{ width: '120px', height: '120px', objectFit: 'contain', borderRadius: '12px', marginBottom: '0.75rem' }} />
           <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', color: c.sepia }}>Preparing your profile…</p>
@@ -479,9 +480,10 @@ function OnboardingPage() {
   }
 
   return (
-    <div className="ob-page" style={{ minHeight: '100dvh', background: c.cream, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1.5rem 0.75rem' }}>
+    <div className="ob-page" style={{ isolation: 'isolate', minHeight: '100dvh', background: '#d9eefb', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: '1.5rem 0.75rem' }}>
       <style>{`
         .ob-page { box-sizing: border-box; }
+        .ob-card { position: relative; }
         .ob-logo { width: 120px; height: 120px; }
         .ob-progress { width: 100%; max-width: 720px; margin-bottom: 1rem; }
         .ob-topnav { width: 100%; max-width: 720px; display: flex; align-items: center; justify-content: flex-end; gap: 0.5rem; margin-bottom: 0.85rem; flex-wrap: wrap; }
@@ -521,6 +523,7 @@ function OnboardingPage() {
       `}</style>
 
       {/* Top navigation */}
+      <SkyWaves fixed />
       <nav className="ob-topnav">
         <Link href="/discover">← Discover</Link>
         <Link href="/">Home</Link>
@@ -541,8 +544,8 @@ function OnboardingPage() {
             Step {step + 1} of {STEPS.length}
           </span>
           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
-            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, color: '#fff', background: 'rgba(139,105,20,0.75)', padding: '0.2rem 0.6rem', borderRadius: '20px', letterSpacing: '0.01em' }}>
-              ⏱ {STEP_TIME[step]}
+            <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, color: '#fff', background: '#131a2b', padding: '0.2rem 0.6rem', borderRadius: '20px', letterSpacing: '0.01em' }}>
+              {STEP_TIME[step]}
             </span>
             <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.9rem', color: c.sepia }}>{STEPS[step]}</span>
           </div>

@@ -1,4 +1,4 @@
-const c = { navy: '#131a2b', gold: '#8b6914', sepia: '#565c6c', textMid: '#353d52' }
+const c = { navy: '#131a2b', gold: '#9c2722', sepia: '#565c6c', textMid: '#353d52' }
 const label = { display: 'block', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none' as const, color: c.textMid, marginBottom: '0.5rem' }
 const inp = { width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(19,26,43,0.18)', background: 'rgba(250,250,248,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: 'var(--font-body)', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s', appearance: 'auto' as const }
 const field = { marginBottom: '1.4rem' }

@@ -1,7 +1,7 @@
 'use client'
 
 const c = {
-  navy: '#131a2b', gold: '#8b6914', goldLight: '#e8b04a',
+  navy: '#131a2b', gold: '#9c2722', goldLight: '#e8b04a',
   sepia: '#565c6c', rose: '#b3302b', cream: '#fafaf8',
 }
 

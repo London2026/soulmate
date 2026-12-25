@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
-const c = { navy: '#131a2b', gold: '#8b6914', sepia: '#565c6c', textMid: '#353d52', ivory: '#f5f0e6', border: 'rgba(19,26,43,0.18)' }
+const c = { navy: '#131a2b', gold: '#9c2722', sepia: '#565c6c', textMid: '#353d52', ivory: '#f5f0e6', border: 'rgba(19,26,43,0.18)' }
 
 const CATEGORIES = [
   { key: 'favReels',      icon: '🎬', label: 'Your Favourite Social Media Reels',   placeholder: 'e.g. paste a link or type Travel vlogs',  full: false },
@@ -42,7 +42,7 @@ export default function PersonalityStep({ data, onChange }: Props) {
       <h2 className="ob-step-h2" style={{ color: c.navy, margin: '0 0 0.35rem' }}>
         Your personality
       </h2>
-      <div style={{ background: 'rgba(139,105,20,0.07)', border: '1px solid rgba(139,105,20,0.2)', borderRadius: '5px', padding: '0.75rem 1rem', margin: '0 0 0.85rem' }}>
+      <div style={{ background: 'rgba(156,39,34,0.07)', border: '1px solid rgba(156,39,34,0.2)', borderRadius: '5px', padding: '0.75rem 1rem', margin: '0 0 0.85rem' }}>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.95rem', color: c.navy, margin: 0, lineHeight: 1.65 }}>
           Sharing your favourite content and interests gives other members a real sense of who you are — your tastes, your curiosity, and what makes you unique. This helps you find someone who truly connects with you.
         </p>
@@ -124,7 +124,7 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
       {chips.length > 0 && (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.3rem', marginBottom: '0.4rem' }}>
           {chips.map((chip, i) => (
-            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', padding: '0.25rem 0.55rem', background: 'rgba(139,105,20,0.1)', border: '1px solid rgba(139,105,20,0.3)', borderRadius: '20px', minWidth: 0, maxWidth: '100%' }}>
+            <div key={i} style={{ display: 'flex', alignItems: 'center', gap: '0.25rem', padding: '0.25rem 0.55rem', background: 'rgba(156,39,34,0.1)', border: '1px solid rgba(156,39,34,0.3)', borderRadius: '20px', minWidth: 0, maxWidth: '100%' }}>
               {isUrl(chip) ? (
                 <a
                   href={chip}

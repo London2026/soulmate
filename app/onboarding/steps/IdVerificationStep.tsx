@@ -2,7 +2,7 @@
 
 import { useRef, useState } from 'react'
 
-const c = { navy: '#131a2b', gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c', textMid: '#353d52', green: '#16a34a' }
+const c = { navy: '#131a2b', gold: '#9c2722', goldLight: '#e8b04a', sepia: '#565c6c', textMid: '#353d52', green: '#16a34a' }
 
 const COUNTRIES = [
   'United Kingdom','United States','Canada','Australia','India','Pakistan','Bangladesh',
@@ -113,7 +113,7 @@ export default function IdVerificationStep({ idCountry, idFile, onIdChange }: Pr
       </div>
 
       {/* Privacy note */}
-      <div style={{ background: 'rgba(139,105,20,0.06)', border: '1px solid rgba(139,105,20,0.18)', borderRadius: '6px', padding: '0.75rem 1rem' }}>
+      <div style={{ background: 'rgba(156,39,34,0.06)', border: '1px solid rgba(156,39,34,0.18)', borderRadius: '6px', padding: '0.75rem 1rem' }}>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.sepia, margin: 0, lineHeight: 1.6 }}>
           🔒 <strong>Your document is private.</strong> It is only seen by the Banduraa team for verification purposes and is never shared with other members.
         </p>
