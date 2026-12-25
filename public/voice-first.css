@@ -396,5 +396,5 @@ nav {
   html { scroll-behavior: auto; }
 }
 
-/* Meet Our Members and the video-meeting section share the onboarding sky: deep blue fading to pale */
-#demo, #meeting { background: linear-gradient(180deg, #4d9fe8 0%, #a9d6f5 55%, #d4ecfb 100%) !important; }
+/* Meet Our Members and the video-meeting section: a light, fresh-morning sky */
+#demo, #meeting { background: linear-gradient(180deg, #bfe1f8 0%, #d6edfb 55%, #e9f5fd 100%) !important; }
