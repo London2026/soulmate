@@ -117,11 +117,17 @@ export default function Flamingo({ duration = 90, dipAfter = 5 }: { duration?: n
     <div
       ref={walkRef}
       aria-hidden="true"
+      className="flamingo"
       style={{
         position: 'fixed', left: 0, bottom: 0, zIndex: 0, pointerEvents: 'none',
-        height: 'clamp(190px, 30vh, 320px)', aspectRatio: '220 / 310',
+        aspectRatio: '220 / 310',
       }}
     >
+      {/* phones: smaller, so the whole bird shows in the space under the form card */}
+      <style>{`
+        .flamingo { height: clamp(190px, 30vh, 320px); }
+        @media (max-width: 600px) { .flamingo { height: clamp(104px, 15vh, 140px); } }
+      `}</style>
       <div ref={faceRef} style={{ width: '100%', height: '100%', filter: 'drop-shadow(0 5px 4px rgba(19,26,43,0.16))' }}>
         <svg viewBox="0 0 220 310" width="100%" height="100%" style={{ display: 'block', overflow: 'visible' }}>
           <defs>
