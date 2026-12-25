@@ -3,77 +3,115 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 
-// A flamingo that wades slowly along the bottom of the page: long legs stepping,
-// neck swaying, and now and then the head dips down to feed.
+// A flamingo that wades slowly along the bottom of the page.
+// Legs have a thigh and a lower leg: the lower leg folds up and forward as the leg
+// swings, the neck sways and bobs with the stride, and now and then the head dips to feed.
 // Decorative only: aria-hidden, no pointer events, paused when the tab is hidden.
 // For visitors who prefer reduced motion it simply stands still.
 
-export default function Flamingo({ duration = 90 }: { duration?: number }) {
-  const walkRef = useRef<HTMLDivElement>(null)   // moves across the screen
-  const faceRef = useRef<HTMLDivElement>(null)   // flips to face the walking direction
-  const bodyRef = useRef<SVGGElement>(null)      // small step bob
+// Joint positions in the drawing (viewBox 0 0 220 310, facing right)
+const HIP: [number, number] = [104, 168]
+const KNEE: [number, number] = [91, 233]
+const NECK_BASE = '136 146'
+
+function legTransforms(theta: number, flex: number) {
+  // upper leg swings about the hip; lower leg follows the knee and adds its own fold
+  const rad = (theta * Math.PI) / 180
+  const dx = KNEE[0] - HIP[0], dy = KNEE[1] - HIP[1]
+  const kx = HIP[0] + dx * Math.cos(rad) - dy * Math.sin(rad)
+  const ky = HIP[1] + dx * Math.sin(rad) + dy * Math.cos(rad)
+  return {
+    upper: `rotate(${theta} ${HIP[0]} ${HIP[1]})`,
+    lower: `translate(${(kx - KNEE[0]).toFixed(2)} ${(ky - KNEE[1]).toFixed(2)}) rotate(${(theta + flex).toFixed(2)} ${KNEE[0]} ${KNEE[1]})`,
+  }
+}
+
+export default function Flamingo({ duration = 90, dipAfter = 5 }: { duration?: number; dipAfter?: number }) {
+  const walkRef = useRef<HTMLDivElement>(null)
+  const faceRef = useRef<HTMLDivElement>(null)
+  const bodyRef = useRef<SVGGElement>(null)
   const neckRef = useRef<SVGGElement>(null)
-  const legARef = useRef<SVGGElement>(null)
-  const legBRef = useRef<SVGGElement>(null)
+  const upARef = useRef<SVGGElement>(null)
+  const lowARef = useRef<SVGGElement>(null)
+  const upBRef = useRef<SVGGElement>(null)
+  const lowBRef = useRef<SVGGElement>(null)
 
   useEffect(() => {
-    const walk = walkRef.current, face = faceRef.current, body = bodyRef.current
-    const neck = neckRef.current, legA = legARef.current, legB = legBRef.current
-    if (!walk || !face || !body || !neck || !legA || !legB) return
+    const walk = walkRef.current, face = faceRef.current, body = bodyRef.current, neck = neckRef.current
+    const upA = upARef.current, lowA = lowARef.current, upB = upBRef.current, lowB = lowBRef.current
+    if (!walk || !face || !body || !neck || !upA || !lowA || !upB || !lowB) return
+
+    const setLeg = (up: SVGGElement, low: SVGGElement, theta: number, flex: number) => {
+      const t = legTransforms(theta, flex)
+      up.setAttribute('transform', t.upper)
+      low.setAttribute('transform', t.lower)
+    }
 
     const mm = gsap.matchMedia()
 
     mm.add('(prefers-reduced-motion: no-preference)', () => {
-      const all: gsap.core.Animation[] = []
-      const keep = <T extends gsap.core.Animation>(a: T) => { all.push(a); return a }
+      const anims: gsap.core.Animation[] = []
 
-      // legs swing in opposite phase around the hips, the body rises a little on each step
-      gsap.set([legA, legB], { svgOrigin: '97 152' })
-      keep(gsap.fromTo(legA, { rotation: -20 }, { rotation: 20, duration: 1.5, ease: 'sine.inOut', repeat: -1, yoyo: true }))
-      keep(gsap.fromTo(legB, { rotation: 20 }, { rotation: -20, duration: 1.5, ease: 'sine.inOut', repeat: -1, yoyo: true }))
-      keep(gsap.to(body, { y: -3, duration: 0.75, ease: 'sine.inOut', repeat: -1, yoyo: true }))
+      // gait: one full stride every 3.4 s, the two legs half a stride apart
+      const omega = (Math.PI * 2) / 3.4
+      const sway = { v: 0 }
+      const feed = { v: 0 }
+      let clock = 0
+      const tick = (_time: number, deltaTime: number) => {
+        clock += deltaTime / 1000
+        const a = Math.sin(omega * clock), ca = Math.cos(omega * clock)
+        const b = -a, cb = -ca
+        // forward swing is a negative angle (facing right); the foot lifts while swinging forward
+        setLeg(upA, lowA, -15 * a, 52 * Math.max(0, ca))
+        setLeg(upB, lowB, -15 * b, 52 * Math.max(0, cb))
+        // body rises a little on each step, head bobs forward and back with the stride
+        gsap.set(body, { y: -2.5 * Math.abs(a) })
+        gsap.set(neck, { rotation: sway.v + feed.v + 2.2 * a, svgOrigin: NECK_BASE })
+      }
+      gsap.ticker.add(tick)
 
-      // neck: constant slow sway, plus a feeding dip every so often
-      gsap.set(neck, { svgOrigin: '122 118' })
-      keep(gsap.fromTo(neck, { rotation: -4 }, { rotation: 4, duration: 3.2, ease: 'sine.inOut', repeat: -1, yoyo: true }))
-      const dip = keep(
-        gsap.timeline({ repeat: -1, repeatDelay: 7, delay: 5 })
-          .to(neck, { rotation: 62, duration: 1.5, ease: 'power2.inOut', overwrite: 'auto' })
-          .to(neck, { rotation: 58, duration: 0.5, ease: 'sine.inOut', yoyo: true, repeat: 3 })
-          .to(neck, { rotation: -4, duration: 1.6, ease: 'power2.inOut' })
-      )
+      // neck: slow sway, plus a feeding dip every so often
+      anims.push(gsap.to(sway, { v: 4, duration: 3.6, ease: 'sine.inOut', repeat: -1, yoyo: true }))
+      // the feeding dip is its own value, added on top of the sway
+      const dip = gsap.timeline({ repeat: -1, repeatDelay: 8, delay: dipAfter })
+        .to(feed, { v: 66, duration: 1.7, ease: 'power2.inOut' })
+        .to(feed, { v: 60, duration: 0.55, ease: 'sine.inOut', yoyo: true, repeat: 3 })
+        .to(feed, { v: 0, duration: 1.8, ease: 'power2.inOut' })
+      anims.push(dip)
 
       // wade across and back, turning around at each end
-      const place = () => {
-        const w = window.innerWidth
-        gsap.set(walk, { x: -0.1 * w })
-      }
-      place()
-      const trip = keep(
-        gsap.timeline({ repeat: -1 })
-          .set(face, { scaleX: 1 })
-          .to(walk, { x: () => window.innerWidth * 1.02, duration, ease: 'none' })
-          .set(face, { scaleX: -1 })
-          .to(walk, { x: () => -window.innerWidth * 0.1, duration, ease: 'none' })
-      )
+      gsap.set(walk, { x: -0.12 * window.innerWidth })
+      const trip = gsap.timeline({ repeat: -1 })
+        .set(face, { scaleX: 1 })
+        .to(walk, { x: () => window.innerWidth * 1.02, duration, ease: 'none' })
+        .set(face, { scaleX: -1 })
+        .to(walk, { x: () => -window.innerWidth * 0.12, duration, ease: 'none' })
+      anims.push(trip)
 
-      const onVis = () => all.forEach(a => (document.hidden ? a.pause() : a.play()))
+      const onVis = () => {
+        if (document.hidden) { gsap.ticker.remove(tick); anims.forEach(a => a.pause()) }
+        else { gsap.ticker.add(tick); anims.forEach(a => a.play()) }
+      }
       document.addEventListener('visibilitychange', onVis)
-      void dip; void trip
 
       return () => {
         document.removeEventListener('visibilitychange', onVis)
-        all.forEach(a => a.kill())
+        gsap.ticker.remove(tick)
+        anims.forEach(a => a.kill())
       }
     })
 
     mm.add('(prefers-reduced-motion: reduce)', () => {
-      // standing still, left of the card
+      // standing still, legs together
+      setLeg(upA, lowA, -4, 0)
+      setLeg(upB, lowB, 4, 0)
       gsap.set(walk, { x: window.innerWidth * 0.04 })
     })
 
     return () => mm.revert()
-  }, [duration])
+  }, [duration, dipAfter])
+
+  const legPaint = { fill: 'none', strokeLinecap: 'round' as const, strokeLinejoin: 'round' as const }
 
   return (
     <div
@@ -81,38 +119,66 @@ export default function Flamingo({ duration = 90 }: { duration?: number }) {
       aria-hidden="true"
       style={{
         position: 'fixed', left: 0, bottom: 0, zIndex: 0, pointerEvents: 'none',
-        height: 'clamp(150px, 24vh, 250px)', aspectRatio: '190 / 240',
+        height: 'clamp(190px, 30vh, 320px)', aspectRatio: '220 / 310',
       }}
     >
       <div ref={faceRef} style={{ width: '100%', height: '100%', filter: 'drop-shadow(0 5px 4px rgba(19,26,43,0.16))' }}>
-        <svg viewBox="0 0 190 240" width="100%" height="100%" style={{ display: 'block', overflow: 'visible' }}>
-          {/* legs (behind the body) */}
-          <g ref={legBRef}>
-            <path d="M97 152 V230 L106 235" fill="none" stroke="#e0607f" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+        <svg viewBox="0 0 220 310" width="100%" height="100%" style={{ display: 'block', overflow: 'visible' }}>
+          <defs>
+            <linearGradient id="fl-body" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#f9c4cd" />
+              <stop offset="0.55" stopColor="#f4a0b0" />
+              <stop offset="1" stopColor="#ea7f95" />
+            </linearGradient>
+            <linearGradient id="fl-wing" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#f47a8f" />
+              <stop offset="1" stopColor="#df4f6b" />
+            </linearGradient>
+            <linearGradient id="fl-neck" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stopColor="#f5aebb" />
+              <stop offset="1" stopColor="#f9c4cd" />
+            </linearGradient>
+          </defs>
+
+          {/* far leg (slightly darker) */}
+          <g ref={upBRef}>
+            <path d={`M${HIP[0] - 3} ${HIP[1]} L${KNEE[0] - 3} ${KNEE[1]}`} stroke="#d96783" strokeWidth="3.4" {...legPaint} />
           </g>
-          <g ref={legARef}>
-            <path d="M97 152 V232 L108 237" fill="none" stroke="#ef7a97" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round" />
+          <g ref={lowBRef}>
+            <path d={`M${KNEE[0] - 3} ${KNEE[1]} L${KNEE[0] + 8} 296 M${KNEE[0] + 8} 296 L${KNEE[0] + 24} 301 M${KNEE[0] + 8} 296 L${KNEE[0] + 17} 303`} stroke="#d96783" strokeWidth="2.8" {...legPaint} />
+            <circle cx={KNEE[0] - 3} cy={KNEE[1]} r="3.4" fill="#d96783" />
           </g>
 
           <g ref={bodyRef}>
-            {/* tail feathers */}
-            <path d="M58 128 C38 128 22 138 14 154 C30 152 46 148 60 142 Z" fill="#f58aa3" />
-            <path d="M32 140 C24 146 18 152 14 162 C26 158 38 152 48 144 Z" fill="#1d2233" />
+            {/* folded wing tips and tail: long black flight feathers trailing back */}
+            <path d="M44 132 C62 142 84 152 110 158 L106 166 C80 164 56 154 36 142 Z" fill="#17151c" />
+            <path d="M50 128 C66 134 86 142 108 148" fill="none" stroke="#2a2733" strokeWidth="1.2" strokeLinecap="round" />
             {/* body */}
-            <ellipse cx="94" cy="128" rx="44" ry="27" transform="rotate(-8 94 128)" fill="#f58aa3" />
-            {/* wing */}
-            <path d="M68 124 C84 108 110 110 124 124 C110 138 84 142 64 136 Z" fill="#ef6f8f" />
-            <path d="M74 130 C88 124 104 124 116 128" fill="none" stroke="#d9536f" strokeWidth="1.2" strokeLinecap="round" />
-            <path d="M72 135 C88 131 104 131 114 134" fill="none" stroke="#d9536f" strokeWidth="1.2" strokeLinecap="round" />
-            {/* neck + head */}
+            <path d="M146 154 C150 132 130 112 100 110 C76 108 58 118 46 130 C42 135 44 141 51 142 C66 144 78 152 94 164 C112 176 140 174 146 154 Z" fill="url(#fl-body)" />
+            {/* folded wing coverts, the deepest pink on the bird */}
+            <path d="M62 128 C86 114 122 118 138 136 C122 154 90 158 62 146 C56 142 56 133 62 128 Z" fill="url(#fl-wing)" />
+            <path d="M70 132 C92 126 114 128 128 136" fill="none" stroke="#c63d5a" strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+            <path d="M68 140 C92 136 114 138 128 144" fill="none" stroke="#c63d5a" strokeWidth="1.1" strokeLinecap="round" opacity="0.8" />
+            <path d="M72 147 C92 145 108 146 120 150" fill="none" stroke="#c63d5a" strokeWidth="1.1" strokeLinecap="round" opacity="0.7" />
+            {/* neck, head and beak */}
             <g ref={neckRef}>
-              <path d="M122 122 C148 114 152 86 134 68 C120 52 126 36 144 29" fill="none" stroke="#f7a1b4" strokeWidth="11" strokeLinecap="round" />
-              <circle cx="148" cy="27" r="8.5" fill="#f7a1b4" />
-              <path d="M153 23 C166 21 175 27 175 38 C167 36 160 34 154 33 Z" fill="#fbcfd6" />
-              <path d="M167 29 C172 31 175 34 175 38 C171 37 169 35 167 33 Z" fill="#1d2233" />
-              <circle cx="149.5" cy="25" r="2.4" fill="#fff" />
-              <circle cx="150" cy="25" r="1.3" fill="#1d2233" />
+              <path d="M136 148 C162 142 168 114 150 94 C136 78 144 54 164 47" fill="none" stroke="url(#fl-neck)" strokeWidth="9" strokeLinecap="round" />
+              <ellipse cx="168" cy="45" rx="9.5" ry="6.6" transform="rotate(-12 168 45)" fill="#f9c4cd" />
+              {/* bill: pale pink base, black tip, bent sharply downward */}
+              <path d="M174 41 C184 39 192 43 194 52 L183 55 C181 51 177 49 173 50 Z" fill="#f6bcc6" />
+              <path d="M190 45 C194 49 195 56 194 63 C190 60 185 58 181 56 L183 54 L193 50 Z" fill="#17151c" />
+              <circle cx="168.5" cy="42.5" r="2.3" fill="#f3d669" />
+              <circle cx="169" cy="42.5" r="1.1" fill="#17151c" />
             </g>
+          </g>
+
+          {/* near leg */}
+          <g ref={upARef}>
+            <path d={`M${HIP[0]} ${HIP[1]} L${KNEE[0]} ${KNEE[1]}`} stroke="#ec6f89" strokeWidth="3.8" {...legPaint} />
+          </g>
+          <g ref={lowARef}>
+            <path d={`M${KNEE[0]} ${KNEE[1]} L${KNEE[0] + 11} 296 M${KNEE[0] + 11} 296 L${KNEE[0] + 27} 301 M${KNEE[0] + 11} 296 L${KNEE[0] + 20} 303`} stroke="#ec6f89" strokeWidth="3" {...legPaint} />
+            <circle cx={KNEE[0]} cy={KNEE[1]} r="3.8" fill="#e5607e" />
           </g>
         </svg>
       </div>
