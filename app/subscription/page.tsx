@@ -20,12 +20,12 @@ export default async function SubscriptionPage() {
   const p = profile as Record<string, unknown>
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#fafaf8' }}>
+    <div style={{ minHeight: '100vh', isolation: 'isolate', backgroundColor: '#a9d6f5' }}>
+      <div aria-hidden="true" style={{ position: 'fixed', inset: 0, zIndex: -1, pointerEvents: 'none', background: 'linear-gradient(180deg, #4d9fe8 0%, #a9d6f5 55%, #d4ecfb 100%)' }} />
       <style>{`
         .sub-main { padding: 5.5rem 1.5rem 5rem; }
         @media (max-width: 600px) { .sub-main { padding: 5rem 0.75rem 7rem; } }
       `}</style>
-      <div style={{ position: 'fixed', inset: 0, pointerEvents: 'none', background: 'radial-gradient(ellipse 60% 40% at 50% 0%, rgba(19,26,43,0.05) 0%, transparent 70%)' }} />
       <Navigation />
       <main className="sub-main" style={{ maxWidth: '680px', margin: '0 auto' }}>
         <SubscriptionClient
