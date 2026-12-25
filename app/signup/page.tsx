@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import SkyWaves from '@/components/SkyWaves'
+import Flamingo from '@/components/Flamingo'
 
 const c = {
   cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
@@ -116,6 +117,7 @@ function SignupForm() {
     return (
       <div className="auth-page">
       <SkyWaves />
+      <Flamingo />
         <Link href="/" className="auth-home-btn">← Home</Link>
         <style>{STYLE}</style>
         <img src="/banduraa-logo.png" alt="Banduraa" className="auth-logo" />
@@ -168,6 +170,7 @@ function SignupForm() {
   return (
     <div className="auth-page">
       <SkyWaves />
+      <Flamingo />
       <style>{STYLE}</style>
       <Link href="/" className="auth-home-btn">← Home</Link>
       <img src="/banduraa-logo.png" alt="Banduraa" className="auth-logo" />
