@@ -10,7 +10,7 @@ interface Props {
   existingFrontUrl?: string | null
 }
 
-const c = { navy: '#131a2b', gold: '#8b6914', sepia: '#565c6c', textMid: '#353d52' }
+const c = { navy: '#131a2b', gold: '#9c2722', sepia: '#565c6c', textMid: '#353d52' }
 
 export default function PhotosStep({ back1, back2, front, onPhotosChange, existingBack1Url, existingBack2Url, existingFrontUrl }: Props) {
   // Mobile-responsive grids injected inline since this component has no wrapping style block
@@ -56,7 +56,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold }}>
             Back-Side Photos
           </span>
-          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', padding: '0.2rem 0.6rem', background: 'rgba(139,105,20,0.08)', border: '1px solid rgba(139,105,20,0.25)', color: c.gold, borderRadius: '20px' }}>
+          <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', padding: '0.2rem 0.6rem', background: 'rgba(156,39,34,0.08)', border: '1px solid rgba(156,39,34,0.25)', color: c.gold, borderRadius: '20px' }}>
             Visible to members
           </span>
           <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, color: '#c0392b' }}>* Required</span>
@@ -67,7 +67,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
         </p>
 
         {/* Example guide */}
-        <div style={{ marginBottom: '1rem', padding: '0.85rem 1rem', background: 'rgba(139,105,20,0.05)', border: '1px solid rgba(139,105,20,0.2)', borderRadius: '8px' }}>
+        <div style={{ marginBottom: '1rem', padding: '0.85rem 1rem', background: 'rgba(156,39,34,0.05)', border: '1px solid rgba(156,39,34,0.2)', borderRadius: '8px' }}>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold, margin: '0 0 0.6rem' }}>
             Example back-side photos
           </p>
@@ -77,7 +77,7 @@ export default function PhotosStep({ back1, back2, front, onPhotosChange, existi
               { icon: '🌅', label: 'Silhouette', sub: 'Against sky or window' },
               { icon: '↩️', label: 'Side profile', sub: 'Looking away, outdoors' },
             ].map(ex => (
-              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: 'rgba(250,250,248,0.5)', border: '1px dashed rgba(139,105,20,0.2)', borderRadius: '6px' }}>
+              <div key={ex.label} style={{ textAlign: 'center', padding: '0.6rem 0.4rem', background: 'rgba(250,250,248,0.5)', border: '1px dashed rgba(156,39,34,0.2)', borderRadius: '6px' }}>
                 <div style={{ fontSize: '1.75rem', marginBottom: '0.3rem' }}>{ex.icon}</div>
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, color: c.textMid, margin: '0 0 0.15rem' }}>{ex.label}</p>
                 <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: c.sepia, margin: 0 }}>{ex.sub}</p>
@@ -134,7 +134,7 @@ function PhotoBox({ label, preview, existingUrl, inputRef, onChange, onFile, blu
         const f = e.dataTransfer.files?.[0]
         if (f && f.type.startsWith('image/')) onFile?.(f)
       }}
-      style={{ position: 'relative', width: '100%', aspectRatio: '4/3', borderRadius: '6px', overflow: 'hidden', border: dragOver ? '2px solid #e8b04a' : displayUrl ? '1px solid rgba(27,58,107,0.4)' : '1px dashed rgba(19,26,43,0.25)', background: dragOver ? 'rgba(201,168,76,0.12)' : 'rgba(250,250,248,0.4)', boxShadow: dragOver ? '0 0 24px rgba(201,168,76,0.35)' : 'none', transform: dragOver ? 'scale(1.015)' : 'none', transition: 'border 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s', cursor: 'pointer', display: 'block', ...(fullWidth ? { aspectRatio: '16/7' } : {}) }}>
+      style={{ position: 'relative', width: '100%', aspectRatio: '4/3', borderRadius: '6px', overflow: 'hidden', border: dragOver ? '2px solid #e8b04a' : displayUrl ? '1px solid rgba(91,180,236,0.22)' : '1px dashed rgba(19,26,43,0.25)', background: dragOver ? 'rgba(201,168,76,0.12)' : 'rgba(250,250,248,0.4)', boxShadow: dragOver ? '0 0 24px rgba(201,168,76,0.35)' : 'none', transform: dragOver ? 'scale(1.015)' : 'none', transition: 'border 0.25s, background 0.25s, box-shadow 0.25s, transform 0.25s', cursor: 'pointer', display: 'block', ...(fullWidth ? { aspectRatio: '16/7' } : {}) }}>
       {displayUrl ? (
         <>
           <img src={displayUrl} alt={label} style={{ width: '100%', height: '100%', objectFit: 'cover', filter: blurred ? 'blur(10px)' : 'none', transform: blurred ? 'scale(1.1)' : 'none' }} />

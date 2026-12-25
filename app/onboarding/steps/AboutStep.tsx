@@ -1,4 +1,4 @@
-const c = { navy: '#131a2b', gold: '#8b6914', sepia: '#565c6c', textMid: '#353d52', rose: '#b3302b' }
+const c = { navy: '#131a2b', gold: '#9c2722', sepia: '#565c6c', textMid: '#353d52', rose: '#b3302b' }
 const label = { display: 'block', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none' as const, color: c.textMid, marginBottom: '0.5rem' }
 const inp = { width: '100%', padding: '0.85rem 1rem', border: '1px solid rgba(19,26,43,0.18)', background: 'rgba(250,250,248,0.4)', color: c.navy, fontSize: '1.05rem', fontFamily: 'var(--font-body)', outline: 'none', borderRadius: '4px', boxSizing: 'border-box' as const, transition: 'border-color 0.2s' }
 const field = { marginBottom: '1.4rem' }
@@ -63,7 +63,7 @@ export default function AboutStep({ data, onChange }: Props) {
         <div style={{ display: 'flex', gap: '0.5rem' }}>
           {GENDERS.map(g => (
             <button key={g} type="button" onClick={() => onChange('gender', g)}
-              style={{ flex: 1, padding: '0.8rem', border: data.gender === g ? `1px solid #9c2722` : '1px solid rgba(19,26,43,0.18)', background: data.gender === g ? 'rgba(27,58,107,0.07)' : 'transparent', color: data.gender === g ? '#9c2722' : c.sepia, fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', cursor: 'pointer', borderRadius: '4px', transition: 'all 0.2s' }}>
+              style={{ flex: 1, padding: '0.8rem', border: data.gender === g ? `1px solid #9c2722` : '1px solid rgba(19,26,43,0.18)', background: data.gender === g ? 'rgba(91,180,236,0.22)' : 'transparent', color: data.gender === g ? '#9c2722' : c.sepia, fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 600, letterSpacing: '0.01em', textTransform: 'none', cursor: 'pointer', borderRadius: '4px', transition: 'all 0.2s' }}>
               {g}
             </button>
           ))}
@@ -149,7 +149,7 @@ export default function AboutStep({ data, onChange }: Props) {
         <label style={label}>Mobile Number</label>
         <input type="tel" value={data.phone} onChange={e => onChange('phone', e.target.value)}
           placeholder="+44 7911 123456" style={inp} onFocus={focus} onBlur={blur} />
-        <div style={{ marginTop: '0.5rem', background: 'rgba(139,105,20,0.07)', border: '1px solid rgba(139,105,20,0.2)', borderRadius: '4px', padding: '0.5rem 0.7rem' }}>
+        <div style={{ marginTop: '0.5rem', background: 'rgba(156,39,34,0.07)', border: '1px solid rgba(156,39,34,0.2)', borderRadius: '4px', padding: '0.5rem 0.7rem' }}>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.85rem', color: c.sepia, margin: 0, lineHeight: 1.6 }}>
             📱 Please include your country code — for example, <strong style={{ color: c.navy }}>+44</strong> for the United Kingdom or <strong style={{ color: c.navy }}>+1</strong> for the USA.
           </p>

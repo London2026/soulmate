@@ -9,7 +9,7 @@ interface Props {
   existingNativeUrl:  string | null
 }
 
-const c = { navy: '#131a2b', gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b' }
+const c = { navy: '#131a2b', gold: '#9c2722', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b' }
 
 export default function VoiceStep({ onEnglishChange, onNativeChange, existingEnglishUrl, existingNativeUrl }: Props) {
   return (
@@ -102,7 +102,7 @@ function RecorderBlock({ label, required, tip, existingUrl, onBlobChange }: {
   const fmt = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 
   return (
-    <div style={{ background: 'rgba(139,105,20,0.04)', border: `1px solid rgba(139,105,20,0.18)`, borderRadius: '8px', padding: '1.25rem 1.25rem 1rem' }}>
+    <div style={{ background: 'rgba(156,39,34,0.04)', border: `1px solid rgba(156,39,34,0.18)`, borderRadius: '8px', padding: '1.25rem 1.25rem 1rem' }}>
       {/* Label */}
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem' }}>
         <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.82rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.navy, margin: 0, flex: 1 }}>
@@ -120,7 +120,7 @@ function RecorderBlock({ label, required, tip, existingUrl, onBlobChange }: {
         </div>
       ) : hasRecording ? (
         <div style={{ textAlign: 'center' }}>
-          <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(139,105,20,0.08)', border: `2px solid ${c.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', margin: '0 auto 0.6rem' }}>
+          <div style={{ width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(156,39,34,0.08)', border: `2px solid ${c.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.5rem', margin: '0 auto 0.6rem' }}>
             🎙️
           </div>
           <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', color: c.gold, marginBottom: '0.75rem', textTransform: 'none' }}>
@@ -145,7 +145,7 @@ function RecorderBlock({ label, required, tip, existingUrl, onBlobChange }: {
               @media (prefers-reduced-motion: reduce) { .rec-pulse { animation: none; } }
             `}</style>
             <div className={recording ? 'rec-pulse' : undefined}
-              style={{ width: '80px', height: '80px', borderRadius: '50%', background: recording ? 'rgba(179,48,43,0.08)' : 'rgba(139,105,20,0.08)', border: `2px solid ${recording ? c.rose : c.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', transition: 'all 0.3s' }}>
+              style={{ width: '80px', height: '80px', borderRadius: '50%', background: recording ? 'rgba(179,48,43,0.08)' : 'rgba(156,39,34,0.08)', border: `2px solid ${recording ? c.rose : c.gold}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.75rem', transition: 'all 0.3s' }}>
               {recording ? '⏹' : '🎙️'}
             </div>
             <span style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: recording ? c.rose : c.gold }}>
