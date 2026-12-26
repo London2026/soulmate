@@ -88,7 +88,7 @@ async function uploadPhotos(
 }
 
 const c = {
-  cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
+  cream: '#f5f9fd', navy: '#131a2b', navyMid: '#1d2740',
   gold: '#9c2722', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b',
 }
 
@@ -419,7 +419,7 @@ function OnboardingPage() {
     return (
       <div style={{ minHeight: '100vh', background: '#a9d6f5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <img src="/banduraa-logo.png" alt="Banduraa" style={{ width: '120px', height: '120px', objectFit: 'contain', borderRadius: '12px', marginBottom: '0.75rem' }} />
+          <img src="/banduraa-logo-clear.png" alt="Banduraa" style={{ width: '120px', height: '120px', objectFit: 'contain', marginBottom: '0.75rem' }} />
           <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', color: '#131a2b' }}>Preparing your profile…</p>
         </div>
       </div>
@@ -535,7 +535,7 @@ function OnboardingPage() {
       <div className="ob-progress">
         <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-            <img src="/banduraa-logo.png" alt="Banduraa" className="ob-logo" style={{ objectFit: 'contain', borderRadius: '12px', boxShadow: '0 4px 20px rgba(19,26,43,0.12)' }} />
+            <img src="/banduraa-logo-clear.png" alt="Banduraa" className="ob-logo" style={{ objectFit: 'contain' }} />
           </Link>
         </div>
 

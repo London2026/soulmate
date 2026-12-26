@@ -3,7 +3,7 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 
-const c = { navy: '#131a2b', gold: '#9c2722', sepia: '#565c6c', textMid: '#353d52', ivory: '#f5f0e6', border: 'rgba(19,26,43,0.18)' }
+const c = { navy: '#131a2b', gold: '#9c2722', sepia: '#565c6c', textMid: '#353d52', ivory: '#f5f9fd', border: 'rgba(19,26,43,0.18)' }
 
 const CATEGORIES = [
   { key: 'favReels',      icon: '🎬', label: 'Your Favourite Social Media Reels',   placeholder: 'e.g. paste a link or type Travel vlogs',  full: false },
@@ -160,7 +160,7 @@ function ChipField({ icon, label, placeholder, value, onChange }: {
             onBlur={e => (e.target.style.borderColor = c.border)}
           />
           <button type="button" onClick={addChip} disabled={!input.trim()}
-            style={{ padding: '0.4rem 0.7rem', minWidth: 44, minHeight: 44, background: input.trim() ? c.navy : 'rgba(19,26,43,0.2)', color: '#f5f0e6', border: 'none', borderRadius: '4px', cursor: input.trim() ? 'pointer' : 'default', fontSize: '0.85rem', fontWeight: 600, flexShrink: 0 }}>
+            style={{ padding: '0.4rem 0.7rem', minWidth: 44, minHeight: 44, background: input.trim() ? c.navy : 'rgba(19,26,43,0.2)', color: '#f5f9fd', border: 'none', borderRadius: '4px', cursor: input.trim() ? 'pointer' : 'default', fontSize: '0.85rem', fontWeight: 600, flexShrink: 0 }}>
             +
           </button>
         </div>

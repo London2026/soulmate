@@ -2,7 +2,7 @@
 
 const c = {
   navy: '#131a2b', gold: '#9c2722', goldLight: '#e8b04a',
-  sepia: '#565c6c', rose: '#b3302b', cream: '#fafaf8',
+  sepia: '#565c6c', rose: '#b3302b', cream: '#f5f9fd',
 }
 
 const OPTIONS = ['', 'Yes', 'No', 'Sometimes', 'Never'] as const

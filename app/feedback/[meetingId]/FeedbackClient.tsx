@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 
 const c = {
-  navy: '#fafaf8', gold: '#9c2722', ivory: '#131a2b',
+  navy: '#f5f9fd', gold: '#9c2722', ivory: '#131a2b',
   sepia: '#565c6c', border: 'rgba(19,26,43,0.2)', text: '#131a2b',
 }
 
@@ -45,7 +45,7 @@ export default function FeedbackClient({
   }
 
   return (
-    <div style={{ background: '#fafaf8', border: `1px solid ${c.border}`, borderRadius: 14, padding: 'clamp(1.25rem, 5vw, 2.5rem) clamp(1rem, 5vw, 2rem)', maxWidth: 480, width: '100%', position: 'relative', zIndex: 1, boxSizing: 'border-box' }}>
+    <div style={{ background: '#f5f9fd', border: `1px solid ${c.border}`, borderRadius: 14, padding: 'clamp(1.25rem, 5vw, 2.5rem) clamp(1rem, 5vw, 2rem)', maxWidth: 480, width: '100%', position: 'relative', zIndex: 1, boxSizing: 'border-box' }}>
       <style>{`@media (max-width: 500px) { .fb-textarea { font-size: 16px !important; } }`}</style>
       {/* Header */}
       <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', color: c.gold, margin: '0 0 0.4rem' }}>
@@ -68,7 +68,7 @@ export default function FeedbackClient({
             </p>
           </div>
           <button onClick={() => router.push('/discover')}
-            style={{ width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: 6, cursor: 'pointer' }}>
+            style={{ width: '100%', padding: '0.85rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#f5f9fd', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: 6, cursor: 'pointer' }}>
             Back to Discover
           </button>
         </>
@@ -127,7 +127,7 @@ export default function FeedbackClient({
           {error && <p style={{ color: '#b91c1c', fontSize: '0.85rem', marginBottom: '1rem' }}>{error}</p>}
 
           <button onClick={handleSubmit} disabled={!rating || submitting}
-            style={{ width: '100%', padding: '0.85rem', background: rating ? 'linear-gradient(135deg,#b3302b,#9c2722)' : 'rgba(19,26,43,0.15)', color: rating ? '#fafaf8' : c.sepia, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: 6, cursor: rating && !submitting ? 'pointer' : 'default', opacity: submitting ? 0.6 : 1, transition: 'all 0.2s' }}>
+            style={{ width: '100%', padding: '0.85rem', background: rating ? 'linear-gradient(135deg,#b3302b,#9c2722)' : 'rgba(19,26,43,0.15)', color: rating ? '#f5f9fd' : c.sepia, fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: 6, cursor: rating && !submitting ? 'pointer' : 'default', opacity: submitting ? 0.6 : 1, transition: 'all 0.2s' }}>
             {submitting ? 'Saving…' : 'Submit Feedback'}
           </button>
         </>

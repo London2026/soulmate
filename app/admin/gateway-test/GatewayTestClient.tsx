@@ -5,22 +5,22 @@ import Link from 'next/link'
 import Script from 'next/script'
 
 const c = {
-  cream: '#fafaf8', navy: '#fafaf8',
+  cream: '#f5f9fd', navy: '#f5f9fd',
   gold: '#9c2722', goldLight: '#9c2722', sepia: '#565c6c',
   border: 'rgba(250,250,248,0.15)', rose: '#b3302b',
 }
 
 const STYLE = `
-  .gwtest-page { min-height:100dvh; background:#fafaf8; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:2.5rem 1rem; box-sizing:border-box; }
+  .gwtest-page { min-height:100dvh; background:#f5f9fd; display:flex; flex-direction:column; align-items:center; justify-content:flex-start; padding:2.5rem 1rem; box-sizing:border-box; }
   .gwtest-card { width:100%; max-width:460px; background:#fff; border-radius:10px; box-shadow:0 16px 60px rgba(250,250,248,0.12); border:1px solid rgba(250,250,248,0.15); overflow:hidden; }
-  .gwtest-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(250,250,248,0.15); text-align:center; background:#fafaf8; }
+  .gwtest-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(250,250,248,0.15); text-align:center; background:#f5f9fd; }
   .gwtest-body { padding:1.75rem 2rem; }
   form.paymentWidgets { width: 100%; }
-  form.paymentWidgets input, form.paymentWidgets select, form.paymentWidgets label { color: #fafaf8 !important; }
+  form.paymentWidgets input, form.paymentWidgets select, form.paymentWidgets label { color: #f5f9fd !important; }
   /* Card number / CVV are cross-origin <iframe>s; the widget copies the outer
      iframe's own computed color/background into the inner field on mount,
      so that's the only way to fix invisible white-on-white typed text. */
-  .wpwl-control-iframe { color: #fafaf8 !important; background-color: #ffffff !important; }
+  .wpwl-control-iframe { color: #f5f9fd !important; background-color: #ffffff !important; }
 `
 
 export default function GatewayTestClient() {

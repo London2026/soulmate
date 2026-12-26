@@ -5,7 +5,7 @@
 :root {
   --ink: #131a2b;
   --ink-soft: #1d2740;
-  --paper: #fafaf8;
+  --paper: #f5f9fd;
   --paper-deep: #d9eefb;
   --sky: #d9eefb;
   --terracotta: #b3302b;
@@ -112,8 +112,8 @@ nav {
   box-shadow: none !important;
   transform: none !important;
 }
-.btn-primary { background: var(--terracotta-dark); color: #fff8ee; border: 2px solid var(--terracotta-dark); }
-.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: #fff8ee; }
+.btn-primary { background: var(--terracotta-dark); color: #ffffff; border: 2px solid var(--terracotta-dark); }
+.btn-primary:hover { background: var(--ink); border-color: var(--ink); color: #ffffff; }
 .btn-outline { color: var(--ink); border: 2px solid var(--ink); background: transparent; }
 .btn-outline:hover { background: var(--ink); color: var(--paper); }
 
