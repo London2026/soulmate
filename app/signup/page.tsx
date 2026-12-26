@@ -4,9 +4,7 @@ import { useState, Suspense } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import SkyWaves from '@/components/SkyWaves'
-import Flamingo from '@/components/Flamingo'
-import WeddingRings from '@/components/WeddingRings'
+import Doves from '@/components/Doves'
 
 const c = {
   cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
@@ -15,7 +13,7 @@ const c = {
 }
 
 const STYLE = `
-  .auth-page { min-height:100dvh; background:#d9eefb; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; position:relative; }
+  .auth-page { min-height:100dvh; background:linear-gradient(180deg,#bfe1f8 0%,#d6edfb 55%,#e9f5fd 100%); display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; position:relative; }
   .auth-page { overflow:hidden; }
   .auth-logo, .auth-card, .auth-footer, .auth-link-row { position:relative; z-index:1; }
   .auth-home-btn { position:fixed; top:1rem; left:1rem; display:flex; align-items:center; gap:0.4rem; font-family:var(--font-body); font-size:0.8rem; font-weight:600; letter-spacing:0.01em; text-transform:none; color:#565c6c; text-decoration:none; padding:0.5rem 0.85rem; border:1px solid rgba(19,26,43,0.15); border-radius:6px; background:rgba(250,250,248,0.9); backdrop-filter:blur(8px); transition:color 0.2s,border-color 0.2s; z-index:10; }
@@ -117,9 +115,7 @@ function SignupForm() {
   if (step === 'code') {
     return (
       <div className="auth-page">
-      <SkyWaves />
-      <WeddingRings />
-      <Flamingo />
+      <Doves />
         <Link href="/" className="auth-home-btn">← Home</Link>
         <style>{STYLE}</style>
         <img src="/banduraa-logo.png" alt="Banduraa" className="auth-logo" />
@@ -171,9 +167,7 @@ function SignupForm() {
 
   return (
     <div className="auth-page">
-      <SkyWaves />
-      <WeddingRings />
-      <Flamingo />
+      <Doves />
       <style>{STYLE}</style>
       <Link href="/" className="auth-home-btn">← Home</Link>
       <img src="/banduraa-logo.png" alt="Banduraa" className="auth-logo" />
