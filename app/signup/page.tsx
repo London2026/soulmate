@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import SkyWaves from '@/components/SkyWaves'
 import Flamingo from '@/components/Flamingo'
+import WeddingRings from '@/components/WeddingRings'
 
 const c = {
   cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
@@ -117,6 +118,7 @@ function SignupForm() {
     return (
       <div className="auth-page">
       <SkyWaves />
+      <WeddingRings />
       <Flamingo />
         <Link href="/" className="auth-home-btn">← Home</Link>
         <style>{STYLE}</style>
@@ -170,6 +172,7 @@ function SignupForm() {
   return (
     <div className="auth-page">
       <SkyWaves />
+      <WeddingRings />
       <Flamingo />
       <style>{STYLE}</style>
       <Link href="/" className="auth-home-btn">← Home</Link>
