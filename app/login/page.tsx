@@ -4,7 +4,7 @@ import { Suspense, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
-import Doves from '@/components/Doves'
+import WeddingRings from '@/components/WeddingRings'
 
 const c = {
   cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
@@ -97,7 +97,7 @@ function LoginForm() {
   if (step === 'code') {
     return (
       <div className="auth-page">
-      <Doves />
+      <WeddingRings />
         <style>{STYLE}</style>
         <Link href="/" className="auth-home-btn">← Home</Link>
         <img src="/banduraa-logo.png" alt="Banduraa" className="auth-logo" />
@@ -149,7 +149,7 @@ function LoginForm() {
 
   return (
     <div className="auth-page">
-      <Doves />
+      <WeddingRings />
       <style>{STYLE}</style>
       <Link href="/" className="auth-home-btn">← Home</Link>
       <img src="/banduraa-logo.png" alt="Banduraa" className="auth-logo" />
