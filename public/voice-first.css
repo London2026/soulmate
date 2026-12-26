@@ -5,7 +5,7 @@
 :root {
   --ink: #131a2b;
   --ink-soft: #1d2740;
-  --paper: #f5f9fd;
+  --paper: #fcfdff;
   --paper-deep: #d9eefb;
   --sky: #d9eefb;
   --terracotta: #b3302b;
@@ -398,3 +398,19 @@ nav {
 
 /* Meet Our Members and the video-meeting section: a light, fresh-morning sky */
 #demo, #meeting { background: linear-gradient(180deg, #bfe1f8 0%, #d6edfb 55%, #e9f5fd 100%) !important; }
+
+/* Silky white: sheen on the pale sections, pure-white cards with a soft lift */
+:root { --silk: linear-gradient(160deg, #ffffff 0%, #f1f6fb 46%, #ffffff 100%); }
+#how, #personality, #safety, #global { background: var(--silk) !important; }
+.ts-card {
+  background: #ffffff;
+  border: 1px solid rgba(19, 26, 43, 0.1);
+  border-top: 2px solid rgba(19, 26, 43, 0.22);
+  border-radius: var(--radius) !important;
+  padding: 1.1rem 1.25rem 0.9rem;
+  box-shadow: 0 1px 2px rgba(19, 26, 43, 0.04), 0 12px 32px rgba(19, 26, 43, 0.07) !important;
+}
+.ts-row:hover .ts-card, .ts-center-row:hover .ts-card { background: #ffffff; }
+.profile-card, .personality-card, .safety-item, .health-card, .meeting-feat-item, .pricing-addon, .global-chip {
+  background: #ffffff !important;
+}

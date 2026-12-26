@@ -88,7 +88,7 @@ async function uploadPhotos(
 }
 
 const c = {
-  cream: '#f5f9fd', navy: '#131a2b', navyMid: '#1d2740',
+  cream: '#fcfdff', navy: '#131a2b', navyMid: '#1d2740',
   gold: '#9c2722', goldLight: '#e8b04a', sepia: '#565c6c', rose: '#b3302b',
 }
 

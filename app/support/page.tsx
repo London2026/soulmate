@@ -58,7 +58,7 @@ const inp = {
   width: '100%',
   padding: '0.85rem 1rem',
   border: '1px solid rgba(19,26,43,0.2)',
-  background: '#f5f9fd',
+  background: '#fcfdff',
   color: '#131a2b',
   fontSize: '1rem',
   fontFamily: 'var(--font-body)',

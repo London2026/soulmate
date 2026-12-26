@@ -7,7 +7,7 @@
   --oxford-navy:       #0E1A35;
   --oxford-navy-light: #1A2B4A;
   --oxford-navy-mid:   #152240;
-  --ivory:             #f5f9fd;
+  --ivory:             #fcfdff;
   --ivory-dim:         #BDB5A6;
   --antique-gold:      #C9A84C;
   --antique-gold-light:#E8C876;
@@ -25,7 +25,7 @@ body {
   --font-body: var(--font-instrument), system-ui, sans-serif;
   font-family: var(--font-body);
   color: #131a2b;
-  background: #f5f9fd;
+  background: #fcfdff;
   min-height: 100vh;
 }
 

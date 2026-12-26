@@ -6,7 +6,7 @@ import Script from 'next/script'
 import { useSearchParams } from 'next/navigation'
 
 const c = {
-  cream: '#f5f9fd', navy: '#131a2b', navyMid: '#1d2740',
+  cream: '#fcfdff', navy: '#131a2b', navyMid: '#1d2740',
   gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c',
   border: 'rgba(19,26,43,0.15)', rose: '#b3302b',
 }
@@ -17,13 +17,13 @@ const PLAN_LABELS: Record<string, { name: string; price: string }> = {
 }
 
 const STYLE = `
-  .checkout-page { min-height:100dvh; background:#f5f9fd; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
+  .checkout-page { min-height:100dvh; background:#fcfdff; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
   /* Normal document flow (not fixed) so it scrolls away with the page instead
      of persistently floating over the subscription details / card fields
      on tall mobile layouts. */
   .checkout-home-btn { align-self:flex-start; display:flex; align-items:center; gap:0.4rem; font-family:var(--font-body); font-size:0.8rem; font-weight:600; letter-spacing:0.01em; text-transform:none; color:#565c6c; text-decoration:none; padding:0.5rem 0.85rem; border:1px solid rgba(19,26,43,0.15); border-radius:6px; background:rgba(250,250,248,0.9); margin-bottom:1.25rem; }
   .checkout-card { width:100%; max-width:460px; background:#fff; border-radius:10px; box-shadow:0 16px 60px rgba(19,26,43,0.12); border:1px solid rgba(19,26,43,0.15); overflow:hidden; }
-  .checkout-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(19,26,43,0.15); text-align:center; background:#f5f9fd; }
+  .checkout-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(19,26,43,0.15); text-align:center; background:#fcfdff; }
   .checkout-body { padding:1.75rem 2rem; }
   @media (max-width:600px) {
     .checkout-page { justify-content:flex-start; padding-top:1.25rem; padding-bottom:1.5rem; }

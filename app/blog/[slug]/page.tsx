@@ -6,7 +6,7 @@ import { getAllPosts, getPostBySlug } from '@/content/blog'
 import type { BlogBlock } from '@/content/blog'
 
 const c = {
-  navy: '#f5f9fd', navyMid: '#ffffff',
+  navy: '#fcfdff', navyMid: '#ffffff',
   gold: '#9c2722', goldLight: '#9c2722', ivory: '#131a2b',
   ivoryDim: '#454c5e', sepia: '#565c6c', border: 'rgba(19,26,43,0.18)',
 }

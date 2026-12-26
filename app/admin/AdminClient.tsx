@@ -4,7 +4,7 @@ import React, { useState } from 'react'
 import { verifyMember, rejectMemberId, updateMemberCRM, markMemberContacted, updateTicket, suspendMember, unsuspendMember, updateReportStatus, resendPaymentReceipt, updateMemberProfile, deleteMemberProfile } from './actions'
 
 const c = {
-  navy: '#f5f9fd', navy2: '#ffffff', navy3: '#ffffff',
+  navy: '#fcfdff', navy2: '#ffffff', navy3: '#ffffff',
   gold: '#9c2722', gold2: '#b3302b',
   text: '#131a2b', text2: 'rgba(19,26,43,0.65)', text3: 'rgba(19,26,43,0.35)',
   border: 'rgba(19,26,43,0.2)', border2: 'rgba(19,26,43,0.08)',
@@ -396,7 +396,7 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
               <span style={{ fontSize: '1rem', width: 18, textAlign: 'center', flexShrink: 0 }}>{t.icon}</span>
               <span className="nav-label" style={{ flex: 1 }}>{t.label}</span>
               {t.id === 'id_verification' && idDocs.length > 0 && (
-                <span className="nav-label" style={{ minWidth: 20, height: 20, borderRadius: '50%', background: '#f59e0b', color: '#f5f9fd', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, flexShrink: 0 }}>
+                <span className="nav-label" style={{ minWidth: 20, height: 20, borderRadius: '50%', background: '#f59e0b', color: '#fcfdff', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.8rem', fontWeight: 700, flexShrink: 0 }}>
                   {idDocs.length}
                 </span>
               )}
@@ -941,11 +941,11 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                               <p style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', letterSpacing: '0.01em', textTransform: 'none' as const, color: c.text3, margin: '0 0 0.4rem' }}>Status</p>
                               <select value={tdata.status} onChange={e => handleUpdateTicket(t.id, { status: e.target.value })}
                                 style={{ background: statusInfo.bg, color: statusInfo.color, border: `1px solid ${statusInfo.color}44`, borderRadius: 4, padding: '0.35rem 0.75rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', outline: 'none' }}>
-                                {TICKET_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#f5f9fd', color: '#131a2b' }}>{s.label}</option>)}
+                                {TICKET_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#fcfdff', color: '#131a2b' }}>{s.label}</option>)}
                               </select>
                             </div>
                             <a href={`mailto:${t.email}?subject=Re: ${encodeURIComponent(t.subject)} — Banduraa Support`}
-                              style={{ display: 'inline-block', padding: '0.4rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#f5f9fd', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textDecoration: 'none', borderRadius: 4 }}>
+                              style={{ display: 'inline-block', padding: '0.4rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fcfdff', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', textDecoration: 'none', borderRadius: 4 }}>
                               ✉ Reply via Email
                             </a>
                           </div>
@@ -956,7 +956,7 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                               placeholder="Add internal notes about this ticket…" rows={2}
                               style={{ flex: 1, background: 'rgba(19,26,43,0.05)', border: `1px solid ${c.border}`, borderRadius: 4, padding: '0.5rem 0.75rem', color: c.text, fontFamily: 'var(--font-display)', fontSize: '0.85rem', lineHeight: 1.6, resize: 'vertical' as const, outline: 'none' }} />
                             <button onClick={() => handleUpdateTicket(t.id, { admin_notes: ticketNoteText })} disabled={savingTicket[t.id]}
-                              style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#f5f9fd', border: 'none', borderRadius: 4, cursor: savingTicket[t.id] ? 'default' : 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, opacity: savingTicket[t.id] ? 0.6 : 1, whiteSpace: 'nowrap' as const }}>
+                              style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fcfdff', border: 'none', borderRadius: 4, cursor: savingTicket[t.id] ? 'default' : 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, opacity: savingTicket[t.id] ? 0.6 : 1, whiteSpace: 'nowrap' as const }}>
                               {savingTicket[t.id] ? 'Saving…' : 'Save Note'}
                             </button>
                           </div>
@@ -1020,7 +1020,7 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                             <td style={td}>
                               <select value={crm.status} onChange={e => handleStatusChange(m.id, e.target.value)}
                                 style={{ background: statusInfo.bg, color: statusInfo.color, border: `1px solid ${statusInfo.color}44`, borderRadius: 4, padding: '0.25rem 0.5rem', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, cursor: 'pointer', outline: 'none' }}>
-                                {CRM_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#f5f9fd', color: '#131a2b' }}>{s.label}</option>)}
+                                {CRM_STATUSES.map(s => <option key={s.value} value={s.value} style={{ background: '#fcfdff', color: '#131a2b' }}>{s.label}</option>)}
                               </select>
                             </td>
                             <td style={td}>{crm.last_contacted ? fmt(crm.last_contacted) : <span style={{ color: c.text3 }}>Never</span>}</td>
@@ -1056,7 +1056,7 @@ export default function AdminClient({ stats, members, meetings, reveals, planCou
                                     placeholder="Add a note about this member…" rows={3}
                                     style={{ flex: 1, background: 'rgba(19,26,43,0.05)', border: `1px solid ${c.border}`, borderRadius: 4, padding: '0.5rem 0.75rem', color: c.text, fontFamily: 'var(--font-display)', fontSize: '0.85rem', lineHeight: 1.6, resize: 'vertical', outline: 'none' }} />
                                   <button onClick={() => handleSaveNote(m.id)} disabled={savingCrm[m.id]}
-                                    style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#f5f9fd', border: 'none', borderRadius: 4, cursor: savingCrm[m.id] ? 'default' : 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', opacity: savingCrm[m.id] ? 0.6 : 1, whiteSpace: 'nowrap' }}>
+                                    style={{ padding: '0.5rem 1rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fcfdff', border: 'none', borderRadius: 4, cursor: savingCrm[m.id] ? 'default' : 'pointer', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 700, letterSpacing: '0.01em', opacity: savingCrm[m.id] ? 0.6 : 1, whiteSpace: 'nowrap' }}>
                                     {savingCrm[m.id] ? 'Saving…' : 'Save Note'}
                                   </button>
                                 </div>

@@ -9,7 +9,7 @@ import { sendWelcomeEmail } from './actions'
 interface Props { email?: string; phone?: string; name?: string; type: string }
 
 const c = {
-  cream: '#f5f9fd',
+  cream: '#fcfdff',
   navy: '#131a2b',
   navyMid: '#1d2740',
   burgundy: '#9c2722',
