@@ -43,7 +43,7 @@ const c = {
   ivory: '#131a2b',
   ivoryDim: '#454c5e',
   gold: '#9c2722',
-  navy: '#fafaf8',
+  navy: '#f5f9fd',
   sepia: '#565c6c',
 }
 
@@ -229,7 +229,7 @@ export default function NavigationLight() {
     {/* Inactivity warning modal */}
     {warning && (
       <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.75)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-        <div style={{ background: '#fafaf8', border: '1px solid rgba(19,26,43,0.35)', borderRadius: '14px', padding: '2rem 2rem 1.75rem', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 64px rgba(0,0,0,0.7)' }}>
+        <div style={{ background: '#f5f9fd', border: '1px solid rgba(19,26,43,0.35)', borderRadius: '14px', padding: '2rem 2rem 1.75rem', maxWidth: '380px', width: '100%', textAlign: 'center', boxShadow: '0 24px 64px rgba(0,0,0,0.7)' }}>
           <div style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>⏱</div>
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.4rem', fontWeight: 600, color: '#131a2b', margin: '0 0 0.6rem' }}>
             Still there?
@@ -242,7 +242,7 @@ export default function NavigationLight() {
           </p>
           <div style={{ display: 'flex', gap: '0.75rem' }}>
             <button onClick={resetInactivity}
-              style={{ flex: 1, padding: '0.85rem', background: 'linear-gradient(135deg, #b3302b, #9c2722)', color: '#fafaf8', fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
+              style={{ flex: 1, padding: '0.85rem', background: 'linear-gradient(135deg, #b3302b, #9c2722)', color: '#f5f9fd', fontFamily: 'var(--font-body)', fontSize: '0.78rem', fontWeight: 700, letterSpacing: '0.01em', textTransform: 'none', border: 'none', borderRadius: '6px', cursor: 'pointer' }}>
               Stay Logged In
             </button>
             <button onClick={handleSignOut}
@@ -258,7 +258,7 @@ export default function NavigationLight() {
 
         {/* Logo */}
         <Link href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-          <img src="/banduraa-logo.png" alt="Banduraa" style={{ height: '52px', width: '52px', objectFit: 'contain', borderRadius: '8px', display: 'block' }} />
+          <img src="/banduraa-logo-clear.png" alt="Banduraa" style={{ height: '52px', width: '52px', objectFit: 'contain', display: 'block' }} />
         </Link>
 
         {user ? (
@@ -284,7 +284,7 @@ export default function NavigationLight() {
 
               {/* Dropdown panel */}
               {open && (
-                <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, width: 'min(310px, calc(100vw - 1.5rem))', background: '#fafaf8', border: `1px solid ${c.border}`, borderRadius: '12px', boxShadow: '0 16px 48px rgba(0,0,0,0.6)', overflowX: 'hidden', overflowY: 'auto', maxHeight: 'calc(100dvh - 80px)', zIndex: 200 }}>
+                <div style={{ position: 'absolute', top: 'calc(100% + 8px)', right: 0, width: 'min(310px, calc(100vw - 1.5rem))', background: '#f5f9fd', border: `1px solid ${c.border}`, borderRadius: '12px', boxShadow: '0 16px 48px rgba(0,0,0,0.6)', overflowX: 'hidden', overflowY: 'auto', maxHeight: 'calc(100dvh - 80px)', zIndex: 200 }}>
 
                   {/* Profile header */}
                   <div style={{ padding: '1.25rem 1.4rem', borderBottom: `1px solid ${c.border}`, background: 'rgba(30,51,88,0.5)' }}>

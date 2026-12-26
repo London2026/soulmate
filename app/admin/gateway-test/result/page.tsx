@@ -6,7 +6,7 @@ import { checkGatewayTestStatus } from '@/lib/pixxlesGatewayTest'
 const ADMIN_EMAIL = 'london.anup@gmail.com'
 
 const c = {
-  navy: '#fafaf8', navyMid: '#ffffff', ivory: '#131a2b',
+  navy: '#f5f9fd', navyMid: '#ffffff', ivory: '#131a2b',
   ivoryDim: '#454c5e', gold: '#9c2722', goldLight: '#9c2722',
   border: 'rgba(19,26,43,0.18)', rose: '#b3302b', green: '#15803d',
 }

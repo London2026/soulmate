@@ -6,7 +6,7 @@ import Script from 'next/script'
 import { useSearchParams } from 'next/navigation'
 
 const c = {
-  cream: '#fafaf8', navy: '#131a2b', navyMid: '#1d2740',
+  cream: '#f5f9fd', navy: '#131a2b', navyMid: '#1d2740',
   gold: '#8b6914', goldLight: '#e8b04a', sepia: '#565c6c',
   border: 'rgba(19,26,43,0.15)', rose: '#b3302b',
 }
@@ -17,13 +17,13 @@ const PLAN_LABELS: Record<string, { name: string; price: string }> = {
 }
 
 const STYLE = `
-  .checkout-page { min-height:100dvh; background:#fafaf8; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
+  .checkout-page { min-height:100dvh; background:#f5f9fd; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:2rem 1rem; box-sizing:border-box; }
   /* Normal document flow (not fixed) so it scrolls away with the page instead
      of persistently floating over the subscription details / card fields
      on tall mobile layouts. */
   .checkout-home-btn { align-self:flex-start; display:flex; align-items:center; gap:0.4rem; font-family:var(--font-body); font-size:0.8rem; font-weight:600; letter-spacing:0.01em; text-transform:none; color:#565c6c; text-decoration:none; padding:0.5rem 0.85rem; border:1px solid rgba(19,26,43,0.15); border-radius:6px; background:rgba(250,250,248,0.9); margin-bottom:1.25rem; }
   .checkout-card { width:100%; max-width:460px; background:#fff; border-radius:10px; box-shadow:0 16px 60px rgba(19,26,43,0.12); border:1px solid rgba(19,26,43,0.15); overflow:hidden; }
-  .checkout-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(19,26,43,0.15); text-align:center; background:#fafaf8; }
+  .checkout-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(19,26,43,0.15); text-align:center; background:#f5f9fd; }
   .checkout-body { padding:1.75rem 2rem; }
   @media (max-width:600px) {
     .checkout-page { justify-content:flex-start; padding-top:1.25rem; padding-bottom:1.5rem; }
@@ -89,7 +89,7 @@ function CheckoutForm() {
     <div className="checkout-page">
       <style>{STYLE}</style>
       <Link href="/pricing" className="checkout-home-btn">← Back to Pricing</Link>
-      <img src="/banduraa-logo.png" alt="Banduraa" style={{ width: '100px', height: '100px', objectFit: 'contain', borderRadius: '12px', boxShadow: '0 6px 30px rgba(19,26,43,0.13)', display: 'block', margin: '0 auto 1.5rem' }} />
+      <img src="/banduraa-logo-clear.png" alt="Banduraa" style={{ width: '100px', height: '100px', objectFit: 'contain', display: 'block', margin: '0 auto 1.5rem' }} />
 
       <div className="checkout-card">
         <div className="checkout-head">

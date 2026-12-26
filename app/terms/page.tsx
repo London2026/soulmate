@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 }
 
 const c = {
-  bg: '#fafaf8', navy: '#fafaf8', gold: '#9c2722',
+  bg: '#f5f9fd', navy: '#f5f9fd', gold: '#9c2722',
   ivory: '#131a2b', ivoryDim: '#454c5e', sepia: '#565c6c',
   border: 'rgba(19,26,43,0.15)',
 }

@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { cancelSubscription } from '@/app/profile/actions'
 
 const c = {
-  bg: '#fafaf8', navy: '#fafaf8', gold: '#9c2722',
+  bg: '#f5f9fd', navy: '#f5f9fd', gold: '#9c2722',
   sepia: '#565c6c', ivory: '#131a2b', border: 'rgba(19,26,43,0.18)',
   text: '#131a2b', rose: '#b3302b',
 }
@@ -153,7 +153,7 @@ export default function SubscriptionClient({
           return (
             <div key={p.id} style={{ background: '#ffffff', border: `1px solid ${isCurrent ? 'rgba(19,26,43,0.35)' : c.border}`, borderRadius: 10, padding: '1.25rem 1rem', position: 'relative', display: 'flex', flexDirection: 'column' as const }}>
               {(p as typeof p & { highlight?: boolean }).highlight && !isCurrent && (
-                <div style={{ position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none' as const, padding: '0.2rem 0.65rem', borderRadius: 20, whiteSpace: 'nowrap' }}>
+                <div style={{ position: 'absolute', top: -10, left: '50%', transform: 'translateX(-50%)', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#f5f9fd', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none' as const, padding: '0.2rem 0.65rem', borderRadius: 20, whiteSpace: 'nowrap' }}>
                   Most Popular
                 </div>
               )}
@@ -181,7 +181,7 @@ export default function SubscriptionClient({
                   Active
                 </div>
               ) : isHigher ? (
-                <a href="/pricing" style={{ display: 'block', textAlign: 'center' as const, padding: '0.55rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#fafaf8', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none' as const, textDecoration: 'none', borderRadius: 4 }}>
+                <a href="/pricing" style={{ display: 'block', textAlign: 'center' as const, padding: '0.55rem', background: 'linear-gradient(135deg,#b3302b,#9c2722)', color: '#f5f9fd', fontFamily: 'var(--font-body)', fontSize: '0.8rem', fontWeight: 800, letterSpacing: '0.01em', textTransform: 'none' as const, textDecoration: 'none', borderRadius: 4 }}>
                   Upgrade →
                 </a>
               ) : (
@@ -205,7 +205,7 @@ export default function SubscriptionClient({
       {/* Cancel modal */}
       {showCancel && (
         <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.75)', zIndex: 1000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
-          <div style={{ background: '#fafaf8', border: `1px solid ${c.border}`, borderRadius: 10, padding: '2rem', maxWidth: 420, width: '100%' }}>
+          <div style={{ background: '#f5f9fd', border: `1px solid ${c.border}`, borderRadius: 10, padding: '2rem', maxWidth: 420, width: '100%' }}>
             <h3 style={{ fontFamily: 'var(--font-display)', fontSize: '1.3rem', color: c.ivory, margin: '0 0 0.75rem' }}>Cancel your plan?</h3>
             <p style={{ fontFamily: 'var(--font-display)', fontSize: '0.95rem', color: c.sepia, lineHeight: 1.7, margin: '0 0 0.75rem' }}>
               Your account will be downgraded to <strong style={{ color: c.ivory }}>Free</strong> immediately. You will lose access to photo reveals and video meetings.
