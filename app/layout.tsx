@@ -2,6 +2,7 @@ import './globals.css'
 import type { Metadata } from 'next'
 import { Fraunces, Instrument_Sans, Playfair_Display } from 'next/font/google'
 import { MotionProvider } from '@/components/motion'
+import SmoothScroll from '@/components/SmoothScroll'
 
 const fraunces = Fraunces({
   subsets: ['latin'],
@@ -64,6 +65,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${fraunces.variable} ${instrument.variable} ${playfair.variable} antialiased min-h-screen`}>
+        <SmoothScroll />
         <MotionProvider>{children}</MotionProvider>
       </body>
     </html>
