@@ -398,3 +398,70 @@ nav {
 
 /* Meet Our Members and the video-meeting section: a light, fresh-morning sky */
 #demo, #meeting { background: linear-gradient(180deg, #bfe1f8 0%, #d6edfb 55%, #e9f5fd 100%) !important; }
+
+/* ───────────── Apple-style details ───────────── */
+
+/* Frosted nav: content scrolls under a translucent layer, with a bright top edge */
+nav {
+  background: rgba(252, 253, 255, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(19, 26, 43, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+/* Feedback on the press itself: instant, and it springs back on release */
+.btn-primary, .btn-outline, .nav-cta, .nav-signin-btn, .profile-voice-btn, .photo-reveal-btn,
+.hamburger, .modal-tab {
+  transition: transform 140ms cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.2s, color 0.2s, border-color 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:active, .btn-outline:active, .nav-cta:active, .nav-signin-btn:active,
+.profile-voice-btn:active, .photo-reveal-btn:active, .modal-tab:active {
+  transform: scale(0.97) !important;
+  transition-duration: 70ms;
+}
+
+/* Type: tighter tracking as size grows, body stays at 0 */
+.section-title { letter-spacing: -0.02em; line-height: 1.08; font-optical-sizing: auto; }
+.hero h1 { letter-spacing: -0.03em; font-optical-sizing: auto; }
+.section-sub, .hero-desc, .ts-desc { letter-spacing: 0; }
+
+/* ───────────── Member cards: swipeable row on phones (Smooothy) ───────────── */
+@media (max-width: 700px) {
+  .profiles-grid.is-slider {
+    display: flex !important;
+    grid-template-columns: none;
+    gap: 0 !important;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+    cursor: grab;
+  }
+  .profiles-grid.is-slider > .profile-card {
+    flex: 0 0 84%;
+    width: 84%;
+    box-sizing: border-box;
+    margin-right: 0.9rem;
+    opacity: 1 !important;
+  }
+  .profiles-grid.is-slider img { -webkit-user-drag: none; pointer-events: none; }
+  .slider-dots { display: flex; justify-content: center; gap: 0.45rem; margin-top: 1.1rem; }
+  .slider-dots i {
+    width: 7px; height: 7px; border-radius: 999px;
+    background: rgba(19, 26, 43, 0.22);
+    transition: width 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.3s;
+  }
+  .slider-dots i.on { width: 22px; background: var(--ink); }
+}
+@media (min-width: 701px) { .slider-dots { display: none; } }
+
+/* ───────────── Reduced motion / transparency / contrast ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary:active, .btn-outline:active, .nav-cta:active, .nav-signin-btn:active,
+  .profile-voice-btn:active, .photo-reveal-btn:active, .modal-tab:active { transform: none !important; }
+  .slider-dots i { transition: none; }
+}
+@media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
+  nav { background: #fcfdff; -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom-color: rgba(19, 26, 43, 0.4); }
+}
