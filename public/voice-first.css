@@ -560,24 +560,24 @@ nav {
   #mobileMenu .mobile-menu-signin, #mobileMenu .mobile-menu-cta { min-height: 46px; }
 }
 
-/* ───────────── Meet Our Members cards: sky family, no warm tan left ───────────── */
+/* ───────────── Meet Our Members cards: silky white ───────────── */
 #demo .profile-card {
-  background: linear-gradient(180deg, #ffffff 0%, #f1f8fe 100%) !important;
-  border: 1px solid rgba(46, 120, 175, 0.28) !important;
-  box-shadow: 0 10px 30px rgba(46, 120, 175, 0.10) !important;
+  background: linear-gradient(160deg, #ffffff 0%, #fafbfd 52%, #ffffff 100%) !important;
+  border: 1px solid rgba(19, 26, 43, 0.08) !important;
+  box-shadow: 0 1px 2px rgba(19, 26, 43, 0.05), 0 16px 36px rgba(19, 26, 43, 0.09) !important;
 }
-#demo .profile-field { border-bottom: 1px solid rgba(46, 120, 175, 0.16); }
-#demo .field-label { color: #4a6280; }
+#demo .profile-field { border-bottom: 1px solid rgba(19, 26, 43, 0.08); }
+#demo .field-label { color: #5b6070; }
 #demo .field-value { color: var(--ink); }
 #demo .profile-voice-btn {
-  background: #e4f1fb;
+  background: #ffffff;
   border: 1px solid var(--terracotta-dark);
   color: var(--terracotta-dark);
 }
-#demo .profile-voice-btn:hover { background: #d6eafa; }
+#demo .profile-voice-btn:hover { background: #fafbfd; }
 #demo .photo-reveal-btn {
   background: #ffffff;
-  border: 1px solid rgba(19, 26, 43, 0.28);
+  border: 1px solid rgba(19, 26, 43, 0.22);
   color: var(--ink);
 }
-#demo .photo-reveal-btn:hover { background: #f1f8fe; border-color: var(--ink); }
+#demo .photo-reveal-btn:hover { background: #fafbfd; border-color: var(--ink); }
