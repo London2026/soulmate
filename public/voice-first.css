@@ -582,3 +582,7 @@ nav {
   color: var(--ink);
 }
 #demo .photo-reveal-btn:hover { background: #ffffff; border-color: var(--ink); }
+
+/* ───────────── How Banduraa Works: white background ───────────── */
+#how { background: #ffffff !important; background-image: none !important; }
+#how .ts-dot, #how .ts-row:hover .ts-dot { background: #ffffff; }
