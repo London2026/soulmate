@@ -52,8 +52,8 @@ export const metadata: Metadata = {
     googleBot: { index: true, follow: true, 'max-image-preview': 'large' },
   },
   icons: {
-    icon: '/banduraa-logo.png',
-    apple: '/banduraa-logo.png',
+    icon: '/banduraa-logo-white.png',
+    apple: '/banduraa-logo-white.png',
   },
 }
 

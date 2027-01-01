@@ -258,7 +258,7 @@ export default function NavigationDark() {
 
         {/* Logo */}
         <Link href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-          <img src="/banduraa-logo.png" alt="Banduraa" style={{ height: '52px', width: '52px', objectFit: 'contain', borderRadius: '8px', display: 'block' }} />
+          <img src="/banduraa-logo-white.png" alt="Banduraa" style={{ height: '52px', width: '52px', objectFit: 'contain', borderRadius: '8px', display: 'block' }} />
         </Link>
 
         {user ? (

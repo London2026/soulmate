@@ -586,3 +586,56 @@ nav {
 /* ───────────── How Banduraa Works: white background ───────────── */
 #how { background: #ffffff !important; background-image: none !important; }
 #how .ts-dot, #how .ts-row:hover .ts-dot { background: #ffffff; }
+
+/* ───────────── All cards white (pricing keeps its navy style) ───────────── */
+#demo .profile-card, .ts-card, .meeting-feat-item, .personality-card,
+.usp-card, .usp-card:hover, .safety-item, .health-card, .global-chip:not(.global-chip-more),
+#stories [style*="background:#fff"] { background: #ffffff !important; }
+.ts-card { padding-left: 1rem; padding-right: 1rem; }
+
+/* "Built Differently" cards sit on navy, so their text turns dark */
+.usp-card h3 { color: var(--ink) !important; }
+.usp-card p { color: var(--text-mid) !important; }
+
+/* member cards: brand navy, like the hero and pricing */
+#demo .profile-card, #demo .profile-card-body { background: var(--ink) !important; }
+#demo .profile-card { border-color: var(--ink) !important; box-shadow: 0 10px 28px rgba(19, 26, 43, 0.18) !important; }
+#demo .profile-field { border-bottom-color: rgba(245, 249, 253, 0.14); }
+#demo .field-label { color: rgba(245, 249, 253, 0.72); }
+#demo .field-value { color: var(--paper); }
+#demo .profile-voice-btn, #demo .profile-voice-btn:hover { background: var(--marigold); border-color: var(--marigold); color: var(--ink); }
+#demo .photo-reveal-btn { background: transparent; border-color: rgba(245, 249, 253, 0.5); color: var(--paper); }
+#demo .photo-reveal-btn:hover { background: transparent; border-color: var(--paper); }
+
+/* meeting, personality, safety and health cards: the same navy as the member cards */
+#meeting .meeting-feat-item, #personality .personality-card, #safety .safety-item, #health .health-card {
+  background: var(--ink) !important; border-color: var(--ink) !important;
+  box-shadow: 0 10px 28px rgba(19, 26, 43, 0.18) !important;
+}
+#meeting .meeting-feat-item h4, #personality .personality-card h3,
+#safety .safety-item h3, #health .health-card h3 { color: var(--paper); }
+#meeting .meeting-feat-item p, #personality .personality-card p,
+#safety .safety-item p, #health .health-card p { color: rgba(245, 249, 253, 0.8); }
+#meeting .meeting-feat-item { border-left: 3px solid var(--marigold) !important; }
+#health .health-card { border-left: 5px solid var(--marigold) !important; }
+#personality .tag, #health .health-badge {
+  background: rgba(217, 154, 43, 0.12); border: 1px solid rgba(217, 154, 43, 0.55); color: #f0c56a;
+}
+
+/* How Banduraa Works: navy background */
+#how { background: var(--ink) !important; }
+#how .section-title, #how .ts-title { color: var(--paper); }
+#how .section-sub, #how .ts-desc { color: rgba(245, 249, 253, 0.8); }
+#how .ts-card { background: transparent !important; border-top-color: rgba(245, 249, 253, 0.25); }
+#how .timeline-steps::before { background: rgba(245, 249, 253, 0.2); }
+#how .timeline-steps .ts-progress { background: var(--marigold); }
+#how .ts-dot, #how .ts-row:hover .ts-dot { background: var(--ink); border-color: var(--marigold); color: #f0c56a; }
+
+/* header and footer show the logo on the same white */
+nav { background: #ffffff; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.footer-logo-img { background: #ffffff; padding: 12px; box-sizing: border-box; }
+
+/* member card rows: keep label and value apart on narrow phones */
+#demo .profile-field { gap: 1rem; }
+#demo .field-label { flex-shrink: 0; }
+#demo .field-value { text-align: right; }

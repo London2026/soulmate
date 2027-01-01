@@ -38,7 +38,7 @@ const LIKE_LIMITS: Record<string, number> = { free: 5, starter: 10, standard: 15
 const FREE_REVEAL_LIMIT = 5
 
 const c = {
-  nav: 'rgba(250,250,248,0.96)',
+  nav: '#ffffff',
   border: 'rgba(19,26,43,0.12)',
   ivory: '#131a2b',
   ivoryDim: '#454c5e',
@@ -224,6 +224,11 @@ export default function NavigationLight() {
       @media (max-width: 640px) {
         .dnav-text-links { display: none; }
         .dnav-username { display: none; }
+        .dnav-out { gap: 0.9rem !important; }
+        .dnav-out a { white-space: nowrap; }
+      }
+      @media (max-width: 380px) {
+        .dnav-out .dnav-discover { display: none; }
       }
     `}</style>
     {/* Inactivity warning modal */}
@@ -258,7 +263,7 @@ export default function NavigationLight() {
 
         {/* Logo */}
         <Link href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-          <img src="/banduraa-logo-clear.png" alt="Banduraa" style={{ height: '52px', width: '52px', objectFit: 'contain', display: 'block' }} />
+          <img src="/banduraa-logo-white.png" alt="Banduraa" style={{ height: '52px', width: '52px', objectFit: 'contain', display: 'block' }} />
         </Link>
 
         {user ? (
@@ -404,8 +409,8 @@ export default function NavigationLight() {
           </div>
         ) : (
           /* ── Guest nav ── */
-          <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
-            <Link href="/discover" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.ivoryDim, textDecoration: 'none', letterSpacing: '0.01em' }}>Discover</Link>
+          <div className="dnav-out" style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+            <Link className="dnav-discover" href="/discover" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.ivoryDim, textDecoration: 'none', letterSpacing: '0.01em' }}>Discover</Link>
             <Link href="/pricing"  style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.ivoryDim, textDecoration: 'none', letterSpacing: '0.01em' }}>Pricing</Link>
             <Link href="/blog"     className="dnav-text-links" style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.ivoryDim, textDecoration: 'none', letterSpacing: '0.01em' }}>Blog</Link>
             <Link href="/login"    style={{ fontFamily: 'var(--font-body)', fontSize: '0.8rem', color: c.ivoryDim, textDecoration: 'none', letterSpacing: '0.01em' }}>Sign In</Link>
