@@ -18,7 +18,7 @@ const STYLE = `
   .auth-logo, .auth-card, .auth-footer, .auth-link-row { position:relative; z-index:1; }
   .auth-home-btn { position:fixed; top:1rem; left:1rem; display:flex; align-items:center; gap:0.4rem; font-family:var(--font-body); font-size:0.8rem; font-weight:600; letter-spacing:0.01em; text-transform:none; color:#565c6c; text-decoration:none; padding:0.5rem 0.85rem; border:1px solid rgba(19,26,43,0.15); border-radius:6px; background:rgba(250,250,248,0.9); backdrop-filter:blur(8px); transition:color 0.2s,border-color 0.2s; z-index:10; }
   .auth-home-btn:hover { color:#9c2722; border-color:rgba(19,26,43,0.3); }
-  .auth-logo { width:150px; height:150px; object-fit:contain; display:block; margin:0 auto 1.5rem; }
+  .auth-logo { width:150px; height:150px; object-fit:contain; display:block; margin:0 auto 1.5rem; background:#fff; border-radius:16px; }
   .auth-card { width:100%; max-width:420px; background:#fff; border-radius:10px; box-shadow:0 16px 60px rgba(19,26,43,0.12); border:1px solid rgba(19,26,43,0.15); overflow:hidden; }
   .auth-card-head { padding:1.8rem 2rem 1.4rem; border-bottom:1px solid rgba(19,26,43,0.15); text-align:center; background:#f5f9fd; }
   .auth-card-body { padding:1.75rem 2rem; }
@@ -100,7 +100,7 @@ function LoginForm() {
       <WeddingRings />
         <style>{STYLE}</style>
         <Link href="/" className="auth-home-btn">← Home</Link>
-        <img src="/banduraa-logo-clear.png" alt="Banduraa" className="auth-logo" />
+        <img src="/banduraa-logo-white.png" alt="Banduraa" className="auth-logo" />
         <div className="auth-card">
           <div className="auth-card-head">
             <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.5rem', fontWeight: 600, color: c.navy, margin: '0 0 0.2rem' }}>Enter your code</h2>
@@ -152,7 +152,7 @@ function LoginForm() {
       <WeddingRings />
       <style>{STYLE}</style>
       <Link href="/" className="auth-home-btn">← Home</Link>
-      <img src="/banduraa-logo-clear.png" alt="Banduraa" className="auth-logo" />
+      <img src="/banduraa-logo-white.png" alt="Banduraa" className="auth-logo" />
       <div className="auth-card">
         <div className="auth-card-head">
           <h2 style={{ fontFamily: 'var(--font-display)', fontSize: '1.6rem', fontWeight: 600, color: c.navy, margin: '0 0 0.2rem' }}>Welcome Back</h2>

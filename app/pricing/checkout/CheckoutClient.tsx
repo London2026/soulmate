@@ -89,7 +89,7 @@ function CheckoutForm() {
     <div className="checkout-page">
       <style>{STYLE}</style>
       <Link href="/pricing" className="checkout-home-btn">← Back to Pricing</Link>
-      <img src="/banduraa-logo-clear.png" alt="Banduraa" style={{ width: '100px', height: '100px', objectFit: 'contain', display: 'block', margin: '0 auto 1.5rem' }} />
+      <img src="/banduraa-logo-white.png" alt="Banduraa" style={{ width: '100px', height: '100px', objectFit: 'contain', borderRadius: '14px', display: 'block', margin: '0 auto 1.5rem' }} />
 
       <div className="checkout-card">
         <div className="checkout-head">

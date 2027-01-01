@@ -419,7 +419,7 @@ function OnboardingPage() {
     return (
       <div style={{ minHeight: '100vh', background: '#a9d6f5', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ textAlign: 'center' }}>
-          <img src="/banduraa-logo-clear.png" alt="Banduraa" style={{ width: '120px', height: '120px', objectFit: 'contain', marginBottom: '0.75rem' }} />
+          <img src="/banduraa-logo-white.png" alt="Banduraa" style={{ width: '120px', height: '120px', objectFit: 'contain', borderRadius: '14px', marginBottom: '0.75rem' }} />
           <p style={{ fontFamily: 'var(--font-body)', fontStyle: 'normal', color: '#131a2b' }}>Preparing your profile…</p>
         </div>
       </div>
@@ -535,7 +535,7 @@ function OnboardingPage() {
       <div className="ob-progress">
         <div style={{ textAlign: 'center', marginBottom: '1.25rem' }}>
           <Link href="/" style={{ textDecoration: 'none', display: 'inline-block' }}>
-            <img src="/banduraa-logo-clear.png" alt="Banduraa" className="ob-logo" style={{ objectFit: 'contain' }} />
+            <img src="/banduraa-logo-white.png" alt="Banduraa" className="ob-logo" style={{ objectFit: 'contain', borderRadius: '14px' }} />
           </Link>
         </div>
 
